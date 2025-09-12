@@ -1,0 +1,35 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbjpoouih1f5x"]
+
+[ext_resource type="Script" uid="uid://d0qs3xxr45wb7" path="res://ui/card/card_view.gd" id="1_7ossf"]
+[ext_resource type="Texture2D" uid="uid://d0xcupinv873b" path="res://res/gfx/card/card_background.tres" id="2_pg7a5"]
+
+[node name="CardView" type="Control"]
+layout_mode = 3
+anchor_right = 0.2
+anchor_bottom = 0.333
+offset_bottom = 0.0480003
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7ossf")
+
+[node name="background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 48.0
+texture = ExtResource("2_pg7a5")
+stretch_mode = 2
+
+[node name="icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 27.0
+offset_bottom = 26.0
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 28.0
+offset_right = 30.0
+offset_bottom = 51.0
+text = "aSDFG"
