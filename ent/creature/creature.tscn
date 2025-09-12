@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctlme3d48x60a"]
+
+[ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_d7ooe"]
+[ext_resource type="Script" uid="uid://bte2rns2f3x4t" path="res://ent/creature/creature.gd" id="2_d7i4w"]
+
+[node name="Creature" instance=ExtResource("1_d7ooe")]
+script = ExtResource("2_d7i4w")
+move_speed_tiles = 2.2
+force_tile_move = true

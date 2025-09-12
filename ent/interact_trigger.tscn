@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://ct8525g1mah1s"]
+
+[ext_resource type="PackedScene" uid="uid://cpg174j6tmis7" path="res://ent/trigger.tscn" id="1_vna30"]
+[ext_resource type="Script" uid="uid://dluotxfb7d0tj" path="res://ent/interact_trigger.gd" id="2_3gsc0"]
+[ext_resource type="PackedScene" uid="uid://b84fhucqc0c7h" path="res://ent/world_prompt.tscn" id="2_i7six"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i7six"]
+size = Vector2(32, 32)
+
+[node name="InteractTrigger" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("1_vna30")]
+script = ExtResource("2_3gsc0")
+trigger_col_shape = NodePath("shape")
+trigger_type = 3
+
+[node name="shape" type="CollisionShape2D" parent="." index="3"]
+shape = SubResource("RectangleShape2D_i7six")
+
+[node name="prompt" parent="." index="5" instance=ExtResource("2_i7six")]
+
+[connection signal="triggered" from="." to="." method="_on_triggered"]

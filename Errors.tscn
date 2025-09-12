@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://hllltf28r7w6"]
+
+[ext_resource type="Script" uid="uid://c6xsy7te32168" path="res://errors.gd" id="1_s0s2x"]
+
+[node name="Errors" type="Node"]
+script = ExtResource("1_s0s2x")

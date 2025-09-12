@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://dw64m14l8cir0"]
+
+[ext_resource type="Script" uid="uid://ddrfe2jwpts7m" path="res://res/gfx/ui/test_text_box.gd" id="1_ucycs"]
+[ext_resource type="Script" uid="uid://g32um0mltv5d" path="res://addons/dialogue_manager/dialogue_label.gd" id="2_2387q"]
+
+[node name="TestTextBox" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ucycs")
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 64.0
+color = Color(0.482353, 0.482353, 0.482353, 0.67451)
+
+[node name="label" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 64.0
+text = "asdf"
+script = ExtResource("2_2387q")
+skip_action = &"a"
+skip_pause_at_abbreviations = PackedStringArray("Mr", "Mrs", "Ms", "Dr", "etc", "eg", "ex")
+metadata/_custom_type_script = "uid://g32um0mltv5d"

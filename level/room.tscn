@@ -1,0 +1,117 @@
+[gd_scene load_steps=8 format=4 uid="uid://c4xcq8a5fqeur"]
+
+[ext_resource type="Script" uid="uid://cnckw4l5okrjs" path="res://level/room.gd" id="1_7lnir"]
+[ext_resource type="TileSet" uid="uid://dr4ve5pq0phqb" path="res://res/gfx/ss_tiles.tres" id="2_5gx2l"]
+[ext_resource type="PackedScene" uid="uid://cpg174j6tmis7" path="res://ent/trigger.tscn" id="3_v2dbj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_av7jm"]
+size = Vector2(224, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mm7qs"]
+size = Vector2(224, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4eye"]
+size = Vector2(32, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ddl07"]
+size = Vector2(32, 144)
+
+[node name="Room" type="Node2D"]
+script = ExtResource("1_7lnir")
+
+[node name="tiles" type="Node2D" parent="."]
+show_behind_parent = true
+
+[node name="tiles_floor" type="TileMapLayer" parent="tiles"]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAEAAAABAAEAAAABAAEAAAABAAIAAAABAAEAAAACAAIAAAABAAEAAAACAAMAAAABAAEAAAAJAAgAAAABAAEAAAAJAAcAAAABAAEAAAAJAAYAAAABAAEAAAAJAAUAAAABAAEAAAAJAAQAAAABAAEAAAAJAAMAAAABAAEAAAAJAAIAAAABAAEAAAAJAAEAAAABAAEAAAAJAAAAAAABAAEAAAAIAAgAAAABAAEAAAAIAAcAAAABAAEAAAAIAAYAAAABAAEAAAAIAAUAAAABAAEAAAAIAAQAAAABAAEAAAAIAAMAAAABAAEAAAAIAAIAAAABAAEAAAAIAAEAAAABAAEAAAAIAAAAAAABAAEAAAAHAAgAAAABAAEAAAAHAAcAAAABAAEAAAAHAAYAAAABAAEAAAAHAAUAAAABAAEAAAAHAAQAAAABAAEAAAAHAAMAAAABAAEAAAAHAAIAAAABAAEAAAAHAAEAAAABAAEAAAAHAAAAAAABAAEAAAAGAAgAAAABAAEAAAAGAAcAAAABAAEAAAAGAAYAAAABAAEAAAAGAAUAAAABAAEAAAAGAAQAAAABAAEAAAAGAAMAAAABAAEAAAAGAAIAAAABAAEAAAAGAAEAAAABAAEAAAAGAAAAAAABAAEAAAAFAAgAAAABAAEAAAAFAAcAAAABAAEAAAAFAAYAAAABAAEAAAAFAAUAAAABAAEAAAAFAAQAAAABAAEAAAAFAAMAAAABAAEAAAAFAAIAAAABAAEAAAAFAAEAAAABAAEAAAAFAAAAAAABAAEAAAAEAAgAAAABAAEAAAAEAAcAAAABAAEAAAAEAAYAAAABAAEAAAAEAAUAAAABAAEAAAAEAAQAAAABAAEAAAAEAAMAAAABAAEAAAAEAAIAAAABAAEAAAAEAAEAAAABAAEAAAAEAAAAAAABAAEAAAADAAgAAAABAAEAAAADAAcAAAABAAEAAAADAAYAAAABAAEAAAADAAUAAAABAAEAAAADAAQAAAABAAEAAAADAAMAAAABAAEAAAADAAIAAAABAAEAAAADAAEAAAABAAEAAAADAAAAAAABAAEAAAACAAgAAAABAAEAAAACAAcAAAABAAEAAAACAAYAAAABAAEAAAACAAUAAAABAAEAAAACAAQAAAABAAEAAAACAAEAAAABAAEAAAACAAAAAAABAAEAAAABAAgAAAABAAEAAAABAAcAAAABAAEAAAABAAYAAAABAAEAAAABAAUAAAABAAEAAAABAAQAAAABAAEAAAABAAMAAAABAAEAAAABAAAAAAABAAEAAAAAAAgAAAABAAEAAAAAAAcAAAABAAEAAAAAAAYAAAABAAEAAAAAAAUAAAABAAEAAAAAAAQAAAABAAEAAAAAAAMAAAABAAEAAAAAAAIAAAABAAEAAAAAAAEAAAABAAEAAAA=")
+tile_set = ExtResource("2_5gx2l")
+
+[node name="tiles" type="TileMapLayer" parent="tiles"]
+tile_map_data = PackedByteArray("AAAJAAAAAAAFAAYAAAAIAAAAAAAEAAYAAAAHAAAAAAAEAAgAAAAGAAAAAAAEAAgAAAADAAAAAAAFAAYAAAACAAAAAAAEAAgAAAAJAAgAAAAFAAgAAAAJAAcAAAAFAAcAAAAJAAYAAAADAAcAAAAJAAUAAAACAAYAAAAJAAIAAAAFAAgAAAAJAAEAAAADAAcAAAAAAAgAAAADAAgAAAABAAgAAAAEAAgAAAACAAgAAAAEAAgAAAADAAgAAAAFAAYAAAAGAAgAAAAEAAgAAAAHAAgAAAAEAAYAAAAIAAgAAAAEAAYAAAAAAAIAAAAFAAgAAAAAAAUAAAADAAcAAAAAAAYAAAAFAAcAAAAAAAcAAAADAAcAAAAHAAIAAAACAAYAAAAHAAMAAAACAAgAAAAGAAMAAAAAAAgAAAAGAAIAAAAAAAYAAAAHAAUAAAAAAAcAAAAGAAUAAAADAAgAAAAHAAYAAAAEAAcAAAAIAAUAAAACAAgAAAAHAAQAAAADAAcAAAA=")
+tile_set = ExtResource("2_5gx2l")
+
+[node name="tiles_air" type="TileMapLayer" parent="tiles"]
+tile_set = ExtResource("2_5gx2l")
+
+[node name="tiles_edge" type="TileMapLayer" parent="tiles"]
+tile_set = ExtResource("2_5gx2l")
+
+[node name="entities" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="move_room_up" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
+unique_name_in_owner = true
+position = Vector2(80, -16)
+trigger_col_shape = NodePath("shape")
+trigger_action = "a"
+enabled = true
+update_triggerers_on_disabled = true
+
+[node name="shape" type="CollisionShape2D" parent="entities/move_room_up"]
+shape = SubResource("RectangleShape2D_av7jm")
+
+[node name="move_room_down" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
+unique_name_in_owner = true
+position = Vector2(80, 160)
+trigger_col_shape = NodePath("shape")
+trigger_action = "a"
+enabled = true
+update_triggerers_on_disabled = true
+
+[node name="shape" type="CollisionShape2D" parent="entities/move_room_down"]
+shape = SubResource("RectangleShape2D_mm7qs")
+
+[node name="move_room_left" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
+unique_name_in_owner = true
+position = Vector2(-16, 72)
+trigger_col_shape = NodePath("shape")
+trigger_action = "a"
+enabled = true
+update_triggerers_on_disabled = true
+
+[node name="shape" type="CollisionShape2D" parent="entities/move_room_left"]
+shape = SubResource("RectangleShape2D_d4eye")
+
+[node name="move_room_right" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
+unique_name_in_owner = true
+position = Vector2(176, 72)
+trigger_col_shape = NodePath("shape")
+trigger_action = "a"
+enabled = true
+update_triggerers_on_disabled = true
+
+[node name="shape" type="CollisionShape2D" parent="entities/move_room_right"]
+shape = SubResource("RectangleShape2D_ddl07")
+
+[node name="decals" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="effects" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="misc" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="dbg" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 80.0
+offset_bottom = 48.0
+
+[node name="debug_text" type="Label" parent="dbg"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 10.0
+theme_override_colors/font_color = Color(0.797316, 0.445448, 0.434457, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
+text = "ROOM_DEBUG"
+
+[connection signal="moved_to" from="." to="." method="_on_moved_to"]
+[connection signal="triggered" from="entities/move_room_up" to="." method="_on_move_room_up_triggered"]
+[connection signal="triggered" from="entities/move_room_down" to="." method="_on_move_room_down_triggered"]
+[connection signal="triggered" from="entities/move_room_left" to="." method="_on_move_room_left_triggered"]
+[connection signal="triggered" from="entities/move_room_right" to="." method="_on_move_room_right_triggered"]

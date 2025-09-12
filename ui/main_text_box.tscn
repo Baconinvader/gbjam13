@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://dk45pxn2u3m55"]
+
+[ext_resource type="PackedScene" uid="uid://cwi6b6tmnbw2n" path="res://ui/text_box.tscn" id="1_dkg5h"]
+
+[node name="MainTextBox" instance=ExtResource("1_dkg5h")]

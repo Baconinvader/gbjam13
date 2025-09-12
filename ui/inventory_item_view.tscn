@@ -1,0 +1,60 @@
+[gd_scene load_steps=4 format=3 uid="uid://cxclpc0hniqd3"]
+
+[ext_resource type="Script" uid="uid://dmtqqvw1cl1p3" path="res://ui/inventory_item_view.gd" id="1_gcajl"]
+[ext_resource type="Texture2D" uid="uid://bk8rf48vuhwfv" path="res://res/gfx/items/fuel_canister.tres" id="2_38tln"]
+[ext_resource type="Texture2D" uid="uid://b7w87gagcwu7h" path="res://res/gfx/ui/equip_icon.tres" id="3_74dlv"]
+
+[node name="InventoryItemView" type="Control"]
+custom_minimum_size = Vector2(196, 32)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 40.0
+script = ExtResource("1_gcajl")
+
+[node name="icon" type="TextureRect" parent="."]
+show_behind_parent = true
+layout_mode = 2
+offset_right = 32.0
+offset_bottom = 32.0
+texture = ExtResource("2_38tln")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="equipped_icon" type="TextureRect" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.376471)
+show_behind_parent = true
+layout_mode = 2
+offset_right = 32.0
+offset_bottom = 32.0
+texture = ExtResource("3_74dlv")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="amount" type="Label" parent="."]
+layout_mode = 2
+offset_left = 144.0
+offset_top = 4.0
+offset_right = 216.0
+offset_bottom = 28.0
+text = "X [NONE]"
+
+[node name="item_name" type="Label" parent="."]
+layout_mode = 2
+offset_left = 30.0
+offset_top = 5.0
+offset_right = 144.0
+offset_bottom = 29.0
+text = "[NAME]"
+
+[node name="select_button" type="Button" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="select_button" to="." method="_on_select_button_pressed"]

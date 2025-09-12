@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://botq6shv2wmlw"]
+
+[ext_resource type="PackedScene" uid="uid://1laa3a1bfnja" path="res://item/item.tscn" id="1_nmu3a"]
+[ext_resource type="Texture2D" uid="uid://c0rui6tst5510" path="res://res/gfx/items/test_item1.tres" id="2_wqcvc"]
+
+[node name="TestItem" instance=ExtResource("1_nmu3a")]
+item_name = "TestItem"
+description = "asdf"
+tex = ExtResource("2_wqcvc")
+usable = true

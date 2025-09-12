@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://cckvbuiq14vmv"]
+
+[ext_resource type="PackedScene" uid="uid://colkkcql33v3e" path="res://items/patterns/effect_pattern.tscn" id="1_yax16"]
+[ext_resource type="Script" uid="uid://dcehdji0n7cil" path="res://items/patterns/damage_effect_pattern.gd" id="2_mwfrh"]
+
+[node name="DamageEffectPattern" instance=ExtResource("1_yax16")]
+script = ExtResource("2_mwfrh")
+default_damage_type = 1

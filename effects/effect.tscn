@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://df00pwpxcdxyd"]
+
+[ext_resource type="Script" uid="uid://cc57xl03tfk0j" path="res://effects/effect.gd" id="1_hgmyj"]
+[ext_resource type="SpriteFrames" uid="uid://5sp3w3lgci6x" path="res://res/gfx/effects/damage_frames.tres" id="2_3h1jb"]
+
+[node name="Effect" type="Node2D"]
+script = ExtResource("1_hgmyj")
+
+[node name="sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_3h1jb")
+
+[node name="lifetime" type="Timer" parent="."]
+one_shot = true
+
+[node name="text" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -48.0
+offset_right = 64.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "[NOTEXT]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="lifetime" to="." method="_on_lifetime_timeout"]

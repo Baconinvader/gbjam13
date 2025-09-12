@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://ba8dpd0t8qwdw"]
+
+[ext_resource type="Texture2D" uid="uid://d0jo5i08oep51" path="res://res/gfx/int/int_room.tres" id="1_2bwha"]
+[ext_resource type="Script" uid="uid://dj0lakil4vgg7" path="res://level/room_setup.gd" id="1_f13eh"]
+
+[node name="RoomSetup" type="Node2D"]
+script = ExtResource("1_f13eh")
+room_scene_name = "r_test_1"
+
+[node name="icon" type="TextureRect" parent="."]
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("1_2bwha")
+
+[node name="room_name" type="Label" parent="."]
+unique_name_in_owner = true
+offset_right = 64.0
+offset_bottom = 23.0
+text = "r_test_1!"
+
+[node name="connections" type="Label" parent="."]
+unique_name_in_owner = true
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 28.0

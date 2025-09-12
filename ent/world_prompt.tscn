@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=3 uid="uid://b84fhucqc0c7h"]
+
+[ext_resource type="Script" uid="uid://hue3edqre3ah" path="res://ent/world_prompt.gd" id="1_nlwrm"]
+[ext_resource type="Texture2D" uid="uid://c4e1dqpxs4i50" path="res://res/gfx/ui/arrow_right.tres" id="2_72pb0"]
+[ext_resource type="PackedScene" uid="uid://d3dv5bcnp5mpd" path="res://ui/action_info.tscn" id="3_ag6v2"]
+
+[node name="WorldPrompt" type="Node2D"]
+script = ExtResource("1_nlwrm")
+action_string = "a"
+
+[node name="info" type="Node2D" parent="."]
+
+[node name="icon" type="Sprite2D" parent="info"]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_72pb0")
+
+[node name="anim_icon" type="AnimatedSprite2D" parent="info"]
+visible = false
+scale = Vector2(0.5, 0.5)
+
+[node name="text" type="Label" parent="info"]
+visible = false
+offset_left = -32.0
+offset_top = -8.0
+offset_right = 96.0
+offset_bottom = 24.0
+scale = Vector2(0.5, 0.5)
+text = "12311123123"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="action_base" type="Node2D" parent="."]
+
+[node name="action" type="Sprite2D" parent="action_base"]
+visible = false
+position = Vector2(-8, 1.7228)
+scale = Vector2(0.5, 0.5)
+
+[node name="action_info" parent="action_base/action" instance=ExtResource("3_ag6v2")]
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]

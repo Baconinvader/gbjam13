@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://djuaxgfwg7o80"]
+
+[ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_qivq4"]
+[ext_resource type="Script" uid="uid://cufldwea16kjn" path="res://res/gfx/ent/pickup.gd" id="2_2y7ny"]
+
+[node name="Pickup" instance=ExtResource("1_qivq4")]
+script = ExtResource("2_2y7ny")

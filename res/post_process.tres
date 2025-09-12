@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cjucmvb7ak5e1"]
+
+[ext_resource type="Shader" uid="uid://ds3oko1eeulvc" path="res://res/post_process.gdshader" id="1_2av4m"]
+
+[resource]
+shader = ExtResource("1_2av4m")
+shader_parameter/in_colour1 = Vector4(1, 0, 0, 1)
+shader_parameter/in_colour2 = Vector4(0, 1, 0, 1)
+shader_parameter/in_colour3 = Vector4(0, 0, 1, 1)
+shader_parameter/in_colour4 = Vector4(0, 0, 0, 1)
+shader_parameter/out_colour1 = Vector4(0, 1, 0, 1)
+shader_parameter/out_colour2 = Vector4(0, 0, 1, 1)
+shader_parameter/out_colour3 = Vector4(1, 0, 0, 1)
+shader_parameter/out_colour4 = Vector4(1, 1, 1, 1)

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://d3rot7o0vpmxb"]
+
+[ext_resource type="Script" uid="uid://cxfu14bkjk5bc" path="res://item/inventory.gd" id="1_vjg5o"]
+
+[node name="Inventory" type="Node"]
+script = ExtResource("1_vjg5o")
+
+[node name="items" type="Node" parent="."]

@@ -1,0 +1,27 @@
+extends Creature
+
+class_name Player
+
+func _physics_process(delta: float) -> void:
+	if not ending_movement:
+		if Input.is_action_pressed("up") and (not doing_movement or facing_dir_i == Vector2i.UP):
+			facing_dir = Vector2.UP
+			doing_movement = true
+		elif Input.is_action_pressed("down") and (not doing_movement or facing_dir_i == Vector2i.DOWN):
+			facing_dir = Vector2.DOWN
+			doing_movement = true
+		elif Input.is_action_pressed("left") and (not doing_movement or facing_dir_i == Vector2i.LEFT):
+			facing_dir = Vector2.LEFT
+			doing_movement = true
+		elif Input.is_action_pressed("right") and (not doing_movement or facing_dir_i == Vector2i.RIGHT):
+			facing_dir = Vector2.RIGHT
+			doing_movement = true
+		else:
+			doing_movement = false
+		
+	super(delta)
+
+func _on_entity_tile_changed(old_tile:Vector2i):
+	super(old_tile)
+	for room_ent:Entity in room.entities:
+		room_ent.update_player_tile(old_tile)

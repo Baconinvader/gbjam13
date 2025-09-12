@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dbunhvfuexb48"]
+
+[node name="MainTestTextBox"]
+anchors_preset = -1
+anchor_bottom = 0.444
+offset_bottom = 0.0639954
+
+[node name="background" parent="." index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="label" parent="." index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+skip_action = &"b"
+
+[connection signal="finished_typing" from="label" to="." method="_on_label_finished_typing"]

@@ -1,0 +1,93 @@
+extends Node
+
+class_name Main
+
+@onready var game_node:CanvasLayer = $game
+@onready var ui_node:CanvasLayer = $ui
+@onready var post_process_node:CanvasLayer = $post_process
+
+var old_window_size:Vector2 = DisplayServer.window_get_size()
+@onready var default_window_size:Vector2 = Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height")) #DisplayServer.window_get_size()
+
+@onready var text_box:TextBox = %main_text_box
+
+func _ready():
+	g.main = self
+	
+	g.terrain_info_list = []
+	g.terrain_info_dict = {}
+	
+	g.default_edge_terrain = add_terrain("terrain_edge", "edge_props")
+	g.default_path_terrain = add_terrain("terrain_path", "path_props")
+	g.default_wall_terrain = add_terrain("terrain_wall", "wall_props")
+	
+	get_window().size = Vector2i(g.WW * g.START_WINDOW_SCALE, g.WH * g.START_WINDOW_SCALE)
+
+	create_or_update_level()
+	create_player()
+	
+	#text_box.start(load("res://dlg/dlg_test.dialogue"), "start")
+	
+# Used to reparent the player to stop it from being freed
+func take_player():
+	if g.player.get_parent():
+		g.player.reparent($player_temp)
+	else:
+		$player_temp.add_child(g.player)
+	g.player.facing_dir = g.player.facing_dir
+	
+func create_player() -> Player:
+	var player:Player = load("res://ent/creature/player.tscn").instantiate()
+	
+	create_or_update_level()
+	g.player = player
+	g.room.add_entity(g.player)
+	
+	g.player.position = Vector2(3,3)*g.TS
+	g.player.tile_pos = g.player.tile_pos
+	return player
+	
+func create_level() -> Level:
+	var level:Level = load("res://level/level.tscn").instantiate()
+	game_node.add_child(level) # Calls Level.setup
+	game_node.move_child(level, 0)
+	return level
+	
+func create_or_update_level():
+	var level:Level = null
+	for child:Node in game_node.get_children():
+		if child is Level:
+			level = child
+			break
+			
+	if not level:
+		level = create_level()
+		
+	g.level = level
+	
+	
+	
+## Utility function for setting up TerrainInfos
+func add_terrain(terrain_name:String, props_name:String, tile_type:TileProps.TileType=TileProps.TileType.ANY) -> TerrainInfo:
+	var new_terrain:TerrainInfo = TerrainInfo.make_terrain_info_from_name(terrain_name, props_name, g.default_tileset, tile_type)
+	
+	g.terrain_info_list.append(new_terrain)
+	g.terrain_info_dict[terrain_name] = new_terrain
+	
+	return new_terrain
+	
+func _physics_process(_delta: float) -> void:
+	var window_size:Vector2 = DisplayServer.window_get_size()
+	if old_window_size != window_size:
+		update_game_viewport_scale(window_size)
+		
+# Scale game CanvasLayer if required
+func update_game_viewport_scale(window_size:Vector2):
+	old_window_size = window_size
+	
+	var window_scale:Vector2 = (window_size / default_window_size) * g.game_view_scale
+	#game_node.follow_viewport_scale = g.game_view_scale#maxf(1.0, maxf(window_scale.x, window_scale.y))
+
+	#var ui_scale_vec:Vector2 = Vector2.ONE#window_size / default_window_size
+	#game_ui.scale = ui_scale_vec  # (ui_scale_vec / game.follow_viewport_scale) * g.game_view_scale #max(1.0, maxf(window_scale.x, window_scale.y))
+	post_process_node.scale = window_scale

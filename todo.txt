@@ -1,0 +1,17 @@
+
+room.start fix
+wall vibrate fix
+
+inventory view
+Pickup
+Projectile
+D-Pad UI - 
+remove burn
+
+player_deaths, finished_game
+
+equipper on entity for item
+
+settings
+
+remove prof

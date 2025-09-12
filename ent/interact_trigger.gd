@@ -1,0 +1,29 @@
+extends Trigger
+
+class_name InteractTrigger
+
+## Entity to call
+@export var interact_entity:Entity = null
+
+
+func scan_tiles():
+	super()
+	
+func update_player_tile(old_tile:Vector2i):
+	super(old_tile)
+	# TODO remove later on
+	if not is_instance_valid(interact_entity):
+		queue_free()
+		return
+		
+	
+	
+
+func _on_triggered(_trigger: Trigger, _triggerer: Entity, _first_trigger: bool, _first_turn_trigger: bool) -> void:
+	if not interact_entity:
+		Err.warn("No connected interact_entity for InteractTrigger %s" % self)
+	
+	interact_entity.interact()
+	
+func _on_entity_tile_changed(old_tile: Vector2i) -> void:
+	super(old_tile)

@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3dv5bcnp5mpd"]
+
+[ext_resource type="Script" uid="uid://d0cuwd58w0m2t" path="res://ui/action_info.gd" id="1_2uo0s"]
+[ext_resource type="Texture2D" uid="uid://blg6e6cjnt8kn" path="res://res/gfx/ui/actions/action_icon_a.tres" id="2_ixl2o"]
+
+[node name="ActionInfo" type="Control"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 16.0
+offset_bottom = 16.0
+script = ExtResource("1_2uo0s")
+
+[node name="icon" type="TextureRect" parent="."]
+layout_mode = 2
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("2_ixl2o")
+stretch_mode = 2
+
+[node name="action" type="Label" parent="icon"]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 16.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="info" type="Label" parent="."]
+layout_mode = 2
+offset_left = 20.0
+offset_top = -24.0
+offset_right = 116.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+autowrap_mode = 2

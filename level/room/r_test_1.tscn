@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3 uid="uid://08yfsg0hhbaf"]
+
+[ext_resource type="PackedScene" uid="uid://c4xcq8a5fqeur" path="res://level/room.tscn" id="1_6a78d"]
+[ext_resource type="PackedScene" uid="uid://cpg174j6tmis7" path="res://ent/trigger.tscn" id="2_opc8v"]
+[ext_resource type="PackedScene" uid="uid://cg5xk3yty5338" path="res://ent/test_entity.tscn" id="3_505ps"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_opc8v"]
+
+[node name="RTest1" instance=ExtResource("1_6a78d")]
+
+[node name="Trigger" parent="entities" index="0" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("2_opc8v")]
+position = Vector2(32, 32)
+trigger_col_shape = NodePath("CollisionShape2D")
+trigger_action = "a"
+enabled = true
+update_triggerers_on_disabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="entities/Trigger" index="4"]
+shape = SubResource("RectangleShape2D_opc8v")
+
+[node name="move_room_up" parent="entities" index="1"]
+trigger_action = "a"
+enabled = true
+update_triggerers_on_disabled = true
+
+[node name="move_room_down" parent="entities" index="2"]
+trigger_action = "a"
+enabled = true
+update_triggerers_on_disabled = true
+
+[node name="move_room_left" parent="entities" index="3"]
+trigger_action = "a"
+enabled = true
+update_triggerers_on_disabled = true
+
+[node name="move_room_right" parent="entities" index="4"]
+trigger_action = "a"
+enabled = true
+update_triggerers_on_disabled = true
+
+[node name="Entity" parent="entities" index="5" instance=ExtResource("3_505ps")]
+position = Vector2(88, 88)

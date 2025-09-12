@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://b2t86eaqlwqex"]
+
+[ext_resource type="Script" uid="uid://daw6og0ajkwd5" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dk45pxn2u3m55" path="res://ui/main_text_box.tscn" id="2_1bvp3"]
+[ext_resource type="Material" uid="uid://cjucmvb7ak5e1" path="res://res/post_process.tres" id="2_h2yge"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_0xm2m")
+
+[node name="player_temp" type="Node" parent="."]
+
+[node name="game" type="CanvasLayer" parent="."]
+
+[node name="ui" type="CanvasLayer" parent="."]
+
+[node name="main_text_box" parent="ui" instance=ExtResource("2_1bvp3")]
+unique_name_in_owner = true
+
+[node name="post_process" type="CanvasLayer" parent="."]
+layer = 2
+visible = false
+follow_viewport_enabled = true
+
+[node name="rect" type="ColorRect" parent="post_process"]
+material = ExtResource("2_h2yge")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

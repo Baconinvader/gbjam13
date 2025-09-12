@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3e3pvee0hekn"]
+
+[ext_resource type="Script" uid="uid://qkwv5ouhawmn" path="res://level/level.gd" id="1_7lnir"]
+[ext_resource type="PackedScene" uid="uid://ba8dpd0t8qwdw" path="res://level/room_setup.tscn" id="2_5gx2l"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_7lnir")
+
+[node name="setup" type="Node2D" parent="."]
+
+[node name="setup_rooms" type="Node2D" parent="setup"]
+unique_name_in_owner = true
+
+[node name="RoomSetup" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+room_name = "r1"
+
+[node name="RoomSetup2" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+position = Vector2(64, 0)
+room_name = "r2"
+
+[node name="RoomSetup3" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+position = Vector2(0, 64)
+room_name = "r3"
+
+[node name="rooms" type="Node2D" parent="."]
+unique_name_in_owner = true

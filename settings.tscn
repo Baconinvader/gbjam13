@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dvs03m136i4qr"]
+
+[ext_resource type="Script" uid="uid://deopsxymyxjgq" path="res://settings.gd" id="1_x2hje"]
+
+[node name="Settings" type="Node"]
+script = ExtResource("1_x2hje")

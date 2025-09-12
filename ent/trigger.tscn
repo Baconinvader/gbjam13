@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://cpg174j6tmis7"]
+
+[ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_it683"]
+[ext_resource type="Script" uid="uid://dt07x4shlikf4" path="res://ent/trigger.gd" id="2_bqgkt"]
+
+[node name="Trigger" instance=ExtResource("1_it683")]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("2_bqgkt")
+debug_font = null
+debug_font_size = 11
+trigger_action = "a"
+enabled = true
+update_triggerers_on_disabled = true
+scan_player = true
+trigger_type = 1
+trigger_multiple_times_per_turn = false
+can_trigger_if_level_cleared = false
+only_trigger_on_first_run = false
+
+[node name="static_sprite" parent="." index="0"]
+texture = null
+
+[node name="col" parent="." index="2"]
+shape = null

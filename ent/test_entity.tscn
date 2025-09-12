@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cg5xk3yty5338"]
+
+[ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_ok1fa"]
+
+[node name="TestEntity" instance=ExtResource("1_ok1fa")]
+interactable = true

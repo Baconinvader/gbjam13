@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://2mtiw8sovb1g"]
+
+[ext_resource type="Script" uid="uid://cfla4shf4ogjc" path="res://ent/entity.gd" id="1_6e8rh"]
+[ext_resource type="Texture2D" uid="uid://crnvaiqcdomjx" path="res://res/gfx/ent/test_ent1.tres" id="2_kvxev"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pfffj"]
+size = Vector2(14, 14)
+
+[node name="Entity" type="CharacterBody2D"]
+script = ExtResource("1_6e8rh")
+
+[node name="static_sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_kvxev")
+
+[node name="sprite" type="AnimatedSprite2D" parent="."]
+
+[node name="col" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pfffj")
+
+[node name="tile_marker" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-8, -8)
+gizmo_extents = 32.0
+
+[connection signal="added_to_room" from="." to="." method="_on_added_to_room"]

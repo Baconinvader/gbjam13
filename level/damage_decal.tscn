@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cjqo6wqb5dwx1"]
+
+[ext_resource type="Script" uid="uid://lllpk5tt0lyr" path="res://level/damage_decal.gd" id="1_efwtl"]
+[ext_resource type="Texture2D" uid="uid://cupvdnpeyjuq0" path="res://res/gfx/ent/test_ent.png" id="2_houiv"]
+
+[node name="DamageDecal" type="Node2D"]
+script = ExtResource("1_efwtl")
+
+[node name="sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_houiv")

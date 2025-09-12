@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3 uid="uid://borl5mwn4avsd"]
+
+[ext_resource type="Script" uid="uid://baku5tot3x3ot" path="res://ui/inventory_view.gd" id="1_4jt0q"]
+[ext_resource type="Texture2D" uid="uid://dfjr7nt4ix8qw" path="res://res/gfx/ui/ui_text_box.png" id="2_2fd0a"]
+[ext_resource type="Script" uid="uid://xl3keqmn6dq" path="res://ui/patch_panel.gd" id="2_nam7e"]
+
+[node name="InventoryView" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 320.0
+offset_bottom = 192.0
+script = ExtResource("1_4jt0q")
+
+[node name="background" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_2fd0a")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+script = ExtResource("2_nam7e")
+
+[node name="scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 192.0
+grow_horizontal = 2
+
+[node name="item_views" type="VBoxContainer" parent="scroll"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[connection signal="resized" from="background" to="." method="_on_background_resized"]
+[connection signal="child_entered_tree" from="scroll/item_views" to="." method="_on_item_views_child_entered_tree"]
+[connection signal="item_rect_changed" from="scroll/item_views" to="." method="_on_item_views_item_rect_changed"]

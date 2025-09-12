@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://colkkcql33v3e"]
+
+[ext_resource type="Script" uid="uid://7brgfvn3b6rn" path="res://items/patterns/effect_pattern.gd" id="1_m2rp6"]
+
+[node name="EffectPattern" type="Node"]
+script = ExtResource("1_m2rp6")
