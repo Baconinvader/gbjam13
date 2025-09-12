@@ -34,7 +34,7 @@ func _set_focused_index(val:int):
 		_focused_item.grab_focus()
 var _focused_index:int = -1
 
-func _on_response_mouse_entered(item: Control) -> void:
+func _on_response_mouse_entered(_item: Control) -> void:
 	pass
 	
 func _configure_focus() -> void:
@@ -75,7 +75,7 @@ func _input(event: InputEvent) -> void:
 		var new_index:int = (_focused_index - 1) % item_list.size()
 		focused_index = new_index
 		
-func _on_response_gui_input(event: InputEvent, item: Control, response) -> void:
+func _on_response_gui_input(_event: InputEvent, item: Control, _response) -> void:
 	if "Disallowed" in item.name: return
 
 	

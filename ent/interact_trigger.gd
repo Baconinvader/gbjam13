@@ -7,7 +7,9 @@ class_name InteractTrigger
 
 
 func scan_tiles():
+	
 	super()
+	#print(g.player.tile_pos," ", triggerers, ": ",shape_tiles)
 	
 func update_player_tile(old_tile:Vector2i):
 	super(old_tile)

@@ -59,6 +59,7 @@ func create_interact_trigger() -> InteractTrigger:
 	interact_trigger = load("res://ent/interact_trigger.tscn").instantiate()
 	interact_trigger.interact_entity = self
 	interact_trigger.name = "int_trig_%s_%d" % [entity_name, entity_id]
+	interact_trigger.triggerers_changed.connect(_on_interact_trigger_triggerers_changed)
 	
 	if room and room.is_node_ready():
 		room.add_entity(interact_trigger, true, tile_pos)
@@ -454,6 +455,10 @@ func _physics_process(_delta: float) -> void:
 ## Called whenever player's tile changes
 ## Overwrite as required
 func update_player_tile(_old_tile:Vector2i):
+	# TODO remove for optimisation?
+	can_interact = check_can_interact()
+	
+func _on_interact_trigger_triggerers_changed(_added:Array[Entity], _removed:Array[Entity]):
 	can_interact = check_can_interact()
 	
 ## Whether to enable interaction trigger for this Entity
@@ -466,6 +471,11 @@ func check_can_interact() -> bool:
 		return false
 		
 	return true
+
+## Called when interact_trigger actually updated
+## Update as required
+func interact():
+	pass
 	
 ## Damage this Entity and set it's damage source
 ## Returns the actual amount of damage done after damage model/defense applied

@@ -102,6 +102,9 @@ var old_triggerers:Array[Entity] = []
 ## Emitted whenever triggering actually occurs
 signal triggered(trigger:Trigger, triggerer:Entity, first_trigger:bool, first_turn_trigger:bool)
 	
+## Emitted whenever a triggerer added or removed
+signal triggerers_changed(added:Array[Entity], removed:Array[Entity])
+	
 func _ready():
 	pass
 
@@ -143,6 +146,19 @@ func scan_tiles():
 			for ent:Entity in ptd.entities:
 				if ent is Player and scan_player:
 					add_triggerer(ent)
+			
+	var added:Array[Entity] = []
+	var removed:Array[Entity] = []
+	for old_triggerer:Entity in old_triggerers:
+		if not old_triggerer in triggerers:
+			removed.append(old_triggerer)
+			
+	for new_triggerer:Entity in triggerers:
+		if not new_triggerer in old_triggerers:
+			added.append(new_triggerer)
+			
+	if not added.is_empty() or not removed.is_empty():
+		triggerers_changed.emit(added, removed)
 
 			
 				

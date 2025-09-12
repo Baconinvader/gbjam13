@@ -12,20 +12,17 @@ action_string = "a"
 
 [node name="icon" type="Sprite2D" parent="info"]
 visible = false
-scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_72pb0")
 
 [node name="anim_icon" type="AnimatedSprite2D" parent="info"]
 visible = false
-scale = Vector2(0.5, 0.5)
 
 [node name="text" type="Label" parent="info"]
 visible = false
-offset_left = -32.0
-offset_top = -8.0
-offset_right = 96.0
-offset_bottom = 24.0
-scale = Vector2(0.5, 0.5)
+offset_left = -64.0
+offset_top = -16.0
+offset_right = 64.0
+offset_bottom = 16.0
 text = "12311123123"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -33,9 +30,7 @@ vertical_alignment = 1
 [node name="action_base" type="Node2D" parent="."]
 
 [node name="action" type="Sprite2D" parent="action_base"]
-visible = false
-position = Vector2(-8, 1.7228)
-scale = Vector2(0.5, 0.5)
+position = Vector2(-8, 0)
 
 [node name="action_info" parent="action_base/action" instance=ExtResource("3_ag6v2")]
 

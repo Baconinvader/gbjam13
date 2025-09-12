@@ -73,7 +73,7 @@ func _set_transparent_distance(val:float):
 ## Cache value of whether solid_distance < 0.0 and transparent_distance < 0.0
 var c_is_always_visible:bool
 	
-@export var icon_scale:float=0.5:set=_set_icon_scale
+@export var icon_scale:float=1.0:set=_set_icon_scale
 func _set_icon_scale(val:float):
 	icon_scale = val
 	update_info()
@@ -83,7 +83,7 @@ func _set_icon_offset(val:Vector2):
 	icon_offset = val
 	update_info()
 	
-@export var text_scale:float=0.5:set=_set_text_scale
+@export var text_scale:float=1.0:set=_set_text_scale
 func _set_text_scale(val:float):
 	text_scale = val
 	update_info()
@@ -93,7 +93,7 @@ func _set_text_offset(val:Vector2):
 	text_offset = val
 	update_info()
 	
-@export var action_icon_scale:float=0.5:set=_set_action_icon_scale
+@export var action_icon_scale:float=1.0:set=_set_action_icon_scale
 func _set_action_icon_scale(val:float):
 	action_icon_scale = val
 	update_info()

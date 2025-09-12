@@ -68,6 +68,7 @@ func _physics_process(delta: float) -> void:
 func _on_entity_tile_changed(old_tile: Vector2i) -> void:
 	super(old_tile)
 	if ending_movement:
+		snap_to_nearest_tile()
 		ending_movement = false
 
 		

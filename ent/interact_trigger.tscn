@@ -16,5 +16,6 @@ trigger_type = 3
 shape = SubResource("RectangleShape2D_i7six")
 
 [node name="prompt" parent="." index="5" instance=ExtResource("2_i7six")]
+action_base_offset = Vector2(0, -24)
 
 [connection signal="triggered" from="." to="." method="_on_triggered"]
