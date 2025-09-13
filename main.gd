@@ -4,6 +4,10 @@ class_name Main
 
 @onready var game_node:CanvasLayer = $game
 @onready var ui_node:CanvasLayer = $ui
+
+## Holds the current Screen, if any
+@onready var screen_base_node:Node = $ui/screen
+
 @onready var post_process_node:CanvasLayer = $post_process
 
 var old_window_size:Vector2 = DisplayServer.window_get_size()

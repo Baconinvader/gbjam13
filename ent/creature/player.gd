@@ -2,6 +2,12 @@ extends Creature
 
 class_name Player
 
+## Deck consisting of Cards player currently has equipped
+@onready var deck:Deck = %deck
+
+## Deck consisting of ALL player cards
+@onready var total_deck = %total_deck
+
 func _physics_process(delta: float) -> void:
 	if not ending_movement:
 		if Input.is_action_pressed("up") and (not doing_movement or facing_dir_i == Vector2i.UP):

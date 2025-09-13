@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://cafgra2nabmmu"]
+[gd_scene load_steps=5 format=3 uid="uid://cafgra2nabmmu"]
 
 [ext_resource type="PackedScene" uid="uid://ctlme3d48x60a" path="res://ent/creature/creature.tscn" id="1_y71ti"]
 [ext_resource type="Script" uid="uid://dp36kg6i204a8" path="res://ent/creature/player.gd" id="2_h2so8"]
 [ext_resource type="Texture2D" uid="uid://bxry8ljd6pblk" path="res://res/gfx/ent/test_player_static.tres" id="3_dr785"]
+[ext_resource type="PackedScene" uid="uid://bn1dlgqdt0vqn" path="res://card/deck.tscn" id="4_oxhjj"]
 
 [node name="Player" instance=ExtResource("1_y71ti")]
 script = ExtResource("2_h2so8")
@@ -10,3 +11,14 @@ move_speed_tiles = 6.0
 
 [node name="static_sprite" parent="." index="0"]
 texture = ExtResource("3_dr785")
+
+[node name="deck" parent="." index="4" instance=ExtResource("4_oxhjj")]
+unique_name_in_owner = true
+process_mode = 3
+deck_name = "Current Deck"
+
+[node name="total_deck" parent="." index="5" instance=ExtResource("4_oxhjj")]
+unique_name_in_owner = true
+process_mode = 3
+deck_name = "Full Deck"
+start_card_names = Array[String](["test_card1", "test_card1", "test_card1", "test_card2", "test_card2", "test_card3", "test_card3"])

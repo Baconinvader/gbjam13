@@ -43,9 +43,6 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 position = Vector2(80, -16)
 trigger_col_shape = NodePath("shape")
-trigger_action = "a"
-enabled = true
-update_triggerers_on_disabled = true
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_up"]
 shape = SubResource("RectangleShape2D_av7jm")
@@ -54,9 +51,6 @@ shape = SubResource("RectangleShape2D_av7jm")
 unique_name_in_owner = true
 position = Vector2(80, 160)
 trigger_col_shape = NodePath("shape")
-trigger_action = "a"
-enabled = true
-update_triggerers_on_disabled = true
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_down"]
 shape = SubResource("RectangleShape2D_mm7qs")
@@ -65,9 +59,6 @@ shape = SubResource("RectangleShape2D_mm7qs")
 unique_name_in_owner = true
 position = Vector2(-16, 72)
 trigger_col_shape = NodePath("shape")
-trigger_action = "a"
-enabled = true
-update_triggerers_on_disabled = true
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_left"]
 shape = SubResource("RectangleShape2D_d4eye")
@@ -76,9 +67,6 @@ shape = SubResource("RectangleShape2D_d4eye")
 unique_name_in_owner = true
 position = Vector2(176, 72)
 trigger_col_shape = NodePath("shape")
-trigger_action = "a"
-enabled = true
-update_triggerers_on_disabled = true
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_right"]
 shape = SubResource("RectangleShape2D_ddl07")

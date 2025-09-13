@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://7nq6bi8cfch1"]
 
 [ext_resource type="Script" uid="uid://bu0pi5swxw3u5" path="res://ui/d_pad_select.gd" id="1_623qj"]
-[ext_resource type="Texture2D" uid="uid://d22iob8r37m0f" path="res://ui/ui/cursor.tres" id="2_kep62"]
+[ext_resource type="Texture2D" uid="uid://d22iob8r37m0f" path="res://res/gfx/ui/cursor.tres" id="2_kep62"]
 
 [node name="DPadSelect" type="Control"]
 layout_mode = 3

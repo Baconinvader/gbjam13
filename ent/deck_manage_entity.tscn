@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0vemvrm7s87u"]
+
+[ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_k8lre"]
+[ext_resource type="Script" uid="uid://286fl7bumifj" path="res://ent/deck_manage_entity.gd" id="2_0rq0y"]
+
+[node name="DeckManageEntity" instance=ExtResource("1_k8lre")]
+script = ExtResource("2_0rq0y")
+remove_unused_sprite = null
+entity_name_override = null
+solid = null
+interactable = true
+show_drop_shadow = null
+max_health = null
+die_immediately = null
+move_sound_names = null
+damage_sound_name = null
+destroy_sound_name = null
+default_damage_type = null
+damage_effect_time = null
+damage_effect_colour = null
+emit_tile_changed_on_room_set = null

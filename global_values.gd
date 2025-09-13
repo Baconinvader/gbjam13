@@ -2,6 +2,7 @@ extends Node
 
 
 var player:Player = null
+
 signal player_ready(val:Player)
 signal main_ready
 signal reset
@@ -9,6 +10,14 @@ signal reset
 var camera:Camera2D = null
 
 var main:Main = null
+
+var current_screen:Screen = null:set=_set_current_screen
+func _set_current_screen(val:Screen):
+	var old_val:Screen = current_screen
+	current_screen = val
+	current_screen_set.emit(old_val)
+	
+signal current_screen_set(old_screen:Screen)
 
 const TW:int = 16
 const TH:int = 16

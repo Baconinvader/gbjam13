@@ -64,6 +64,34 @@ func _set_room(val:Room):
 	room = val
 	if room:
 		room.enabled = true
+		
+## Whether or not to process this Level
+## Use process_locks instead of setting directly
+var enabled:bool=true:set=_set_enabled
+func _set_enabled(val:bool):
+	enabled = val
+	if enabled:
+		process_mode = Node.PROCESS_MODE_INHERIT
+		visible = true
+		position = Vector2.ZERO
+	else:
+		process_mode = Node.PROCESS_MODE_DISABLED
+		visible = false
+		position = Vector2(10_000, 10_000)
+
+## If set > 0, Level processing disabled
+## Set by screens, dialogue, etc
+var process_locks:int = 0:set=_set_process_locks
+func _set_process_locks(val:int):
+	if val < 0:
+		Err.err("Unexpected value for Level %s process_locks: %d" % [self, process_locks])
+		process_locks = 0
+	else:
+		process_locks = val
+	if process_locks:
+		enabled = false
+	else:
+		enabled = true
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -107,7 +135,13 @@ func setup():
 	else:
 		room_name = start_room_name
 		
+	g.current_screen_set.connect(_on_current_screen_set)
 	
+func _on_current_screen_set(_old_screen:Screen):
+	if g.current_screen:
+		process_locks += 1
+	else:
+		process_locks -= 1
 	
 func _to_string() -> String:
 	var s:String = "-INV_LVL-"

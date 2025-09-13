@@ -1,8 +1,56 @@
 extends Control
 
+class_name CardView
+
+## Actual card to show
 @export var card:Card:set=_set_card
 func _set_card(val:Card):
 	card = val
+	update_info()
+	
+## Whether or not to display the card or the background
+var flipped_up:bool = true:set=_set_flipped_up
+func _get_flipped_up() -> bool:
+	if not card:
+		return false
+	return _flipped_up
+func _set_flipped_up(val:bool):
+	flipped_up = val
+var _flipped_up:bool = true
+	
+@export var front_bg:Texture2D = preload("res://res/gfx/card/card_front.tres")
+@export var back_bg:Texture2D = preload("res://res/gfx/card/card_back.tres")
 	
 func update_info():
-	pass
+	if not flipped_up:
+		%icon.visible = false
+		%cost.visible = false
+		%name.visible = false
+		#if is_node_ready():
+		#	Err.warn("No card found for CardView %s")
+		%background.texture = back_bg
+		return
+
+	%background.texture = front_bg
+
+	%icon.visible = true
+	%cost.visible = true
+	%name.visible = true
+		
+	%cost.text = "%s" % card.use_cost
+	%name.text = card.card_name
+	%id.text = "%d" % card.card_id
+	
+
+
+func _on_focus_entered() -> void:
+	queue_redraw()
+func _on_focus_exited() -> void:
+	queue_redraw()
+	
+func _draw() -> void:
+	# TODO replace
+	if has_focus():
+		var r:Rect2 = get_rect()
+		r.position = Vector2.ZERO
+		draw_rect(r, Color(1.0, 0.0, 0.0, 0.75), false, 2)

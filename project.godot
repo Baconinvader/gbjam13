@@ -41,6 +41,7 @@ enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 [gui]
 
 theme/custom="uid://cwhpwytkgxfcn"
+theme/custom_font="uid://bcdrldvg7qtyi"
 
 [input]
 

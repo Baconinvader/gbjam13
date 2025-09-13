@@ -13,6 +13,8 @@ script = ExtResource("1_0xm2m")
 
 [node name="ui" type="CanvasLayer" parent="."]
 
+[node name="screen" type="Node" parent="ui"]
+
 [node name="main_text_box" parent="ui" instance=ExtResource("2_1bvp3")]
 unique_name_in_owner = true
 
