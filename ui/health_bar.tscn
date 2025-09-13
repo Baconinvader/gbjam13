@@ -6,7 +6,7 @@
 prop_name = "health"
 max_prop_name = "max_health"
 block_size = Vector2(3, 8)
-block_start_offset = Vector2(24, 2)
+block_start_offset = Vector2(22, 2)
 block_sep = 2.0
 text = "HP:"
 max_update_ticks = 4

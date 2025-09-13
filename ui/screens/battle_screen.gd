@@ -87,3 +87,5 @@ func update_enemy_combatant_view():
 		view.combatant = new_combatant_to_show
 	
 			
+func _on_drawn_card_list_highlighted_card_set(card: Card) -> void:
+	%card_info.card = card

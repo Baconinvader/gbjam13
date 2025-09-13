@@ -4,4 +4,5 @@
 
 [node name="Card" instance=ExtResource("1_8t8qw")]
 card_name = "TC 3"
+description = "desc3"
 base_use_cost = 3

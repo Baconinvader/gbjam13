@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://c0wthngsgpq5w"]
+[gd_scene load_steps=9 format=3 uid="uid://c0wthngsgpq5w"]
 
 [ext_resource type="PackedScene" uid="uid://cs325ktusplbh" path="res://ui/screens/screen.tscn" id="1_dg66r"]
 [ext_resource type="Script" uid="uid://ic51li4l5nut" path="res://ui/screens/battle_screen.gd" id="2_3u2nh"]
 [ext_resource type="PackedScene" uid="uid://b8dftv1v4fqyt" path="res://ui/card/battle_deck_view.tscn" id="3_082eu"]
 [ext_resource type="PackedScene" uid="uid://bis3vpghmgkfp" path="res://ui/card/d_pad_card_list_view.tscn" id="4_o1t0g"]
 [ext_resource type="PackedScene" uid="uid://c7n34jv24ev04" path="res://battle/battle_manager.tscn" id="5_o1t0g"]
+[ext_resource type="PackedScene" uid="uid://1ytm2b6nqav1" path="res://ui/card/info_card_view.tscn" id="6_5lvm0"]
 [ext_resource type="PackedScene" uid="uid://cty6np226i8pg" path="res://ui/battle/combatant_view.tscn" id="6_be5k8"]
 [ext_resource type="PackedScene" uid="uid://87hmwhj67jqm" path="res://ui/battle/player_combatant_view.tscn" id="6_kbaqv"]
 
@@ -33,7 +34,16 @@ offset_top = -31.968
 offset_right = 32.0
 offset_bottom = 32.032
 
-[node name="combatant_views" type="Control" parent="." index="4"]
+[node name="card_info" parent="." index="4" instance=ExtResource("6_5lvm0")]
+unique_name_in_owner = true
+offset_left = 93.0
+offset_top = 52.0
+offset_right = 157.0
+offset_bottom = 100.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="combatant_views" type="Control" parent="." index="5"]
 unique_name_in_owner = true
 anchors_preset = 0
 offset_left = 93.0
@@ -54,3 +64,4 @@ offset_bottom = 49.0
 [connection signal="current_set" from="battle_manager" to="." method="_on_battle_manager_current_set"]
 [connection signal="ended" from="battle_manager" to="." method="_on_battle_manager_ended"]
 [connection signal="card_selected" from="drawn_card_list" to="." method="_on_drawn_card_list_card_selected"]
+[connection signal="highlighted_card_set" from="drawn_card_list" to="." method="_on_drawn_card_list_highlighted_card_set"]

@@ -25,15 +25,22 @@ offset_bottom = 48.0
 texture = ExtResource("2_pg7a5")
 stretch_mode = 2
 
-[node name="icon" type="TextureRect" parent="."]
+[node name="details" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="icon" type="TextureRect" parent="details"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 5.0
 offset_top = 4.0
 offset_right = 27.0
 offset_bottom = 26.0
+stretch_mode = 3
 
-[node name="id" type="Label" parent="."]
+[node name="id" type="Label" parent="details"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -44,7 +51,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "0"
 horizontal_alignment = 1
 
-[node name="cost" type="Label" parent="."]
+[node name="cost" type="Label" parent="details"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 21.0
@@ -54,7 +61,7 @@ offset_bottom = 13.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "1"
 
-[node name="name" type="Label" parent="."]
+[node name="name" type="Label" parent="details"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1

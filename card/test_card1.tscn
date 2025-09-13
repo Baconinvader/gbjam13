@@ -4,3 +4,4 @@
 
 [node name="Card" instance=ExtResource("1_gu7b2")]
 card_name = "Test Card 1"
+description = "desc1"

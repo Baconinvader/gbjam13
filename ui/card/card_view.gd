@@ -23,20 +23,20 @@ var _flipped_up:bool = true
 	
 func update_info():
 	if not flipped_up:
-		%icon.visible = false
-		%cost.visible = false
-		%name.visible = false
+		%details.visible = false
 		#if is_node_ready():
 		#	Err.warn("No card found for CardView %s")
 		%background.texture = back_bg
 		return
 
 	%background.texture = front_bg
-
-	%icon.visible = true
-	%cost.visible = true
-	%name.visible = true
+	%details.visible = true
+	%icon.texture = card.icon
+	
+	update_text()
 		
+## Called by update_info, override as required
+func update_text():
 	%cost.text = "%s" % card.use_cost
 	%name.text = card.card_name
 	%id.text = "%d" % card.card_id
