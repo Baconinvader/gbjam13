@@ -29,6 +29,8 @@ func start(deferred:bool=false):
 		g.main.screen_base_node.add_child.call_deferred(self)
 	else:
 		g.main.screen_base_node.add_child(self)
+		
+	
 	
 
 ## Create a Screen node from name

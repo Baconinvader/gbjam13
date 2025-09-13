@@ -9,7 +9,7 @@ func _set_card(val:Card):
 	update_info()
 	
 ## Whether or not to display the card or the background
-var flipped_up:bool = true:set=_set_flipped_up
+var flipped_up:bool = true:get=_get_flipped_up,set=_set_flipped_up
 func _get_flipped_up() -> bool:
 	if not card:
 		return false

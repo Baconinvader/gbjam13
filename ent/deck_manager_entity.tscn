@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0vemvrm7s87u"]
+
+[ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_k8lre"]
+[ext_resource type="Script" uid="uid://286fl7bumifj" path="res://ent/deck_manager_entity.gd" id="2_0rq0y"]
+
+[node name="DeckManagerEntity" instance=ExtResource("1_k8lre")]
+script = ExtResource("2_0rq0y")
+interactable = true

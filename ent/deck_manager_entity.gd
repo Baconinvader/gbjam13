@@ -1,6 +1,6 @@
 extends Entity
 
-class_name DeckManageEntity
+class_name DeckManagerEntity
 
 func interact():
 	super()

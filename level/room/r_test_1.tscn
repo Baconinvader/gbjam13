@@ -1,9 +1,9 @@
 [gd_scene load_steps=3 format=3 uid="uid://08yfsg0hhbaf"]
 
 [ext_resource type="PackedScene" uid="uid://c4xcq8a5fqeur" path="res://level/room.tscn" id="1_6a78d"]
-[ext_resource type="PackedScene" uid="uid://c0vemvrm7s87u" path="res://ent/deck_manage_entity.tscn" id="2_opc8v"]
+[ext_resource type="PackedScene" uid="uid://c22q4v8lhbdmu" path="res://ent/battle_test_entity.tscn" id="2_opc8v"]
 
 [node name="RTest1" instance=ExtResource("1_6a78d")]
 
-[node name="DeckManageEntity" parent="entities" index="4" instance=ExtResource("2_opc8v")]
+[node name="BattleTestEntity" parent="entities" index="4" instance=ExtResource("2_opc8v")]
 position = Vector2(72, 72)

@@ -66,6 +66,7 @@ func add_card(card:Card) -> bool:
 		
 	%card_nodes.add_child(card)
 	cards.append(card)
+	reset_available()
 	card.deck = self
 	
 	var named_card_list:Array = cards_dict.get(card.card_name, [])
@@ -86,6 +87,7 @@ func remove_card(card:Card) -> bool:
 	
 	%card_nodes.remove_child(card)
 	cards.pop_at(card_index)
+	reset_available()
 	card.deck = null
 	
 	var named_card_list:Array = cards_dict.get(card.card_name, [])
@@ -116,8 +118,6 @@ func move_card(card:Card, to_deck:Deck) -> bool:
 		
 	return true
 	
-	
-
 ## Remove all cards
 func clear_cards():
 	while cards:
@@ -145,9 +145,49 @@ func set_cards_from_names(new_card_names:Array[String]):
 		new_cards.append(new_card)
 	set_cards(new_cards)
 	
+## Draw the top card from the available cards
+func draw_card(front:bool=false) -> Card:
+	if available_cards.is_empty():
+		Err.err("Attempted to draw Card from Deck %s, but available_cards was empty" % self)
+		return null
+	
+	var card:Card
+	if front:
+		card = available_cards.pop_front()
+	else:
+		card = available_cards.pop_back()
+	return card
+
+func add_available_card(card:Card, front:bool=true):
+	if card in available_cards:
+		Err.err("Attempted to add Card %s to Deck %s available cards, but it was already present" % [card, self])
+		return false
+		
+	if front:
+		available_cards.push_front(card)
+	else:
+		available_cards.push_back(card)
+
+## Shuffle the available cards
+func shuffle_available():
+	available_cards.shuffle()
+	
+	
+## Make available cards a copy of card_list
+func reset_available():
+	available_cards = cards.duplicate()
+	
+## Randomly shuffle cards
+func organise_shuffle():
+	cards.shuffle()
+	reset_available()
+	cards_reordered.emit()
+	
+	
 ## Organise card list low -> high cost
 func organise_by_cost():
 	cards.sort_custom(_card_sort_cost)
+	reset_available()
 	cards_reordered.emit()
 func _card_sort_cost(a:Card, b:Card) -> bool:
 	return a.base_use_cost < b.base_use_cost
@@ -163,6 +203,7 @@ func organise_by_name():
 		new_cards.append_array(cards_of_name)
 	# Shouldn't usually set cards directly but since values are all the same it should work
 	cards = new_cards
+	reset_available()
 	cards_reordered.emit()
 		
 	

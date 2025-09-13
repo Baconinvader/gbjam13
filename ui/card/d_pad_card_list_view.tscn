@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://bis3vpghmgkfp"]
+
+[ext_resource type="PackedScene" uid="uid://b5t0mc7f6gebk" path="res://ui/card/card_list_view.tscn" id="1_17d3h"]
+[ext_resource type="Script" uid="uid://baaujoulk0xfs" path="res://ui/card/d_pad_card_list_view.gd" id="2_h4t01"]
+
+[node name="DPadCardListView" instance=ExtResource("1_17d3h")]
+custom_minimum_size = Vector2(64, 64)
+anchor_right = 0.4
+anchor_bottom = 0.444
+offset_right = 0.0
+offset_bottom = 0.0639954
+script = ExtResource("2_h4t01")
+card_offset = Vector2(34, 16)
+highlight_up_action = "up"
+highlight_down_action = "down"
+highlight_left_action = "left"
+highlight_right_action = "right"
+card_diff_sep = 0.0
+card_same_sep = 0.0
+
+[node name="list_node_ctl" parent="." index="1"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5

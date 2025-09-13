@@ -51,6 +51,12 @@ func _get_room() -> Room:
 	if not level:
 		return null
 	return level.room
+	
+### MANAGERS
+var battle_manager:BattleManager = null
+var battle_screen:BattleScreen:get=_get_battle_screen
+func _get_battle_screen() -> BattleScreen:
+	return g.current_screen as BattleScreen
 
 ### SETTINGS
 ## Emitted whenever any of the volume variables are changed
