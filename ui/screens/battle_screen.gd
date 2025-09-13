@@ -36,10 +36,15 @@ func setup_combatants(enemies:Array[Combatant]):
 	for enemy:Combatant in enemies:
 		%battle_manager.add_combatant(enemy)
 	
+## Get one of the numbered combatant views
+func get_combatant_view(index:int) -> CombatantView:
+	var view:CombatantView = %combatant_views.get_node("%s" % index)
+	return view
 	
 func start(deferred:bool=false):
 	super(deferred)
 	%battle_manager.start()
+	update_enemy_combatant_view()
 
 func draw_new_cards():
 	drawn_cards.clear()
@@ -62,3 +67,23 @@ func _on_drawn_card_list_card_selected(card: Card) -> void:
 	if not turn_card:
 		turn_card = card
 	card_selected.emit(card)
+
+
+func _on_battle_manager_combatant_added(combatant: Combatant) -> void:
+	update_enemy_combatant_view()
+
+func _on_battle_manager_combatant_removed(combatant: Combatant) -> void:
+	update_enemy_combatant_view()
+	
+func update_enemy_combatant_view():
+	var new_combatant_to_show:Combatant = null
+	for combatant:Combatant in %battle_manager.combatants:
+		if combatant.side == "Enemy":
+			new_combatant_to_show = combatant
+			break
+			
+	var view:CombatantView = get_combatant_view(0)
+	if view.combatant != new_combatant_to_show:
+		view.combatant = new_combatant_to_show
+	
+			

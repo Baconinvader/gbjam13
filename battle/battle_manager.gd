@@ -54,6 +54,8 @@ func add_combatant(combatant:Combatant):
 	if is_instance_valid(combatant.old_owner):
 		combatant.old_owner.remove_child(combatant)
 	add_child(combatant)
+	combatant_added.emit(combatant)
+signal combatant_added(combatant:Combatant)
 
 func remove_combatant(combatant:Combatant):
 	if not combatant in combatants:
@@ -74,6 +76,8 @@ func remove_combatant(combatant:Combatant):
 		combatant.old_owner.add_child(combatant)
 	else:
 		combatant.queue_free()
+	combatant_removed.emit(combatant)
+signal combatant_removed(combatant:Combatant)
 	
 func _on_combatant_died(combatant:Combatant):
 	remove_combatant(combatant)

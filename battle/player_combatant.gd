@@ -2,6 +2,9 @@ extends Combatant
 
 class_name PlayerCombatant
 
+var max_luck:float = 10.0
+var luck:float = max_luck
+
 func _input(ev: InputEvent) -> void:
 	if not g.battle_screen or g.battle_manager.current != self:
 		return

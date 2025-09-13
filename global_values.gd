@@ -2,6 +2,9 @@ extends Node
 
 
 var player:Player = null
+var player_combatant:get=_get_player_combatant
+func _get_player_combatant() -> PlayerCombatant:
+	return player.combatant
 
 signal player_ready(val:Player)
 signal main_ready

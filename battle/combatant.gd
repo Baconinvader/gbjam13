@@ -33,10 +33,12 @@ func _ready() -> void:
 	old_owner = get_parent()
 	
 func die():
+	info_updated.emit()
 	died.emit(self)
 signal died(combatant:Combatant)
 
 func change_health(amount:float):
+	info_updated.emit()
 	health += amount
 
 ## Do damage to this Combatant
@@ -47,6 +49,7 @@ func do_damage(amount:float):
 	
 func start_turn():
 	turn_started.emit(self)
+	info_updated.emit()
 	do_turn()
 	
 ## Called when the BattleManager this Combatant is added to starts
@@ -58,7 +61,11 @@ func _on_battle_started():
 ## Do anything required for this Combatant's turn
 ## Override as required but made sure to emit turn_ended
 func do_turn():
+	info_updated.emit()
 	turn_ended.emit(self)
 
 signal turn_started(combatant:Combatant)
 signal turn_ended(combatant:Combatant)
+
+## Emitted when any info changes about the Combatant changes, used by CombatantView
+signal info_updated()

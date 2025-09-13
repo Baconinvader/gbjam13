@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://csn07jgy34ovm"]
+
+[ext_resource type="Script" uid="uid://376ywacc4p1k" path="res://ui/bar.gd" id="1_1ve4i"]
+
+[node name="Bar" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_1ve4i")
+
+[node name="text" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 10.0
+
+[node name="marker" type="Marker2D" parent="."]
+gizmo_extents = 12.0

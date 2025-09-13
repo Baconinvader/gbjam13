@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://87hmwhj67jqm"]
+
+[ext_resource type="PackedScene" uid="uid://cty6np226i8pg" path="res://ui/battle/combatant_view.tscn" id="1_k4mvg"]
+[ext_resource type="Script" uid="uid://bfpkp8qexry78" path="res://ui/battle/player_combatant_view.gd" id="2_rcntb"]
+[ext_resource type="PackedScene" uid="uid://drfid6w8v6fdi" path="res://ui/luck_bar.tscn" id="3_7d2ly"]
+
+[node name="PlayerCombatantView" instance=ExtResource("1_k4mvg")]
+script = ExtResource("2_rcntb")
+
+[node name="background" parent="." index="0"]
+visible = false
+
+[node name="name" parent="." index="1"]
+text = "player"
+
+[node name="luck_bar" parent="." index="3" instance=ExtResource("3_7d2ly")]
+unique_name_in_owner = true
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 8.0
+offset_bottom = 32.0
+text = "LCK:"

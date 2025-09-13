@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://drfid6w8v6fdi"]
+
+[ext_resource type="PackedScene" uid="uid://csn07jgy34ovm" path="res://ui/bar.tscn" id="1_3kvka"]
+
+[node name="LuckBar" instance=ExtResource("1_3kvka")]
+global_node = "player_combatant"
+prop_name = "luck"
+max_prop_name = "max_luck"
+block_size = Vector2(3, 8)
+block_start_offset = Vector2(28, 2)
+block_sep = 2.0
+block_colour = Color(1, 1, 0, 1)
+text = "HP:"
+max_update_ticks = 4
