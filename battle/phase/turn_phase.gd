@@ -49,6 +49,32 @@ var prev_phase_data:Dictionary[String,Variant] = {}
 var is_started:bool = false
 var is_ended:bool = false
 
+## If set, wait for player to press A before continuing
+@export var waiting_for_confirmation:bool = false:set=_set_waiting_for_confirmation
+func _set_waiting_for_confirmation(val:bool):
+	var old_val:bool = waiting_for_confirmation
+	waiting_for_confirmation = val
+	if old_val and not val:
+		confirmations += 1
+		waiting_for_confirmation_ended.emit(self)
+		if end_on_first_confirmation:
+			if not is_node_ready() or not is_started or is_ended:
+				Err.warn("Attempted to end TurnPhase %s due to end_on_first_confirmation, but it's state was invalid" % self)
+			else:
+				end()
+		
+	elif not old_val and val:
+		waiting_for_confirmation_started.emit(val)
+		
+## Incremented each time waiting_for_confirmation set, use to keep track of progress
+var confirmations:int = 0
+		
+## If set, the first time waiting_for_confirmation is unset, this TurnPhase will end
+@export var end_on_first_confirmation:bool=false
+	
+signal waiting_for_confirmation_started(phase:TurnPhase)
+signal waiting_for_confirmation_ended(phase:TurnPhase)
+
 ## Start the phase, override as required
 func start(data:Dictionary[String,Variant]={}):
 	if is_started:
@@ -122,6 +148,14 @@ func get_ended_text() -> String:
 
 func _on_timer_timeout() -> void:
 	end({})
+	
+func _input(ev: InputEvent) -> void:
+	if not is_started or is_ended:
+		return
+		
+	if waiting_for_confirmation:
+		if ev.is_action_pressed("a"):
+			waiting_for_confirmation = false
 	
 func _to_string() -> String:
 	if not is_instance_valid(self):

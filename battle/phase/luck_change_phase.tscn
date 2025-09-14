@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://c4rvgyvsqr5ad"]
+
+[ext_resource type="PackedScene" uid="uid://twh6tlpwmdbr" path="res://battle/phase/turn_phase.tscn" id="1_3bg17"]
+[ext_resource type="Script" uid="uid://csge2xbx1g4fq" path="res://battle/phase/luck_change_phase.gd" id="2_3bg17"]
+
+[node name="LuckChangePhase" instance=ExtResource("1_3bg17")]
+script = ExtResource("2_3bg17")
+target_self = true
+waiting_for_confirmation = true
+end_on_first_confirmation = true

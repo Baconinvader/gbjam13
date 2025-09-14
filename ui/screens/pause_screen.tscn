@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://csrt156twfnbh"]
+
+[ext_resource type="PackedScene" uid="uid://cs325ktusplbh" path="res://ui/screens/screen.tscn" id="1_pd7ce"]
+[ext_resource type="PackedScene" uid="uid://7nq6bi8cfch1" path="res://ui/d_pad_select.tscn" id="2_m2bf8"]
+[ext_resource type="Script" uid="uid://hsmbt1f0dj0v" path="res://ui/screens/pause_screen.gd" id="2_qaqnv"]
+[ext_resource type="Texture2D" uid="uid://cxcy6c4tbytkg" path="res://res/gfx/ui/screen_icon_deck_manage.tres" id="4_ygp33"]
+[ext_resource type="Texture2D" uid="uid://cbeo4xrd0mqmu" path="res://res/gfx/ui/screen_icon_exit.tres" id="5_vbeyu"]
+
+[node name="PauseScreen" instance=ExtResource("1_pd7ce")]
+script = ExtResource("2_qaqnv")
+
+[node name="screen_select" parent="." index="1" instance=ExtResource("2_m2bf8")]
+unique_name_in_owner = true
+layout_mode = 1
+dir_node_paths = Dictionary[Vector2i, NodePath]({
+Vector2i(-1, -1): NodePath(""),
+Vector2i(-1, 0): NodePath(""),
+Vector2i(-1, 1): NodePath(""),
+Vector2i(0, -1): NodePath("up_deck_manage"),
+Vector2i(0, 0): NodePath(""),
+Vector2i(0, 1): NodePath("down_exit"),
+Vector2i(1, -1): NodePath(""),
+Vector2i(1, 0): NodePath(""),
+Vector2i(1, 1): NodePath("")
+})
+
+[node name="up_deck_manage" type="TextureButton" parent="screen_select" index="1"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 3.0
+offset_right = 88.0
+offset_bottom = 35.0
+texture_normal = ExtResource("4_ygp33")
+
+[node name="down_exit" type="TextureButton" parent="screen_select" index="2"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 48.0
+offset_right = 88.0
+offset_bottom = 80.0
+texture_normal = ExtResource("5_vbeyu")
+
+[connection signal="selected" from="screen_select" to="." method="_on_screen_select_selected"]
+[connection signal="pressed" from="screen_select/up_deck_manage" to="." method="_on_up_deck_manage_pressed"]
+[connection signal="pressed" from="screen_select/down_exit" to="." method="_on_down_exit_pressed"]

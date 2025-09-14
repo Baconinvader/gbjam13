@@ -6,6 +6,10 @@ class_name BattleScreen
 
 @onready var text_box:TextBox
 
+## Whether or not we are currentl in the luck minigame
+## Set by start_luck_game/end_luck_game
+var in_luck_game:bool = false
+
 ## Last set of drawn cards
 var drawn_cards:Array[Card] = []
 
@@ -36,6 +40,7 @@ func _ready():
 	super()
 	g.player.deck.reset_available()
 	%deck.deck = g.player.deck
+	%luck_game_base.visible = false
 	
 var current_combatant:Combatant:get=_get_current_combatant
 func _get_current_combatant() -> Combatant:
@@ -68,7 +73,7 @@ func draw_new_cards():
 	for i in 4:
 		draw_card(false)
 	
-	%drawn_card_list.current_dirs = %drawn_card_list.DIRS
+	%drawn_card_list.current_dirs = %drawn_card_list.DIRS.duplicate()
 	%drawn_card_list.card_list = drawn_cards
 	new_cards_drawn.emit()
 signal new_cards_drawn()
@@ -131,7 +136,8 @@ func _on_battle_manager_ended(winning_side: String) -> void:
 	queue_free()
 
 func _on_battle_manager_current_set() -> void:
-	turn_card = null
+	if not g.battle_manager or not g.battle_manager.current or g.battle_manager.current.side == "Player":
+		turn_card = null
 	
 func _on_drawn_card_list_card_selected(card: Card) -> void:
 	if not card.can_use():
@@ -195,7 +201,71 @@ func _on_drawn_card_list_highlighted_card_set(card: Card) -> void:
 func _on_battle_manager_current_phase_started(phase: TurnPhase) -> void:
 	var phase_text:String = phase.get_started_text()
 	if phase_text: set_text(phase_text)
+	phase.waiting_for_confirmation_started.connect(_on_phase_waiting_for_confirmation_started)
+	phase.waiting_for_confirmation_ended.connect(_on_phase_waiting_for_confirmation_ended)
 
 func _on_battle_manager_current_phase_ended(phase: TurnPhase) -> void:
 	var phase_text:String = phase.get_ended_text()
 	if phase_text: set_text(phase_text)
+	phase.waiting_for_confirmation_started.disconnect(_on_phase_waiting_for_confirmation_started)
+	phase.waiting_for_confirmation_ended.disconnect(_on_phase_waiting_for_confirmation_ended)
+	
+func _on_phase_waiting_for_confirmation_started(phase:TurnPhase):
+	%text_box.progress.visible = true
+func _on_phase_waiting_for_confirmation_ended(phase:TurnPhase):
+	%text_box.progress.visible = false
+	
+signal luck_game_started()
+signal luck_game_ended(success:bool)
+	
+func start_luck_game(game_time:float):
+	if not turn_card:
+		Err.err("Attempted to start luck game, but there was no turn_card")
+		return
+	
+	in_luck_game = true
+	
+	set_text("Select a card > %d" % turn_card.use_cost)
+	%drawn_card_list.visible = false
+	%luck_game_base.visible = true
+	
+	%luck_game_card_list.card_list = %drawn_card_list.card_list
+	%luck_game_card_list.current_dirs = %drawn_card_list.current_dirs
+	
+	%luck_game_timer.wait_time = game_time
+	%luck_game_timer.start()
+	
+	luck_game_started.emit()
+
+
+func _on_luck_game_timer_timeout() -> void:
+	if in_luck_game:
+		end_luck_game(null)
+
+func _on_luck_game_card_list_card_selected(card: Card) -> void:
+	if not in_luck_game:
+		Err.err("luck game card list selected Card out of luck game")
+	end_luck_game(card)
+
+func _on_luck_game_card_list_highlighted_card_set(_card: Card) -> void:
+	pass
+	#set_text("%d %s %d" % [card.use_cost,
+	#">" if card.use_cost >= turn_card.use_cost else "<",
+	#turn_card.use_cost])
+
+
+## Called via selection or timeout
+func end_luck_game(chosen_card:Card):
+	in_luck_game = false
+	%drawn_card_list.visible = true
+	%luck_game_base.visible = false
+	
+	var success:bool
+	if chosen_card.use_cost >= turn_card.use_cost:
+		success = true
+	else:
+		success = false
+		
+	luck_game_ended.emit(success)
+		
+	

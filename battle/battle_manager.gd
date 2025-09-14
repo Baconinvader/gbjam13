@@ -59,7 +59,25 @@ func _set_current_index(val:int):
 	_current = combatants[_current_index] if _current_index != -1 else null
 	current_set.emit()
 signal current_set()
-				
+			
+## Shortcut to first Combatant who doesn't share a side
+var current_opponent:Combatant:get=_get_first_opponent
+func _get_first_opponent() -> Combatant:
+	if not _current:
+		return null
+	for combatant:Combatant in combatants:
+		if combatant.side != _current.side:
+			return combatant
+	return null
+
+## Shortcut to name of current Combatant
+var current_name:String:
+	get: return _current.combatant_name if _current else ""
+	
+## Shortcut to name of current opponent
+var current_opponent_name:String:
+	get: return current_opponent.combatant_name if current_opponent else ""
+			
 # Current TurnPhase of current Combatant
 var current_phase:TurnPhase:get=_get_current_phase
 func _get_current_phase() -> TurnPhase:

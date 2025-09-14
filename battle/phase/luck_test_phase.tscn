@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cf6l0aqje16q2"]
+
+[ext_resource type="PackedScene" uid="uid://twh6tlpwmdbr" path="res://battle/phase/turn_phase.tscn" id="1_vl3y6"]
+[ext_resource type="Script" uid="uid://ct5ej2smt67o5" path="res://battle/phase/luck_test_phase.gd" id="2_vl3y6"]
+
+[node name="LuckTestPhase" instance=ExtResource("1_vl3y6")]
+script = ExtResource("2_vl3y6")
+base_started_text = "{{g.battle_manager.current.combatant_name}} tests your luck..."
+waiting_for_confirmation = true
+
+[connection signal="waiting_for_confirmation_ended" from="." to="." method="_on_waiting_for_confirmation_ended"]

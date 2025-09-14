@@ -5,4 +5,5 @@
 
 [node name="DamagePhase" instance=ExtResource("1_2fhlg")]
 script = ExtResource("2_6ws8h")
-phase_time = 0.5
+waiting_for_confirmation = true
+end_on_first_confirmation = true

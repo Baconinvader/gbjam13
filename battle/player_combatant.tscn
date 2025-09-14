@@ -9,3 +9,4 @@ combatant_name = "Player"
 side = "Player"
 
 [connection signal="turn_ended" from="." to="." method="_on_turn_ended"]
+[connection signal="turn_started" from="." to="." method="_on_turn_started"]

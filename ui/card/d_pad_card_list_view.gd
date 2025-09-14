@@ -18,7 +18,7 @@ const DIRS:Array[Vector2] = [
 		Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT
 	]
 ## Used for if less that 4 cards drawn
-@onready var current_dirs:Array[Vector2] = DIRS:set=_set_current_dirs
+@onready var current_dirs:Array[Vector2] = DIRS.duplicate():set=_set_current_dirs
 func _set_current_dirs(val:Array[Vector2]):
 	current_dirs = val
 	if card_list.size() > current_dirs.size():
@@ -43,19 +43,23 @@ func get_shown_card_count(first_i:int) -> int:
 	
 	
 func _input(ev: InputEvent) -> void:
-	if allow_selection and not card_view_list.is_empty():
+	if is_visible_in_tree() and allow_selection and not card_view_list.is_empty():
+		var new_highlighted_index:int = -1
 		if highlight_up_action and ev.is_action_pressed(highlight_up_action):
-			highlighted_index = current_dirs.find(Vector2.UP)
+			new_highlighted_index = current_dirs.find(Vector2.UP)
 		elif highlight_down_action and ev.is_action_pressed(highlight_down_action):
-			highlighted_index = current_dirs.find(Vector2.DOWN)
+			new_highlighted_index = current_dirs.find(Vector2.DOWN)
 		elif highlight_left_action and ev.is_action_pressed(highlight_left_action):
-			highlighted_index = current_dirs.find(Vector2.LEFT)
+			new_highlighted_index = current_dirs.find(Vector2.LEFT)
 		elif highlight_right_action and ev.is_action_pressed(highlight_right_action):
-			highlighted_index = current_dirs.find(Vector2.RIGHT)
+			new_highlighted_index = current_dirs.find(Vector2.RIGHT)
 			
 		elif select_action and ev.is_action_pressed(select_action):
 			if highlighted_card:
 				card_selected.emit(highlighted_card)
+				
+		if new_highlighted_index != -1:
+			highlighted_index = new_highlighted_index
 	
 func _draw() -> void:
 	super()

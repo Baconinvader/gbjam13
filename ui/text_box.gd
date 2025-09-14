@@ -12,8 +12,16 @@ class_name TextBox
 ## If set, box is shown/hidden based on whether there is a line
 @export var hide_on_no_line:bool = true
 
+## Whether or not this TextBox can grab focus
+@export var can_have_focus:bool = true
+
 ## The dialogue resource
-var resource: DialogueResource
+var resource: DialogueResource:
+	set(val):
+		var old_val:DialogueResource = resource
+		resource = val
+		if old_val and not resource:
+			dialogue_ended.emit(null)
 
 ## Temporary game states
 var temporary_game_states: Array = []
@@ -42,8 +50,12 @@ var dialogue_line: DialogueLine:
 				# The dialogue has finished so hide the balloon
 				visible = false
 				#queue_free()
+			dialogue_ended.emit(resource)
 	get:
 		return dialogue_line
+		
+signal dialogue_started(res:DialogueResource)
+signal dialogue_ended(res:DialogueResource)
 
 ## A cooldown timer for delaying the balloon hide when encountering a mutation.
 var mutation_cooldown: Timer = Timer.new()
@@ -102,7 +114,7 @@ func start(dialogue_resource: DialogueResource, title: String, extra_game_states
 	is_waiting_for_input = false
 	resource = dialogue_resource
 	self.dialogue_line = await resource.get_next_dialogue_line(title, temporary_game_states)
-
+	dialogue_started.emit(resource)
 
 ## Apply any changes to the balloon given a new [DialogueLine].
 func apply_dialogue_line() -> void:
@@ -110,8 +122,9 @@ func apply_dialogue_line() -> void:
 
 	progress.hide()
 	is_waiting_for_input = false
-	balloon.focus_mode = Control.FOCUS_ALL
-	balloon.grab_focus()
+	if can_have_focus:
+		balloon.focus_mode = Control.FOCUS_ALL
+		balloon.grab_focus()
 
 	character_label.visible = not dialogue_line.character.is_empty()
 	character_label.text = tr(dialogue_line.character, "dialogue")
@@ -141,8 +154,9 @@ func apply_dialogue_line() -> void:
 		next(dialogue_line.next_id)
 	else:
 		is_waiting_for_input = true
-		balloon.focus_mode = Control.FOCUS_ALL
-		balloon.grab_focus()
+		if can_have_focus:
+			balloon.focus_mode = Control.FOCUS_ALL
+			balloon.grab_focus()
 
 
 ## Go to the next line
@@ -165,6 +179,9 @@ func _on_mutated(_mutation: Dictionary) -> void:
 		will_hide_balloon = true
 		mutation_cooldown.start(0.1)
 
+func _input(event: InputEvent) -> void:
+	if not can_have_focus:
+		_on_balloon_gui_input(event)
 
 func _on_balloon_gui_input(event: InputEvent) -> void:
 	# See if we need to skip typing of the dialogue
@@ -180,12 +197,14 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 	if dialogue_line.responses.size() > 0: return
 
 	# When there are no response options the balloon itself is the clickable thing
-	get_viewport().set_input_as_handled()
+	if can_have_focus:
+		get_viewport().set_input_as_handled()
 
-	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
-		next(dialogue_line.next_id)
-	elif event.is_action_pressed(next_action) and get_viewport().gui_get_focus_owner() == balloon:
-		next(dialogue_line.next_id)
+	#if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+	#	next(dialogue_line.next_id)
+	if next_action and event.is_action_pressed(next_action):
+		if get_viewport().gui_get_focus_owner() == balloon or not can_have_focus:
+			next(dialogue_line.next_id)
 
 
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:

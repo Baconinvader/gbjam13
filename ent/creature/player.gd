@@ -33,3 +33,8 @@ func _on_entity_tile_changed(old_tile:Vector2i):
 	super(old_tile)
 	for room_ent:Entity in room.entities:
 		room_ent.update_player_tile(old_tile)
+		
+func _input(ev: InputEvent) -> void:
+	if ev.is_action_pressed("start"):
+		var pause_screen:PauseScreen = Screen.create_from_name("pause_screen")
+		pause_screen.start()

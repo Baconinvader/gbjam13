@@ -60,6 +60,13 @@ func _get_selected_node() -> Node:
 	Vector2i(-1,1):true,
 	Vector2i(1,1):true
 }
+func can_highlight_dir(dir:Vector2i) -> bool:
+	if not enabled_directions.get(dir, false):
+		return false
+	if not get_dir_node(dir):
+		return false
+	return true
+		
 
 ## Path to Node (if any), related to a specific direction
 @export var dir_node_paths:Dictionary[Vector2i,NodePath] = {
@@ -82,30 +89,32 @@ func get_dir_node(dir:Vector2i):
 	return get_node_or_null(np)
 
 func _input(ev: InputEvent) -> void:
-	var k_ev := ev as InputEventAction
+	var k_ev := ev as InputEventKey
 	if k_ev:
 		
 		if ev.is_action_pressed("up") or ev.is_action_pressed("down") or ev.is_action_pressed("left") or ev.is_action_pressed("right") or \
 			ev.is_action_released("up") or ev.is_action_released("down") or ev.is_action_released("left") or ev.is_action_released("right"):
 				update_highlighted_dir()
 		
-		if k_ev.action in select_input_names:
-			if (select_on_release and ev.is_released()) or (not select_on_release and ev.is_pressed()):
+		for inp_name:String in select_input_names:
+			if (select_on_release and ev.is_action_released(inp_name)) or (not select_on_release and ev.is_action_pressed(inp_name)):
 				do_select()
-				
+				break
+
 func update_highlighted_dir():
 	var new_dir:Vector2i = Vector2i.ZERO
-	if Input.is_action_pressed("up"):
+	if Input.is_action_pressed("up") or Input.is_action_just_released("up"):
 		new_dir.y -= 1
-	elif Input.is_action_pressed("down"):
+	elif Input.is_action_pressed("down") or Input.is_action_just_released("down"):
 		new_dir.y += 1
-	elif Input.is_action_pressed("left"):
+	elif Input.is_action_pressed("left") or Input.is_action_just_released("left"):
 		new_dir.x -= 1
-	elif Input.is_action_pressed("right"):
+	elif Input.is_action_pressed("right") or Input.is_action_just_released("right"):
 		new_dir.x += 1
 		
-	if enabled_directions.get(new_dir):
+	if can_highlight_dir(new_dir):
 		highlighted_dir = new_dir
+	update_cursor()
 		
 ## Actually select a direction, override as required
 ## Or use signal I guess
@@ -124,10 +133,10 @@ func update_cursor():
 		
 	%cursor.visible = true
 	
-	if move_cursor_to_dir_node and selected_node:
-		%cursor.global_position = selected_node.global_position
+	if move_cursor_to_dir_node and highlighted_node:
+		%cursor.global_position = highlighted_node.global_position
 	else:
-		%cursor.position = selected_dir*cursor_dist
+		%cursor.position = highlighted_dir*cursor_dist
 		
 	
 	

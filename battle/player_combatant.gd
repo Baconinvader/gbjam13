@@ -59,4 +59,7 @@ func reset():
 	super()
 
 func _on_turn_ended(_combatant: Combatant) -> void:
+	pass
+
+func _on_turn_started(combatant: Combatant) -> void:
 	g.battle_screen.discard_drawn_cards()
