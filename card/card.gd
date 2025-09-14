@@ -36,19 +36,54 @@ func _init() -> void:
 ## Deck currently managing this card, if any
 var deck:Deck = null
 
+## Use over player_combatant directly in case we need to make changes in future
+var user:Combatant:get=_get_user
+func _get_user() -> Combatant:
+	return g.player_combatant
+
 ## Custom checks to see if a specific Card can be added to a specific Deck
 ## Overwrite as required
 func can_add_to_deck(deck:Deck) -> bool:
 	return true
+
+## Whether or not this card can currently be used by the Player
+func can_use() -> bool:
+	if g.player_combatant.luck < use_cost:
+		return false
+	return true
+	
+## Called to begin the use of this card
+func start_use():
+	use_started.emit(self)
+	g.player_combatant.change_luck(-use_cost)
+	do_use()
+signal use_started(card:Card)
+
+## Actually do the effects associated with this card
+## Overwrite as requried, make sure to call end_use or cancel_use at some point
+func do_use():
+	user.add_named_turn_phase("card_end_phase")
+	
+func end_use():
+	use_ended.emit(self)
+signal use_ended(card:Card)
+
+func cancel_use():
+	use_cancelled.emit(self)
+signal use_cancelled(card:Card)
 
 func _ready() -> void:
 	icon_override = icon_override
 
 ## Get the default icon for a card at the icons path
 func get_default_icon() -> Texture2D:
-	var icon_path:String = "%s%s_icon.tres" % [CARD_ICON_BASE_PATH, card_name]
+	var card_scene_path_name:String = scene_file_path
+	var card_scene_file_name:String = card_scene_path_name.get_file()
+	var card_scene_name:String = card_scene_file_name.get_basename()
+	
+	var icon_path:String = "%s%s_icon.tres" % [CARD_ICON_BASE_PATH, card_scene_name]
 	if not ResourceLoader.exists(icon_path):
-		Err.warn("No Card icon found with resource path %s, defaulting to fallback" % icon_path)
+		Err.warn("No Card icon found with resource path %s, defaulting to fallback" % icon_path, 0)
 		icon_path = "res://res/gfx/card/icons/fallback_icon.tres"
 		
 	var card_icon:Texture2D = load(icon_path)

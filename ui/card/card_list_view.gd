@@ -91,9 +91,15 @@ var first_draw_index:int = 0
 ## Emitted whenever highlighted_view/highlighted_index set
 signal highlighted_card_set(card:Card)
 	
-var highlighted_card:Card:get=_get_highlighted_card
+var highlighted_card:Card:get=_get_highlighted_card,set=_set_highlighted_card
 func _get_highlighted_card() -> Card:
 	return highlighted_view.card if highlighted_view else null
+func _set_highlighted_card(val:Card):
+	if not val:
+		highlighted_view = null
+		return
+	# Find view for card
+	highlighted_view = card_views.get(val)
 	
 ## Emitted whenever currently highlighted card is selected
 signal card_selected(card:Card)

@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://bkl5f2yohnsr6"]
+
+[ext_resource type="PackedScene" uid="uid://twh6tlpwmdbr" path="res://battle/phase/turn_phase.tscn" id="1_cgwph"]
+[ext_resource type="Script" uid="uid://21iycckr3xmx" path="res://battle/phase/card_end_phase.gd" id="2_cgwph"]
+
+[node name="CardEndPhase" instance=ExtResource("1_cgwph")]
+script = ExtResource("2_cgwph")

@@ -363,7 +363,7 @@ func _ready():
 	else:
 		base_static_sprite_offset = static_sprite_node.position
 		if static_sprite_node.texture and "test_ent" in static_sprite_node.texture.resource_path:
-			Err.warn("Entity %s had test_ent gfx for static sprite" % self)
+			Err.warn("Entity %s had test_ent gfx for static sprite" % self, 0)
 	
 	show_drop_shadow = show_drop_shadow
 	

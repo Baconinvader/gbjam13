@@ -2,14 +2,28 @@ extends Screen
 
 class_name BattleScreen
 
+@onready var drawn_card_list_node:DPadCardListView = %drawn_card_list
+
 ## Last set of drawn cards
 var drawn_cards:Array[Card] = []
 
 ## Card the player is using this turn
 var turn_card:Card = null:set=_set_turn_card
 func _set_turn_card(val:Card):
+	if turn_card:
+		turn_card.use_cancelled.disconnect(_on_turn_card_use_cancelled)
+		turn_card.use_ended.disconnect(_on_turn_card_use_ended)
+		
 	turn_card = val
+	
+	if turn_card:
+		turn_card.use_cancelled.connect(_on_turn_card_use_cancelled, CONNECT_ONE_SHOT)
+		turn_card.use_ended.connect(_on_turn_card_use_ended, CONNECT_ONE_SHOT)
+		
+	
 	turn_card_set.emit(turn_card)
+	if %drawn_card_list.highlighted_card != turn_card:
+		%drawn_card_list.highlighted_card = turn_card
 
 signal turn_card_set(card:Card)
 	
@@ -47,14 +61,68 @@ func start(deferred:bool=false):
 	update_enemy_combatant_view()
 
 func draw_new_cards():
-	drawn_cards.clear()
+	discard_drawn_cards(false)
 	
 	for i in 4:
-		var drawn_card:Card = g.player.deck.draw_card()
-		drawn_cards.append(drawn_card)
+		draw_card(false)
 	
 	%drawn_card_list.current_dirs = %drawn_card_list.DIRS
 	%drawn_card_list.card_list = drawn_cards
+	new_cards_drawn.emit()
+signal new_cards_drawn()
+
+## Discard all current drawn_cards
+func discard_drawn_cards(update_drawn_card_list:bool=true):
+	for existing_card:Card in drawn_cards.duplicate():
+		discard_card(existing_card, false)
+	
+	if update_drawn_card_list:
+		%drawn_card_list.card_list = drawn_cards
+
+## Discard a Card from drawn_cards
+func discard_card(card:Card, update_drawn_card_list:bool=true):
+	var card_i:int = drawn_cards.find(card)
+	if card_i == -1:
+		Err.err("Attempted to discard Card %s, but it wasn't in drawn_cards" % card)
+		return
+		
+	drawn_cards.remove_at(card_i)
+	card.use_ended.disconnect(_on_drawn_card_use_ended)
+	card.use_started.disconnect(_on_drawn_card_use_started)
+	card.use_cancelled.disconnect(_on_drawn_card_use_cancelled)
+		
+	if update_drawn_card_list:
+		%drawn_card_list.current_dirs.remove_at(card_i)
+		%drawn_card_list.card_list = drawn_cards
+	card_discarded.emit(card)
+	
+signal card_discarded(card:Card)
+
+## Add a card to drawn_cards
+func add_drawn_card(drawn_card:Card, update_drawn_card_list:bool=true):
+	drawn_cards.append(drawn_card)
+	drawn_card.use_ended.connect(_on_drawn_card_use_ended)
+	drawn_card.use_started.connect(_on_drawn_card_use_started)
+	drawn_card.use_cancelled.connect(_on_drawn_card_use_cancelled)
+	
+	if update_drawn_card_list:
+		# Find first "unoccupied" dir
+		for dir in %drawn_card_list.DIRS:
+			if not dir in %drawn_card_list.current_dirs:
+				%drawn_card_list.current_dirs.append(dir)
+				break
+		%drawn_card_list.card_list = drawn_cards
+		
+	drawn_card_added.emit(drawn_card)
+signal drawn_card_added(card:Card)
+
+## Draw a card from Player deck and add to drawn_cards
+func draw_card(update_drawn_card_list:bool=true):
+	if drawn_cards.size() == 4:
+		Err.err("Attempted to draw card, but drawn_cards was already at max size 4")
+		
+	var drawn_card:Card = g.player.deck.draw_card()
+	add_drawn_card(drawn_card, update_drawn_card_list)
 
 func _on_battle_manager_ended(winning_side: String) -> void:
 	print(winning_side)
@@ -62,11 +130,31 @@ func _on_battle_manager_ended(winning_side: String) -> void:
 
 func _on_battle_manager_current_set() -> void:
 	turn_card = null
-
+	
 func _on_drawn_card_list_card_selected(card: Card) -> void:
+	if not card.can_use():
+		return
+		
 	if not turn_card:
 		turn_card = card
 	card_selected.emit(card)
+	
+func _on_turn_card_use_ended(_card:Card):
+	pass
+	
+func _on_turn_card_use_cancelled(_card:Card):
+	pass
+	
+func _on_drawn_card_use_started(card:Card):
+	discard_card(card)
+	
+func _on_drawn_card_use_ended(_card:Card):
+	pass
+	
+func _on_drawn_card_use_cancelled(card:Card):
+	# Re-add
+	add_drawn_card(card)
+	
 
 
 func _on_battle_manager_combatant_added(combatant: Combatant) -> void:

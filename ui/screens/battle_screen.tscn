@@ -33,6 +33,7 @@ offset_left = -32.0
 offset_top = -31.968
 offset_right = 32.0
 offset_bottom = 32.032
+allow_selection = false
 
 [node name="card_info" parent="." index="4" instance=ExtResource("6_5lvm0")]
 unique_name_in_owner = true
@@ -40,8 +41,6 @@ offset_left = 93.0
 offset_top = 52.0
 offset_right = 157.0
 offset_bottom = 100.0
-grow_horizontal = 1
-grow_vertical = 1
 
 [node name="combatant_views" type="Control" parent="." index="5"]
 unique_name_in_owner = true

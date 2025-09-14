@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5gnqjtuoxn6j"]
+
+[ext_resource type="PackedScene" uid="uid://twh6tlpwmdbr" path="res://battle/phase/turn_phase.tscn" id="1_u3m3b"]
+[ext_resource type="Script" uid="uid://fhhjaak6ews5" path="res://battle/phase/player_choose_card_phase.gd" id="2_rhjdh"]
+
+[node name="PlayerChooseCardPhase" instance=ExtResource("1_u3m3b")]
+script = ExtResource("2_rhjdh")
+has_target = false
+target_self = true

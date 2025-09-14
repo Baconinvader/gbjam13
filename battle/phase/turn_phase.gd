@@ -1,0 +1,129 @@
+extends Node
+
+class_name TurnPhase
+
+const PHASE_BASE_PATH:String = "res://battle/phase/"
+
+@export var phase_name_override:String = ""
+var phase_name:String:get=_get_phase_name
+func _get_phase_name() -> String:
+	if phase_name_override:
+		return phase_name_override
+	else:
+		var script:Script = get_script()
+		var s:String = script.get_global_name()
+		return s
+
+## If set, start data for this Phase is sent with this Phase's data when ended
+@export var pass_start_data:bool = true
+## If set, call_deferred used for emitting start signal in start()
+@export var defer_start_signal:bool = false
+
+## If set > 0.0, end on timer
+@export var phase_time:float = -1.0
+
+## Combatant in charge of this Phase, set to default if not set
+@export var combatant:Combatant = null
+## "Target" of this Phase, set to default if not set
+@export var target:Combatant = null
+## Card responsible for this Phase, if any, set to default if not set
+@export var card:Card = null
+
+@export var has_target:bool = true
+## If has_target set and target not set, target set to combatant instead of opponent
+@export var target_self:bool = false
+
+## Data to start this Phase with, updated with values passed to start()
+@export var start_data:Dictionary[String,Variant] = {}
+## May be put in start_data by Combatant
+var prev_phase_data:Dictionary[String,Variant] = {}
+
+var is_started:bool = false
+var is_ended:bool = false
+
+## Start the phase, override as required
+func start(data:Dictionary[String,Variant]={}):
+	if is_started:
+		Err.warn("Attempted to start TurnPhase %s, but it was already ended" % self)
+		return
+		
+	
+	is_started = true
+	start_data.merge(data, true)
+	for maybe_prop_name:String in start_data.keys():
+		if maybe_prop_name in self:
+			set(maybe_prop_name, start_data[maybe_prop_name])
+			
+	if not combatant:
+		combatant = g.battle_manager.current
+	if has_target and not target:
+		if target_self:
+			target = combatant
+		else:
+			var opposition = g.battle_manager.combatants_dict.get(
+				"Enemy" if combatant.side == "Player" else "Player", [])
+			if opposition:
+				target = opposition[0]
+			else:
+				Err.warn("TurnPhase %s tried to select empty opposition")
+	
+	if combatant.side == "Player":
+		card = g.battle_screen.turn_card
+	combatant.current_phase = self
+			
+	print("starting phase ",self)
+		
+			
+	if phase_time >= 0.0:
+		if is_zero_approx(phase_time):
+			_on_timer_timeout.call_deferred()
+		else:
+			%timer.wait_time = phase_time
+			%timer.start()
+		
+	if defer_start_signal:
+		started.emit.call_deferred(self, start_data)
+	else:
+		started.emit(self, start_data)
+signal started(phase:TurnPhase, start_data:Dictionary[String,Variant])
+	
+## End this Phase and pass data to the new Phase.
+## Override or add to pass_data as required
+func end(pass_data:Dictionary[String,Variant]={}):
+	if is_ended:
+		Err.warn("Attempted to end TurnPhase %s, but it was already ended" % self)
+		return
+		
+	print("ending phase ",self)
+		
+	is_ended = true
+	# Copy over start data
+	if pass_start_data:
+		pass_data["start_data"] = start_data
+	ended.emit(self, pass_data)
+	queue_free()
+signal ended(phase:TurnPhase, pass_data:Dictionary[String,Variant])
+
+func _on_timer_timeout() -> void:
+	end({})
+	
+func _to_string() -> String:
+	if not is_instance_valid(self):
+		return "-INV-"
+	var s:String = "%s(%s->%s)_[%d,%d]" % [phase_name,
+	combatant.combatant_name if combatant else "X",
+	target.combatant_name if target else "X",
+	int(is_started), int(is_ended)]
+	
+	return s
+	
+static func create_from_name(phase_name:String, dat:Dictionary[String,Variant]) -> TurnPhase:
+	var phase_path:String = "%s%s.tscn" % [PHASE_BASE_PATH, phase_name]
+	if not ResourceLoader.exists(phase_path):
+		Err.err("No Phase found with scene path %s" % phase_path)
+		
+	var phase_scene:PackedScene = load(phase_path)
+	
+	var phase:TurnPhase = phase_scene.instantiate()
+	phase.start_data = dat
+	return phase

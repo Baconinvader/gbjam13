@@ -4,6 +4,8 @@ class_name BattleManager
 
 var combatants:Array[Combatant] = []
 
+var battle_over:bool = false
+
 ## Get all combatants of a certain side
 func get_combatants_of_side(side:String) -> Array[Combatant]:
 	var side_combatants:Array[Combatant] = []
@@ -18,9 +20,17 @@ func _get_combatants_dict() -> Dictionary[String, Array]:
 	for combatant:Combatant in combatants:
 		var arr:Array = c_dict.get(combatant.side, [])
 		arr.append(combatant)
-		c_dict[combatant.side].append(combatant)
 		c_dict[combatant.side] = arr
 	return c_dict
+	
+## Get all Combatants that are enemies
+var enemies:Array[EnemyCombatant]:get=_get_enemies
+func _get_enemies() -> Array[EnemyCombatant]:
+	var c_enemies:Array[EnemyCombatant] = []
+	for combatant:Combatant in combatants:
+		if combatant.side == "Enemy":
+			c_enemies.append(combatant)
+	return c_enemies
 	
 var current:Combatant = null:get=_get_current,set=_set_current
 var _current:Combatant = null
@@ -39,9 +49,15 @@ func _set_current_index(val:int):
 	_current_index = val
 	_current = combatants[_current_index] if _current_index != -1 else null
 	current_set.emit()
-
 signal current_set()
 				
+# Current TurnPhase of current Combatant
+var current_phase:TurnPhase:get=_get_current_phase
+func _get_current_phase() -> TurnPhase:
+	if not _current:
+		return null
+	return _current.current_phase
+	
 
 func add_combatant(combatant:Combatant):
 	if combatant in combatants:
@@ -62,7 +78,7 @@ func remove_combatant(combatant:Combatant):
 		Err.err("Attempted to remove Combatant %s from BattleManager, but it wasn't in combatants list" % combatant)
 		return
 	combatants.erase(combatant)
-	combatant.died.connect(_on_combatant_died)
+	combatant.died.disconnect(_on_combatant_died)
 	if current == combatant:
 		if combatants:
 			current_index = current_index
@@ -84,23 +100,25 @@ func _on_combatant_died(combatant:Combatant):
 	# Check if there's only one side left
 	var sides:Array = combatants_dict.keys()
 	if sides.size() == 1:
-		end()
-		
+		end()		
+
 ## End the battle.
 ## Called when only one side left
 func end():
+	var sides:Array = combatants_dict.keys()
+	
+	battle_over = true
 	for combatant:Combatant in combatants.duplicate():
 		remove_combatant(combatant)
 		
-	var sides:Array = combatants_dict.keys()
-	if sides.size() == 1:
-		ended.emit(sides[0])
+	ended.emit(sides[0])
 		
 ## Emit when only one side remains
 signal ended(winning_side:String)
 	
 ## Call to actually start the battle
 func start():
+	battle_over = false
 	for combatant:Combatant in combatants:
 		combatant._on_battle_started()
 	%battle_manager.start_next_turn()

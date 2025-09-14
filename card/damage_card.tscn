@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b03q01sq0mc6t"]
+
+[ext_resource type="PackedScene" uid="uid://cxgowlp43bgo1" path="res://card/card.tscn" id="1_21vj7"]
+[ext_resource type="Script" uid="uid://du54216aa43mk" path="res://card/damage_card.gd" id="2_b6k5p"]
+
+[node name="DamageCard" instance=ExtResource("1_21vj7")]
+script = ExtResource("2_b6k5p")
+damage = 1.0
+card_name = "DMG"
+description = "Damage"
