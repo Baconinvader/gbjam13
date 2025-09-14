@@ -44,15 +44,19 @@ func _on_card_use_ended(_card:Card):
 	pass
 	# Handled by TurnPhases and Combatant now
 	#turn_ended.emit(self)
+
 	
-func _on_battle_manager_ended(_winning_side:String):
-	pass
+func _on_battle_manager_ended(winning_side:String):
+	if winning_side == "Player":
+		g.text_box.start(load("res://dlg/dlg_win.dialogue"), "start")
 	
 func do_turn_phases():
 	add_named_turn_phase("player_choose_action_phase")
 	super()
 			
-
+func reset():
+	luck = max_luck
+	super()
 
 func _on_turn_ended(_combatant: Combatant) -> void:
 	g.battle_screen.discard_drawn_cards()

@@ -105,6 +105,7 @@ func add_turn_phase(new_phase:TurnPhase):
 		
 	turn_phases.append(new_phase)
 	new_phase.ended.connect(_on_turn_phase_ended, CONNECT_ONE_SHOT)
+	new_phase.started.connect(_on_turn_phase_started, CONNECT_ONE_SHOT)
 	
 	if start_phases_now:
 		# So we have a chance to add all the TurnPhases
@@ -129,12 +130,17 @@ func add_named_turn_phase(phase_name:String, start_data:Dictionary[String,Varian
 	var new_phase:TurnPhase = TurnPhase.create_from_name(phase_name, start_data)
 	add_turn_phase(new_phase)
 	
+func _on_turn_phase_started(phase:TurnPhase, _pass_data:Dictionary[String,Variant]={}):
+	phase_started.emit(phase)
+signal phase_started(phase:TurnPhase)
+	
 ## Called automatically. Starts the next phase or ends the turn
 func _on_turn_phase_ended(phase:TurnPhase, pass_data:Dictionary[String,Variant]={}):
 	var phase_index:int = turn_phases.find(phase)
 	if phase_index != 0:
 		Err.warn("Unexpected index for ending TurnPhase %s: %d" % [phase, phase_index])
 	turn_phases.remove_at(phase_index)
+	phase_ended.emit(phase)
 	phase.queue_free()
 	
 	if not g.battle_manager.battle_over and health:
@@ -147,13 +153,18 @@ func _on_turn_phase_ended(phase:TurnPhase, pass_data:Dictionary[String,Variant]=
 			next_phase.start({})
 	else:
 		clear_turn_phases()
-	phase.queue_free()
+	
+signal phase_ended(phase:TurnPhase)
 
 ## Print when died or when battle ended
 func clear_turn_phases():
 	for existing_phase:TurnPhase in turn_phases:
 		existing_phase.queue_free()
 	turn_phases.clear()
+
+func reset():
+	health = max_health
+	clear_turn_phases()
 
 signal turn_started(combatant:Combatant)
 signal turn_ended(combatant:Combatant)

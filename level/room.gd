@@ -187,7 +187,7 @@ func start():
 	g.mode = g.GameMode.GAME
 
 ## Called when no longer g.room
-func end(clear:bool=false):
+func end(_clear:bool=false):
 	ended.emit(self)
 	g.main.take_player()
 
@@ -276,7 +276,7 @@ func fill_rect(rect:Rect2i, atlas_coords:Vector2i, tile_layer:TileProps.TileType
 # Set all tiles to their max healths
 func reset_health(tile_map:TileMapLayer):
 	for coords:Vector2i in tile_map.get_used_cells():
-		var tile_data:TileData = tile_map.get_cell_tile_data(coords)
+		#var tile_data:TileData = tile_map.get_cell_tile_data(coords)
 		var per_tile_data:PerTileData = get_per_tile_data(coords)
 		if per_tile_data and per_tile_data.wall:
 			per_tile_data.health = per_tile_data.max_health

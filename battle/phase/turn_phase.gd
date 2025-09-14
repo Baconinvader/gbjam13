@@ -14,6 +14,14 @@ func _get_phase_name() -> String:
 		var s:String = script.get_global_name()
 		return s
 
+## Text to show when TurnPhase started
+## For dynamic text override get_started_text()
+@export_multiline var base_started_text:String = ""
+
+## Text to show when TurnPhase ended
+## For dynamic text override get_ended_text()
+@export_multiline var base_ended_text:String = ""
+
 ## If set, start data for this Phase is sent with this Phase's data when ended
 @export var pass_start_data:bool = true
 ## If set, call_deferred used for emitting start signal in start()
@@ -103,6 +111,14 @@ func end(pass_data:Dictionary[String,Variant]={}):
 	ended.emit(self, pass_data)
 	queue_free()
 signal ended(phase:TurnPhase, pass_data:Dictionary[String,Variant])
+
+## Override as required
+func get_started_text() -> String:
+	return base_started_text
+	
+## Override as required
+func get_ended_text() -> String:
+	return base_ended_text
 
 func _on_timer_timeout() -> void:
 	end({})

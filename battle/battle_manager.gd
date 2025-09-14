@@ -33,7 +33,16 @@ func _get_enemies() -> Array[EnemyCombatant]:
 	return c_enemies
 	
 var current:Combatant = null:get=_get_current,set=_set_current
-var _current:Combatant = null
+var _current:Combatant = null:set=_set__current
+func _set__current(val:Combatant):
+	if _current:
+		_current.phase_started.disconnect(_on_phase_started)
+		_current.phase_ended.disconnect(_on_phase_ended)
+	_current = val
+	if _current:
+		_current.phase_started.connect(_on_phase_started)
+		_current.phase_ended.connect(_on_phase_ended)
+	
 func _get_current() -> Combatant:
 	return _current
 func _set_current(val:Combatant):
@@ -90,6 +99,7 @@ func remove_combatant(combatant:Combatant):
 	remove_child(combatant)
 	if is_instance_valid(combatant.old_owner):
 		combatant.old_owner.add_child(combatant)
+		combatant.reset()
 	else:
 		combatant.queue_free()
 	combatant_removed.emit(combatant)
@@ -136,6 +146,14 @@ func start_next_turn():
 	
 func _on_current_turn_ended(_combatant:Combatant):
 	start_next_turn()
+	
+func _on_phase_started(phase:TurnPhase):
+	current_phase_started.emit(phase)
+signal current_phase_started(phase:TurnPhase)
+	
+func _on_phase_ended(phase:TurnPhase):
+	current_phase_ended.emit(phase)
+signal current_phase_ended(phase:TurnPhase)
 		
 func _ready() -> void:
 	if g.battle_manager:

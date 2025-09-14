@@ -30,6 +30,7 @@ func _ready():
 	create_or_update_level()
 	create_player()
 	
+	
 	#text_box.start(load("res://dlg/dlg_test.dialogue"), "start")
 	
 # Used to reparent the player to stop it from being freed

@@ -94,11 +94,11 @@ func update_auto_connections(setup_rooms:Array[RoomSetup]):
 	var bounds_tl:Vector2i = setup_rooms[0].position
 	var bounds_br:Vector2i = bounds_tl
 	for room_setup:RoomSetup in setup_rooms:
-		bounds_tl.x = mini(room_setup.position.x, bounds_tl.x)
-		bounds_tl.y = mini(room_setup.position.y, bounds_tl.y)
+		bounds_tl.x = mini( int(room_setup.position.x), bounds_tl.x)
+		bounds_tl.y = mini( int(room_setup.position.y), bounds_tl.y)
 		
-		bounds_br.x = maxi(room_setup.position.x, bounds_br.x)
-		bounds_br.y = maxi(room_setup.position.y, bounds_br.y)
+		bounds_br.x = maxi( int(room_setup.position.x), bounds_br.x)
+		bounds_br.y = maxi( int(room_setup.position.y), bounds_br.y)
 	
 	var new_connections:Dictionary[Vector2i,RoomSetup] = connections.duplicate()
 			
@@ -128,8 +128,8 @@ var room_instance:Room = null
 
 const ROOM_BASE_PATH:String = "res://level/room/"
 ## Get Room PackedScene from name/path
-static func get_scene_from_name(name:String) -> PackedScene:
-	var path:String = "%s%s.tscn" % [ROOM_BASE_PATH, name]
+static func get_scene_from_name(room_name:String) -> PackedScene:
+	var path:String = "%s%s.tscn" % [ROOM_BASE_PATH, room_name]
 	if ResourceLoader.exists(path):
 		var scene = ResourceLoader.load(path)
 		return scene

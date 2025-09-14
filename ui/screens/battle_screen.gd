@@ -4,6 +4,8 @@ class_name BattleScreen
 
 @onready var drawn_card_list_node:DPadCardListView = %drawn_card_list
 
+@onready var text_box:TextBox
+
 ## Last set of drawn cards
 var drawn_cards:Array[Card] = []
 
@@ -174,6 +176,26 @@ func update_enemy_combatant_view():
 	if view.combatant != new_combatant_to_show:
 		view.combatant = new_combatant_to_show
 	
+## Set current informational text
+func set_text(text:String):
+	var text_res:DialogueResource = DialogueManager.create_resource_from_text("~ t\n%s" % text)
+	%text_box.start(text_res, "t")
+	
+## Set current informational text to info about a given card
+func set_card_text(card:Card):
+	var text:String ="%s -%d - %s" % [card.card_name, card.use_cost, card.description]
+	set_text(text)
+	
 			
 func _on_drawn_card_list_highlighted_card_set(card: Card) -> void:
 	%card_info.card = card
+	if card: set_card_text(card)
+
+
+func _on_battle_manager_current_phase_started(phase: TurnPhase) -> void:
+	var phase_text:String = phase.get_started_text()
+	if phase_text: set_text(phase_text)
+
+func _on_battle_manager_current_phase_ended(phase: TurnPhase) -> void:
+	var phase_text:String = phase.get_ended_text()
+	if phase_text: set_text(phase_text)

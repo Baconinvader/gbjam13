@@ -14,6 +14,10 @@ var camera:Camera2D = null
 
 var main:Main = null
 
+var text_box:TextBox:
+	get:
+		return g.main.text_box
+
 var current_screen:Screen = null:set=_set_current_screen
 func _set_current_screen(val:Screen):
 	var old_val:Screen = current_screen

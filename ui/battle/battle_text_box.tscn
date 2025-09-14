@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3 uid="uid://kryp4pb312ld"]
+
+[ext_resource type="PackedScene" uid="uid://cwi6b6tmnbw2n" path="res://ui/text_box.tscn" id="1_at5r3"]
+
+[node name="BattleTextBox" instance=ExtResource("1_at5r3")]
+next_action = &""
+skip_action = &""
+
+[node name="Balloon" parent="." index="0"]
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 0.0
+anchor_bottom = 0.5
+offset_right = 72.0
+offset_bottom = 72.0
+
+[node name="DialogueLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" index="1"]
+theme_override_font_sizes/normal_font_size = 8
+
+[node name="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" index="1"]
+visible = false

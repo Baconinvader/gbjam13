@@ -122,9 +122,9 @@ func create_rooms():
 			
 	# Setup the connections for all rooms
 	rooms = new_rooms.duplicate()
-	for room:Room in rooms:
-		room.enabled = false
-		room.update_connections()
+	for room_to_update:Room in rooms:
+		room_to_update.enabled = false
+		room_to_update.update_connections()
 		
 func setup():
 	update_room_setup_connections()

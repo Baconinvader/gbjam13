@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://btb7kl88537th"
+path="res://.godot/imported/dlg_win.dialogue-fab678ed50f44140bfc121550d716c93.tres"
+
+[deps]
+
+source_file="res://dlg/dlg_win.dialogue"
+dest_files=["res://.godot/imported/dlg_win.dialogue-fab678ed50f44140bfc121550d716c93.tres"]
+
+[params]
+
+defaults=true
