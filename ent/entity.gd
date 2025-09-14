@@ -240,11 +240,13 @@ func _get_tile_marker_pos() -> Vector2:
 	return position + %tile_marker.position
 func _set_tile_marker_pos(val:Vector2):
 	position = val - %tile_marker.position
+## Used because _get_tile_pos is throwing a fix
+@onready var tile_marker_node:Marker2D = %tile_marker
 
 ## Position of entity in tile space
 var tile_pos:Vector2i:get=_get_tile_pos,set=_set_tile_pos
 func _get_tile_pos() -> Vector2i:
-	return room.tile_pos(position + %tile_marker.position)
+	return room.tile_pos(position + tile_marker_node.position if tile_marker_node else get_node("tile_marker").position)
 func _set_tile_pos(val:Vector2i):
 	var old_val = tile_pos
 	
@@ -403,6 +405,7 @@ func _exit_tree() -> void:
 			ptd.remove_entity(self)
 		
 	update_room(true)
+	
 
 ## Get the direction between this Entity and another Entity, or Vector2.ZERO
 ## If they aren't next to each other
@@ -454,7 +457,7 @@ func _physics_process(_delta: float) -> void:
 		
 ## Called whenever player's tile changes
 ## Overwrite as required
-func update_player_tile(_old_tile:Vector2i):
+func update_player_action():
 	# TODO remove for optimisation?
 	can_interact = check_can_interact()
 	
@@ -468,6 +471,12 @@ func check_can_interact() -> bool:
 		return false
 	
 	if not g.player in interact_trigger.triggerers:
+		return false
+		
+	var diff = tile_pos - g.player.tile_pos
+	var diff_sign:Vector2i = sign(diff)
+	print(diff_sign," ",g.player.facing_dir_i)
+	if diff_sign != g.player.facing_dir_i:
 		return false
 		
 	return true
@@ -559,6 +568,9 @@ func die(cause:Object=null):
 func destroy():
 	if destroy_sound_name:
 		Sound.play(destroy_sound_name)
+		
+	if interact_trigger:
+		interact_trigger.destroy()
 	queue_free()
 
 

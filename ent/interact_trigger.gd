@@ -11,8 +11,8 @@ func scan_tiles():
 	super()
 	#print(g.player.tile_pos," ", triggerers, ": ",shape_tiles)
 	
-func update_player_tile(old_tile:Vector2i):
-	super(old_tile)
+func update_player_action():
+	super()
 	# TODO remove later on
 	if not is_instance_valid(interact_entity):
 		queue_free()

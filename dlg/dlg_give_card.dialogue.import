@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bmc6n2h1jnt72"
+path="res://.godot/imported/dlg_give_card.dialogue-9ef0abf616c4a78f088fd13b7e74f2b4.tres"
+
+[deps]
+
+source_file="res://dlg/dlg_give_card.dialogue"
+dest_files=["res://.godot/imported/dlg_give_card.dialogue-9ef0abf616c4a78f088fd13b7e74f2b4.tres"]
+
+[params]
+
+defaults=true

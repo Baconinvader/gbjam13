@@ -6,24 +6,34 @@ class_name Player
 @onready var deck:Deck = %deck
 
 ## Deck consisting of ALL player cards
-@onready var total_deck = %total_deck
+@onready var total_deck:Deck = %total_deck
 
 @onready var combatant:PlayerCombatant = %combatant
 
+func _set_facing_dir(val:Vector2):
+	var old_val:Vector2 = facing_dir
+	super(val)
+	if old_val != val:
+		do_player_action_updates()
+
 func _physics_process(delta: float) -> void:
 	if not ending_movement:
-		if Input.is_action_pressed("up") and (not doing_movement or facing_dir_i == Vector2i.UP):
+		if Input.is_action_pressed("up"):
 			facing_dir = Vector2.UP
-			doing_movement = true
-		elif Input.is_action_pressed("down") and (not doing_movement or facing_dir_i == Vector2i.DOWN):
+			if (not doing_movement or facing_dir_i == Vector2i.UP):
+				doing_movement = true
+		elif Input.is_action_pressed("down"):
 			facing_dir = Vector2.DOWN
-			doing_movement = true
-		elif Input.is_action_pressed("left") and (not doing_movement or facing_dir_i == Vector2i.LEFT):
+			if (not doing_movement or facing_dir_i == Vector2i.DOWN):
+				doing_movement = true
+		elif Input.is_action_pressed("left"):
 			facing_dir = Vector2.LEFT
-			doing_movement = true
-		elif Input.is_action_pressed("right") and (not doing_movement or facing_dir_i == Vector2i.RIGHT):
+			if (not doing_movement or facing_dir_i == Vector2i.LEFT):
+				doing_movement = true
+		elif Input.is_action_pressed("right"):
 			facing_dir = Vector2.RIGHT
-			doing_movement = true
+			if (not doing_movement or facing_dir_i == Vector2i.RIGHT):
+				doing_movement = true
 		else:
 			doing_movement = false
 		
@@ -31,8 +41,11 @@ func _physics_process(delta: float) -> void:
 
 func _on_entity_tile_changed(old_tile:Vector2i):
 	super(old_tile)
+	do_player_action_updates()
+
+func do_player_action_updates():
 	for room_ent:Entity in room.entities:
-		room_ent.update_player_tile(old_tile)
+		room_ent.update_player_action()
 		
 func _input(ev: InputEvent) -> void:
 	if ev.is_action_pressed("start"):

@@ -108,8 +108,8 @@ signal triggerers_changed(added:Array[Entity], removed:Array[Entity])
 func _ready():
 	pass
 
-func update_player_tile(old_tile:Vector2i):
-	super(old_tile)
+func update_player_action():
+	super()
 	triggered_this_turn = false
 	if enabled or update_triggerers_on_disabled:
 		scan_tiles()
