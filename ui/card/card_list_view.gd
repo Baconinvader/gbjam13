@@ -228,6 +228,10 @@ func get_shown_card_count(first_i:int) -> int:
 				
 			
 	return i-1
+		
+## Create instance of card_view_scene
+func instantiate_new_view() -> CardView:
+	return card_view_scene.instantiate()
 			
 ## Add a CardView for a specific Card
 func add_view(card:Card) -> CardView:
@@ -236,7 +240,7 @@ func add_view(card:Card) -> CardView:
 		Err.warn("CardListView %s attempted to add CardView for Card %s, but it already existed" % [self, card])
 		return null
 		
-	var new_view:CardView = card_view_scene.instantiate()
+	var new_view:CardView = instantiate_new_view()
 	
 	list_node.add_child(new_view)
 	new_view.card = card

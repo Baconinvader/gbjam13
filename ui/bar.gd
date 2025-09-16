@@ -18,6 +18,8 @@ func _set_global_node(val:String):
 
 @export var max_prop_name:String = ""
 
+## If not set, bar itself will be hidden
+@export var show_bar:bool = true
 @export var val_per_block:float = 1.0
 
 ## Size of each block
@@ -39,6 +41,13 @@ func _set_text(val:String):
 var last_val:float = -1.0
 var last_max_val:float = -1.0
 
+## If set, display last val
+@export var show_val:bool = false
+## If set, display last max val
+@export var show_max_val:bool = false
+## Where to display val/max_val text
+@export var val_text_offset:Vector2 = Vector2(0,8.0)
+
 ## Ticks between updates
 @export var max_update_ticks:int = 1
 var update_ticks:int = 0
@@ -56,14 +65,32 @@ func update_bar():
 		return
 		
 	var val:float = obj.get(prop_name)
-	var max_val:float = obj.get(max_prop_name)
+	var max_val:float = obj.get(max_prop_name) if max_prop_name else 0
 	if val != last_val or max_val != last_max_val:
 		last_val = val
 		last_max_val = max_val
 		queue_redraw()
 		
+		if (show_val or show_max_val):
+			%val_text.visible = true
+			%val_text.position = val_text_offset
+			var val_text:String
+			if show_val:
+				if show_max_val:
+					val_text = "%d/%d" % [last_val, last_max_val]
+				else:
+					val_text = "%d" % last_val
+			else:
+				val_text = "%d" % last_max_val
+			%val_text.text = val_text
+		else:
+			%val_text.visible = false
+		
 		
 func _draw() -> void:
+	if not show_bar:
+		return
+		
 	var rect:Rect2 = Rect2(block_start_offset,block_size)
 	var shown_val:float = 0.0
 	while true:

@@ -481,10 +481,12 @@ func check_can_interact() -> bool:
 		
 	return true
 
+## How many times this Entity has been interacted with
+var interaction_count:int = 0
 ## Called when interact_trigger actually updated
 ## Update as required
 func interact():
-	pass
+	interaction_count += 1
 	
 ## Damage this Entity and set it's damage source
 ## Returns the actual amount of damage done after damage model/defense applied

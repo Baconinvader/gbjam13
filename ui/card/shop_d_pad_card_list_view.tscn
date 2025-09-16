@@ -1,5 +1,18 @@
-[gd_scene load_steps=2 format=3 uid="uid://bgckm2a7w1n1d"]
+[gd_scene load_steps=4 format=3 uid="uid://bgckm2a7w1n1d"]
 
 [ext_resource type="PackedScene" uid="uid://bis3vpghmgkfp" path="res://ui/card/d_pad_card_list_view.tscn" id="1_iqll4"]
+[ext_resource type="Script" uid="uid://dyks1rq8t2fc7" path="res://ui/card/shop_d_pad_card_list_view.gd" id="2_40w56"]
+[ext_resource type="PackedScene" uid="uid://bwq5gdaywav30" path="res://ui/card/shop_card_view.tscn" id="3_kw5nx"]
 
 [node name="ShopDPadCardListView" instance=ExtResource("1_iqll4")]
+script = ExtResource("2_40w56")
+card_types = Dictionary[Vector2i, String]({
+Vector2i(-1, 0): "",
+Vector2i(0, -1): "",
+Vector2i(0, 1): "",
+Vector2i(1, 0): ""
+})
+card_offset = Vector2(48, 32)
+card_view_scene = ExtResource("3_kw5nx")
+
+[connection signal="card_selected" from="." to="." method="_on_card_selected"]

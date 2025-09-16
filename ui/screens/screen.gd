@@ -45,6 +45,6 @@ static func create_from_name(screen_name:String) -> Screen:
 	
 	return screen_node
 	
-func _gui_input(ev: InputEvent) -> void:
+func _input(ev: InputEvent) -> void:
 	if exit_action and ev.is_action_pressed(exit_action):
 		queue_free()

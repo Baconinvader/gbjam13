@@ -11,9 +11,11 @@ class_name Player
 @onready var combatant:PlayerCombatant = %combatant
 
 ## Total money player has
-var money:float = 0.0
+var money:float = 100.0
 func change_money(amount:float):
 	money += amount
+	money_changed.emit(amount)
+signal money_changed(amount:float)
 
 func _set_facing_dir(val:Vector2):
 	var old_val:Vector2 = facing_dir

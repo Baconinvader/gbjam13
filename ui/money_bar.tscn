@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://rn35grar76et"]
+
+[ext_resource type="PackedScene" uid="uid://csn07jgy34ovm" path="res://ui/bar.tscn" id="1_f8qhw"]
+[ext_resource type="Script" uid="uid://drwo4csjc21wl" path="res://ui/money_bar.gd" id="2_ke1gr"]
+
+[node name="MoneyBar" instance=ExtResource("1_f8qhw")]
+script = ExtResource("2_ke1gr")
+global_node = "player"
+prop_name = "money"
+show_bar = false
+show_val = true
+val_text_offset = Vector2(6, 0)

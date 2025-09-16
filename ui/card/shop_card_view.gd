@@ -1,1 +1,18 @@
 extends CardView
+
+class_name ShopCardView
+
+## Deck used by Shop
+@export var deck:Deck
+
+func update_info():
+	super()
+	if card and not card.can_buy():
+		#TODO add
+		pass
+
+func update_text():
+	super()
+	%buy_cost.text = "%s%d" % [g.CUR, card.buy_cost]
+	%shop_amount.text = "x%d" % [deck.cards_dict.get(card.card_name,[]).size() ]
+	%held_amount.text = "Held: x%d" % [g.player.total_deck.cards_dict.get(card.card_name,[]).size() ]

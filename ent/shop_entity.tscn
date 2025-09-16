@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3 uid="uid://6ifvgpw1auga"]
+
+[ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_ppixa"]
+[ext_resource type="Script" uid="uid://b332y07i8tj31" path="res://ent/battle_test_entity.gd" id="2_5fyyd"]
+[ext_resource type="Texture2D" uid="uid://vacere0aoe37" path="res://res/gfx/ent/test_ent_num6.tres" id="3_5fyyd"]
+[ext_resource type="PackedScene" uid="uid://bn1dlgqdt0vqn" path="res://card/deck.tscn" id="4_5fyyd"]
+
+[node name="ShopEntity" instance=ExtResource("1_ppixa")]
+script = ExtResource("2_5fyyd")
+cards_names_to_sell = Dictionary[String, int]({})
+interactable = true
+
+[node name="static_sprite" parent="." index="0"]
+texture = ExtResource("3_5fyyd")
+
+[node name="deck" parent="." index="4" instance=ExtResource("4_5fyyd")]
+unique_name_in_owner = true
