@@ -8,6 +8,9 @@ class_name Creature
 ## If true, will continue moving until new tile set
 @export var force_tile_move:bool = true
 
+## The tile being moved to, if any
+var moving_tile_pos:Vector2i = Vector2i(-1,-1)
+
 ## Item this Creature currently has equipped, if any
 ## Don't set via Creature, instead use Item.equip/unequip
 var equipped_item:Item = null:set=_set_equipped_item
@@ -45,7 +48,10 @@ func _set_doing_movement(val:bool):
 	if doing_movement and not val:
 		if force_tile_move:
 			ending_movement = true
+	elif not doing_movement and val:
+		moving_tile_pos = current_tile_pos + facing_dir_i
 	doing_movement = val
+	
 
 ## Used by force_tile_move
 var ending_movement:bool = false
@@ -57,8 +63,10 @@ func _physics_process(delta: float) -> void:
 		vel = (facing_dir*move_speed_tiles)*g.TS
 	elif ending_movement:
 		vel = (facing_dir*move_speed_tiles)*g.TS
-		
+	
 	var res:KinematicCollision2D = move_and_collide(vel*delta)
+	
+
 	if res:
 		if force_tile_move:
 			snap_to_nearest_tile()
@@ -67,6 +75,7 @@ func _physics_process(delta: float) -> void:
 	
 func _on_entity_tile_changed(old_tile: Vector2i) -> void:
 	super(old_tile)
+	moving_tile_pos = current_tile_pos
 	if ending_movement:
 		snap_to_nearest_tile()
 		ending_movement = false
@@ -75,7 +84,6 @@ func _on_entity_tile_changed(old_tile: Vector2i) -> void:
 		
 func snap_to_nearest_tile():
 	var tp = round(tile_marker_pos*g.I_TS)*g.TS
-	
 	var adj_tiles:Array[Vector2] = [tp, tp+(Vector2.UP*g.TS), tp+(Vector2.DOWN*g.TS), tp+(Vector2.LEFT*g.TS), tp+(Vector2.RIGHT*g.TS) ]
 	var min_dist_squared:float = 9999.0
 	var min_i:int = 0
@@ -86,7 +94,7 @@ func snap_to_nearest_tile():
 			min_i = i
 			
 	tile_marker_pos = adj_tiles[min_i]
-	
+
 	#match facing_dir_i:
 	#	Vector2i.DOWN, Vector2i.RIGHT:
 	#		tile_pos = tile_pos

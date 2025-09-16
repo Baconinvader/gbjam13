@@ -21,11 +21,16 @@ var icon:Texture2D
 @export_multiline var description:String = "DESC"
 
 @export var base_use_cost:int = 1
-
-
 var use_cost:get=_get_use_cost
 func _get_use_cost() -> int:
 	return base_use_cost
+	
+## Money required to buy in shop
+@export var buy_cost:int = 1
+## Whether the Player can buy this card
+func can_buy() -> bool:
+	if g.player.money < buy_cost: return false
+	return true
 
 ## Unique ID for this specific Card instance
 var card_id:int

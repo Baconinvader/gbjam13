@@ -44,6 +44,8 @@ func _get_solid() -> PerTileLayerData:
 	for layer:PerTileLayerData in layers_list:
 		if layer.props and layer.props.solid:
 			return layer
+		if layer.tile_data and layer.tile_data.get_collision_polygons_count(0) > 0:
+			return layer
 	#for props_layer:PerTileLayerData in c_layers_props_list:
 	#	if props_layer.props.solid:
 	#		return props_layer

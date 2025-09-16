@@ -27,8 +27,9 @@ func _ready():
 	
 	get_window().size = Vector2i(g.WW * g.START_WINDOW_SCALE, g.WH * g.START_WINDOW_SCALE)
 
-	create_or_update_level()
 	create_player()
+	create_or_update_level()
+	
 	
 	
 	#text_box.start(load("res://dlg/dlg_test.dialogue"), "start")
@@ -43,9 +44,9 @@ func take_player():
 	
 func create_player() -> Player:
 	var player:Player = load("res://ent/creature/player.tscn").instantiate()
+	g.player = player
 	
 	create_or_update_level()
-	g.player = player
 	g.room.add_entity(g.player)
 	
 	g.player.position = Vector2(3,3)*g.TS

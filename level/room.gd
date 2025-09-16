@@ -243,6 +243,22 @@ func set_tile(pos:Vector2i, coords:Vector2i, layer_override:TileProps.TileType=T
 	else:
 		set_tile_atlas_coords(pos, coords, layer_override)
 		
+	if layer_override == TileProps.TileType.WALL:
+		if coords != Vector2i(-1,-1):
+			# Check if wall solid, if so, delete floor
+			# Bit of a hack
+			var is_solid:bool = false
+			
+			var data:TileData = g.default_atlas_source.get_tile_data(coords, 0)
+			if data.get_collision_polygons_count(0) > 0:
+				is_solid = true
+			else:
+				var tile_props:TileProps = data.get_custom_data("props")
+				if (tile_props and tile_props.solid):
+					is_solid = true
+			if is_solid:
+				set_tile_atlas_coords(pos, Vector2i(-1,-1), TileProps.TileType.FLOOR)
+		
 	if modify_edges:
 		var new_atlas_coords:Vector2i = tile_map_layer.get_cell_atlas_coords(pos)
 		if layer_override == TileProps.TileType.WALL:
@@ -453,8 +469,9 @@ func get_entity_at(tp:Vector2i, ignore:Array[Entity]=[], solid_only:bool=false) 
 	###Prof.prof_end("get_entity_at")
 	return null
 
-
-	
+## Check whether a given position is within the Room
+func is_in_bounds(tp:Vector2i) -> bool:
+	return tiles_floor.get_used_rect().has_point(tp)
 
 ## Get the tile data, if there is any, at a given tile position
 func get_tile_data_at(tp:Vector2i, layer:TileProps.TileType) -> TileData:

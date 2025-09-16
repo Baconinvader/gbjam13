@@ -10,6 +10,39 @@ func change_luck(amount:float):
 	luck += amount
 	luck = clampf(luck, 0.0, max_luck)
 
+## All potential player levels
+@export var player_levels:Array[PlayerLevel] = []:set=_set_player_levels
+func _set_player_levels(val:Array[PlayerLevel]):
+	player_levels = val
+	player_levels_dict.clear()
+	for player_level:PlayerLevel in player_levels:
+		player_levels_dict[player_level.level] = player_level
+	
+var player_levels_dict:Dictionary[int, PlayerLevel] = {}
+	
+## Used for upgrading health/luck over time
+var level:PlayerLevel = null
+## The next PlayerLevel the Player is aiming for, if any
+var next_level:PlayerLevel:get=_get_next_level
+func _get_next_level() -> PlayerLevel:
+	if not level:
+		return player_levels[0]
+	return player_levels_dict.get(level.level+1)
+		
+
+## Used to track progress between levels
+var experience:float = 0.0
+	
+## Handle level ups using Dlg
+func change_experience(amount:float):
+	experience += amount
+	
+	
+
+func _ready() -> void:
+	super()
+	level = player_levels_dict[1]
+
 func _input(ev: InputEvent) -> void:
 	if not g.battle_screen or g.battle_manager.current != self:
 		return
@@ -21,7 +54,9 @@ func _input(ev: InputEvent) -> void:
 		
 func _on_battle_started():
 	super()
+	luck = max_luck
 	g.player.deck.shuffle_available()
+	
 	g.battle_screen.turn_card_set.connect(_on_battle_screen_turn_card_set)
 	g.battle_manager.ended.connect(_on_battle_manager_ended, CONNECT_ONE_SHOT)
 	
@@ -48,7 +83,7 @@ func _on_card_use_ended(_card:Card):
 	
 func _on_battle_manager_ended(winning_side:String):
 	if winning_side == "Player":
-		g.text_box.start(load("res://dlg/dlg_win.dialogue"), "start")
+		Dlg.queue_text(load("res://dlg/dlg_win.dialogue"))
 	
 func do_turn_phases():
 	add_named_turn_phase("player_choose_action_phase")

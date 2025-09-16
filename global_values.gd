@@ -5,6 +5,8 @@ var player:Player = null
 var player_combatant:get=_get_player_combatant
 func _get_player_combatant() -> PlayerCombatant:
 	return player.combatant
+## Global currency symbol
+const CUR:String = "$"
 
 signal player_ready(val:Player)
 signal main_ready

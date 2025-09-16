@@ -2,9 +2,11 @@ extends Node
 
 class_name Combatant
 
+const COMBATANT_BASE_PATH:String = "res://battle/combatant/"
+
 @export var combatant_name:String = "Combatant"
 
-@export var max_health:float = 8.0:set=_set_max_health
+@export var max_health:float = 2.0:set=_set_max_health
 func _set_max_health(val:float):
 	max_health = val
 	health = minf(health,max_health)
@@ -171,3 +173,13 @@ signal turn_ended(combatant:Combatant)
 
 ## Emitted when any info changes about the Combatant changes, used by CombatantView
 signal info_updated()
+
+static func create_from_name(combatant_name:String) -> Combatant:
+	var combatant_path:String = "%s%s.tscn" % [COMBATANT_BASE_PATH, combatant_name]
+	if not ResourceLoader.exists(combatant_path):
+		Err.err("No Combatant found with scene path %s" % combatant_path)
+		
+	var combatant_scene:PackedScene = load(combatant_path)
+	
+	var combatant:Combatant = combatant_scene.instantiate()
+	return combatant

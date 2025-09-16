@@ -4,6 +4,14 @@ class_name EnemyCombatant
 
 const ENEMY_CONTESTANT_BASE_PATH:String = "res://battle/enemy/"
 
+## Experience gained on winning
+@export_range(0,20,1.0) var win_experience:float = 22
+@export_range(0,5,1.0) var win_experience_variance:float = 0.0
+
+## Money gained on winning
+@export_range(0,20,1.0) var win_money:float = 5
+@export_range(0,5,1.0) var win_money_variance:float = 0.0
+
 func do_turn_phases():
 	add_named_turn_phase("luck_test_phase")
 	#add_named_turn_phase("damage_phase", {"damage":damage})

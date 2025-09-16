@@ -84,7 +84,7 @@ func _set_enabled(val:bool):
 var process_locks:int = 0:set=_set_process_locks
 func _set_process_locks(val:int):
 	if val < 0:
-		Err.err("Unexpected value for Level %s process_locks: %d" % [self, process_locks])
+		Err.err("Unexpected value for Level %s process_locks: %d" % [self, val])
 		process_locks = 0
 	else:
 		process_locks = val
@@ -92,6 +92,7 @@ func _set_process_locks(val:int):
 		enabled = false
 	else:
 		enabled = true
+	print("process locks ",process_locks)
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -146,9 +147,11 @@ func _on_current_screen_set(_old_screen:Screen):
 		process_locks -= 1
 		
 func _on_text_box_dialogue_started(_res:DialogueResource):
+	print("start dlg")
 	process_locks += 1
 	
 func _on_text_box_dialogue_ended(_res:DialogueResource):
+	print("end dlg")
 	process_locks -= 1
 	
 func _to_string() -> String:

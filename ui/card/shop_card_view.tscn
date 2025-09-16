@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwq5gdaywav30"]
+
+[ext_resource type="PackedScene" uid="uid://cbjpoouih1f5x" path="res://ui/card/card_view.tscn" id="1_fqum6"]
+
+[node name="ShopCardView" instance=ExtResource("1_fqum6")]

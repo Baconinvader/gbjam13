@@ -475,7 +475,7 @@ func check_can_interact() -> bool:
 		
 	var diff = tile_pos - g.player.tile_pos
 	var diff_sign:Vector2i = sign(diff)
-	print(diff_sign," ",g.player.facing_dir_i)
+
 	if diff_sign != g.player.facing_dir_i:
 		return false
 		

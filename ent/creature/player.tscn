@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dp36kg6i204a8" path="res://ent/creature/player.gd" id="2_h2so8"]
 [ext_resource type="Texture2D" uid="uid://bxry8ljd6pblk" path="res://res/gfx/ent/test_player_static.tres" id="3_dr785"]
 [ext_resource type="PackedScene" uid="uid://bn1dlgqdt0vqn" path="res://card/deck.tscn" id="4_oxhjj"]
-[ext_resource type="PackedScene" uid="uid://0qmidhmw74vg" path="res://battle/player_combatant.tscn" id="5_3h16s"]
+[ext_resource type="PackedScene" uid="uid://0qmidhmw74vg" path="res://battle/combatant/player_combatant.tscn" id="5_3h16s"]
 
 [node name="Player" instance=ExtResource("1_y71ti")]
 script = ExtResource("2_h2so8")

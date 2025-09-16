@@ -1,8 +1,0 @@
-[gd_scene load_steps=3 format=3 uid="uid://dwjjnwif5grwh"]
-
-[ext_resource type="PackedScene" uid="uid://cc2px2usawia3" path="res://battle/combatant.tscn" id="1_yuplb"]
-[ext_resource type="Script" uid="uid://dopgpuruyafmr" path="res://battle/enemy_combatant.gd" id="2_ex5ii"]
-
-[node name="EnemyCombatant" instance=ExtResource("1_yuplb")]
-script = ExtResource("2_ex5ii")
-combatant_name = "Enemy"

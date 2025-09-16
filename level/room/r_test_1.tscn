@@ -1,14 +1,18 @@
-[gd_scene load_steps=4 format=3 uid="uid://08yfsg0hhbaf"]
+[gd_scene load_steps=5 format=3 uid="uid://08yfsg0hhbaf"]
 
 [ext_resource type="PackedScene" uid="uid://c4xcq8a5fqeur" path="res://level/room.tscn" id="1_6a78d"]
 [ext_resource type="PackedScene" uid="uid://c22q4v8lhbdmu" path="res://ent/battle_test_entity.tscn" id="2_opc8v"]
 [ext_resource type="PackedScene" uid="uid://djuaxgfwg7o80" path="res://res/gfx/ent/pickup.tscn" id="3_505ps"]
+[ext_resource type="PackedScene" uid="uid://8av4ygcop426" path="res://ent/creature/enemy/test_enemy.tscn" id="4_bv85w"]
 
 [node name="RTest1" instance=ExtResource("1_6a78d")]
 
-[node name="BattleTestEntity" parent="entities" index="4" instance=ExtResource("2_opc8v")]
-position = Vector2(72, 72)
+[node name="battle_test_ent" parent="entities" index="4" instance=ExtResource("2_opc8v")]
+position = Vector2(120, 104)
 
 [node name="dmg_card_pickup" parent="entities" index="5" instance=ExtResource("3_505ps")]
-position = Vector2(72, 120)
+position = Vector2(136, 104)
 pickup_name = "test_damage_card_3"
+
+[node name="TestEnemy" parent="entities" index="6" instance=ExtResource("4_bv85w")]
+position = Vector2(88, 104)

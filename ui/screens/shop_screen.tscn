@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://diq15frgf7yr0"]
+
+[ext_resource type="PackedScene" uid="uid://cs325ktusplbh" path="res://ui/screens/screen.tscn" id="1_ae3wv"]
+
+[node name="Screen" instance=ExtResource("1_ae3wv")]
