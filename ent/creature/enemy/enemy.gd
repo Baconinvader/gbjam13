@@ -329,3 +329,14 @@ func _physics_process(delta: float) -> void:
 func _on_nav_target_reached() -> void:
 	chasing_target = false
 	
+## Create a Enemy node from name
+static func create_from_name(enemy_name:String) -> Enemy:
+	var enemy_path:String = "%s%s.tscn" % [ENEMY_BASE_PATH, enemy_name]
+	if not ResourceLoader.exists(enemy_path):
+		Err.err("No Enemy found with path %s " % enemy_path)
+		return
+		
+	var enemy_scene:PackedScene = load(enemy_path)
+	var enemy_node:Enemy = enemy_scene.instantiate()
+	
+	return enemy_node

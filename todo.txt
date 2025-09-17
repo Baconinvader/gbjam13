@@ -12,3 +12,4 @@ saving
 settings
 enenmy spawns
 lock system
+player death/reset

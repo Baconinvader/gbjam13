@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://dctqmcj75fkep"]
+
+[ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_581iu"]
+[ext_resource type="Script" uid="uid://c6jal6dduwnr8" path="res://ent/creature/enemy/enemy_spawner.gd" id="2_vrxcp"]
+
+[node name="EnemySpawner" instance=ExtResource("1_581iu")]
+script = ExtResource("2_vrxcp")
+max_enemies = 3
+spawn_weights = Dictionary[String, float]({})
+spawn_cooldown = 3.0
+spawn_cooldown_variance = 1.0
+min_tiles_from_player = 4.0
+solid = false
+
+[node name="static_sprite" parent="." index="0"]
+texture = null
+
+[node name="col" parent="." index="2"]
+disabled = true
+
+[node name="cooldown" type="Timer" parent="." index="4"]
+unique_name_in_owner = true
+one_shot = true
+
+[connection signal="timeout" from="cooldown" to="." method="_on_cooldown_timeout"]
