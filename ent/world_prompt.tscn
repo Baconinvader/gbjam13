@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d3dv5bcnp5mpd" path="res://ui/action_info.tscn" id="3_ag6v2"]
 
 [node name="WorldPrompt" type="Node2D"]
+z_index = 5
 script = ExtResource("1_nlwrm")
 action_string = "a"
 

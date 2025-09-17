@@ -8,6 +8,7 @@
 [node name="ShopEntity" instance=ExtResource("1_ppixa")]
 script = ExtResource("2_5fyyd")
 cards_names_to_sell = Dictionary[String, int]({})
+interactable = true
 
 [node name="static_sprite" parent="." index="0"]
 texture = ExtResource("3_5fyyd")

@@ -54,13 +54,14 @@ func give_card(card:Card) -> String:
 	return text
 	
 ## Give the Player a certain amount of money
-func give_money(amount:float):
+func give_money(amount:float) -> String:
 	g.player.change_money(amount)
 	var text:String = "Got %s%d. You now have %s%d." % [g.CUR,amount, g.CUR,g.player.money]
 	queue_text(text)
+	return text
 	
 ## Give the Player a certain amount of exp and level them up if required
-func give_exp(amount:float):
+func give_exp(amount:float) -> String:
 	var text:String = "Got %d experience." % amount
 	g.player_combatant.change_experience(amount)
 	var new_levels:Array[PlayerLevel] = []
@@ -77,7 +78,7 @@ func give_exp(amount:float):
 	return text
 			
 func get_level_up_text(level:PlayerLevel) -> String:
-	var text = "Progressed to level %d." % [level.level]
+	var text:String = "Progressed to level %d." % [level.level]
 	var details = "HP: %d(%+d)\nLUCK: %d(%+d)\n DECK: %d(%+d)" % [
 		g.player_combatant.max_health, level.max_health_inc,
 		g.player_combatant.max_luck, level.max_luck_inc,
@@ -85,5 +86,11 @@ func get_level_up_text(level:PlayerLevel) -> String:
 	text += "\n%s" % details
 	return text
 			
+## Restore all Player health
+func restore_health() -> String:
+	var text:String = "Health restored."
+	g.player_combatant.change_health(g.player_combatant.max_health - g.player_combatant.health)
+	queue_text(text)
+	return text
 	
 	

@@ -11,7 +11,7 @@ enum TriggerType {
 }
 
 ## If set, show debug information
-const DEBUG:bool = true
+const DEBUG:bool = false
 const DEBUG_TILE_COLOUR:Color = Color(1.0, 0.0, 0.0, 0.75)
 @export var debug_font:Font = ThemeDB.get_project_theme().default_font
 @export var debug_font_size:int = 11
