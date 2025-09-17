@@ -31,6 +31,7 @@ func _ready() -> void:
 	switch_selected_deck_view()
 	
 func _input(ev: InputEvent) -> void:
+	super(ev)
 	if ev.is_action_pressed("up") or ev.is_action_pressed("down"):
 		switch_selected_deck_view()
 		
