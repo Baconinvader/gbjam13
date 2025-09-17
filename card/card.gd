@@ -48,7 +48,7 @@ func _get_user() -> Combatant:
 
 ## Custom checks to see if a specific Card can be added to a specific Deck
 ## Overwrite as required
-func can_add_to_deck(deck:Deck) -> bool:
+func can_add_to_deck(_deck:Deck) -> bool:
 	return true
 
 ## Whether or not this card can currently be used by the Player

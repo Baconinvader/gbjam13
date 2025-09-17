@@ -170,6 +170,11 @@ func update_player_action():
 	super()
 	update_chasing_target()
 	
+func _on_collision_res(res:KinematicCollision2D):
+	super(res)
+	if res.get_collider() == g.player:
+		do_attack_behaviour()
+	
 ## Update whether we are currently chasing the target
 func update_chasing_target():
 	if not target:

@@ -84,6 +84,9 @@ func _on_card_use_ended(_card:Card):
 func _on_battle_manager_ended(winning_side:String):
 	if winning_side == "Player":
 		Dlg.queue_text(load("res://dlg/dlg_win.dialogue"))
+	else:
+		
+		g.player.die()
 	
 func do_turn_phases():
 	add_named_turn_phase("player_choose_action_phase")

@@ -68,9 +68,14 @@ func _physics_process(delta: float) -> void:
 	
 
 	if res:
-		if force_tile_move:
-			snap_to_nearest_tile()
-		ending_movement = false
+		_on_collision_res(res)
+
+## Called whenever Creature collision occurs.
+## Not called by signal
+func _on_collision_res(res:KinematicCollision2D):
+	if force_tile_move:
+		snap_to_nearest_tile()
+	ending_movement = false
 		
 	
 func _on_entity_tile_changed(old_tile: Vector2i) -> void:

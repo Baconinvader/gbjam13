@@ -9,6 +9,9 @@ func _get_player_combatant() -> PlayerCombatant:
 const CUR:String = "$"
 
 signal player_ready(val:Player)
+## Emitted via g.player.finish_die via DLg
+signal player_died()
+
 signal main_ready
 signal reset
 ## Player Camera

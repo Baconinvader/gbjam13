@@ -93,4 +93,6 @@ func restore_health() -> String:
 	queue_text(text)
 	return text
 	
+func test():
+	print("hi!")
 	

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://b55r6flj8ji2"
+path="res://.godot/imported/dlg_lose.dialogue-c366111f20f661188b13c158aeea1c70.tres"
+
+[deps]
+
+source_file="res://dlg/dlg_lose.dialogue"
+dest_files=["res://.godot/imported/dlg_lose.dialogue-c366111f20f661188b13c158aeea1c70.tres"]
+
+[params]
+
+defaults=true

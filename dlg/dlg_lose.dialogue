@@ -1,0 +1,6 @@
+~ start
+You lost...
+It's the end.
+do g.player.finish_die()
+done.
+=> END

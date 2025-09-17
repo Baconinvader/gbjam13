@@ -11,3 +11,6 @@ func _started_input(ev: InputEvent) -> void:
 			end()
 		else:
 			end()
+			
+	elif ev.is_action_pressed("debug"):
+		combatant.do_damage(100)

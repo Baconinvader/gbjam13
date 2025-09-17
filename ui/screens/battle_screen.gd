@@ -175,10 +175,10 @@ func _on_drawn_card_use_cancelled(card:Card):
 	
 
 
-func _on_battle_manager_combatant_added(combatant: Combatant) -> void:
+func _on_battle_manager_combatant_added(_combatant: Combatant) -> void:
 	update_enemy_combatant_view()
 
-func _on_battle_manager_combatant_removed(combatant: Combatant) -> void:
+func _on_battle_manager_combatant_removed(_combatant: Combatant) -> void:
 	update_enemy_combatant_view()
 	
 func update_enemy_combatant_view():

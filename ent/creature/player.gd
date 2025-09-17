@@ -58,3 +58,20 @@ func _input(ev: InputEvent) -> void:
 	if ev.is_action_pressed("start"):
 		var pause_screen:PauseScreen = Screen.create_from_name("pause_screen")
 		pause_screen.start()
+		
+func _ready() -> void:
+	g.reset.connect(_on_reset)
+	_on_reset()
+		
+func die(cause:Object=null):
+	Dlg.queue_text(load("res://dlg/dlg_lose.dialogue"))
+
+func finish_die():
+	g.player_died.emit()
+	g.reset.emit()
+	
+func _on_reset():
+	# Reset level
+	combatant.player_levels_dict[1].set_as_current()
+	
+	

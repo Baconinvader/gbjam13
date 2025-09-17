@@ -7,9 +7,9 @@
 [sub_resource type="Resource" id="Resource_833kw"]
 script = ExtResource("3_3yp3n")
 level = 1
-max_health_inc = 0
-max_luck_inc = 0
-max_deck_size_inc = 0
+max_health_inc = 10
+max_luck_inc = 10
+max_deck_size_inc = 20
 exp_to_get = 0.0
 metadata/_custom_type_script = "uid://b2dm3ul76u1m6"
 
