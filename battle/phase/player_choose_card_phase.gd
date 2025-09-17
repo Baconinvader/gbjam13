@@ -12,3 +12,9 @@ func start(data:Dictionary[String,Variant]={}):
 func _on_battle_screen_card_selected(_card:Card):
 	g.battle_screen.drawn_card_list_node.allow_selection = false
 	end({})
+	
+func _started_input(ev:InputEvent):
+	if ev.is_action_pressed("b"):
+		g.battle_screen.discard_drawn_cards(true)
+		combatant.add_named_turn_phase("player_choose_action_phase")
+		end()

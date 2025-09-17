@@ -2,12 +2,12 @@ extends TurnPhase
 
 class_name PlayerChooseActionPhase
 
-func _input(ev: InputEvent) -> void:
-	if not is_started or is_ended:
-		return
-		
-	if ev.is_action_pressed("b"):
-		if not g.battle_screen.drawn_cards:
-			g.battle_screen.draw_new_cards()
+func _started_input(ev: InputEvent) -> void:		
+	if ev.is_action_pressed("a"):
+		#if not g.battle_screen.drawn_cards:
+		var draw_res:bool = g.battle_screen.try_draw_new_cards()
+		if draw_res:
 			combatant.add_named_turn_phase("player_choose_card_phase")
+			end()
+		else:
 			end()

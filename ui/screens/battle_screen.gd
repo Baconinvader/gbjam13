@@ -67,6 +67,16 @@ func start(deferred:bool=false):
 	%battle_manager.start()
 	update_enemy_combatant_view()
 
+## Draw new cards if possible, otherwise start refresh cards phase
+func try_draw_new_cards() -> bool:
+	if g.player.deck.available_cards.size() < 4:
+		discard_drawn_cards(true)
+		current_combatant.add_named_turn_phase("refresh_cards_phase")
+		return false
+	else:
+		draw_new_cards()
+		return true
+
 func draw_new_cards():
 	discard_drawn_cards(false)
 	

@@ -12,9 +12,12 @@ const ENEMY_CONTESTANT_BASE_PATH:String = "res://battle/enemy/"
 @export_range(0,20,1.0) var win_money:float = 5
 @export_range(0,5,1.0) var win_money_variance:float = 0.0
 
+
 func do_turn_phases():
-	add_named_turn_phase("luck_test_phase")
-	#add_named_turn_phase("damage_phase", {"damage":damage})
+	if g.battle_screen.turn_card and g.battle_screen.drawn_cards:
+		add_named_turn_phase("luck_test_phase")
+	else:
+		add_named_turn_phase("damage_phase", {"damage":damage})
 	super()
 
 static func create_from_name(enemy_name:String) -> Combatant:

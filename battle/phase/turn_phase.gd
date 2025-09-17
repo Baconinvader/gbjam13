@@ -152,7 +152,10 @@ func _on_timer_timeout() -> void:
 func _input(ev: InputEvent) -> void:
 	if not is_started or is_ended:
 		return
-		
+	_started_input(ev)
+	
+## Like _input, but only calls if this is the current phase
+func _started_input(ev: InputEvent) -> void:
 	if waiting_for_confirmation:
 		if ev.is_action_pressed("a"):
 			waiting_for_confirmation = false
