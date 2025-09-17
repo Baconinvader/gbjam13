@@ -63,7 +63,6 @@ func update_cards_to_buy():
 	
 func instantiate_new_view() -> CardView:
 	var view := super() as ShopCardView
-	view.deck = deck 
 	return view
 
 # Get first Card in deck that fits the card_type for a specified dir	

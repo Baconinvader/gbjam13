@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://b3wlwh4dqrskg"]
+
+[ext_resource type="PackedScene" uid="uid://cs325ktusplbh" path="res://ui/screens/screen.tscn" id="1_lln4m"]
+[ext_resource type="Script" uid="uid://dpp5uydfjgooi" path="res://ui/screens/status_screen.gd" id="2_i6v2x"]
+[ext_resource type="PackedScene" uid="uid://dss5eqmgn5fwb" path="res://ui/health_bar.tscn" id="3_3lqyb"]
+[ext_resource type="PackedScene" uid="uid://drfid6w8v6fdi" path="res://ui/luck_bar.tscn" id="4_pw5a4"]
+
+[node name="StatusScreen" instance=ExtResource("1_lln4m")]
+script = ExtResource("2_i6v2x")
+
+[node name="header" type="Label" parent="." index="1"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 159.0
+offset_bottom = 16.0
+text = "PLAYER NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="health" parent="." index="2" instance=ExtResource("3_3lqyb")]
+offset_left = 8.0
+offset_top = 41.0
+offset_right = 8.0
+offset_bottom = 41.0
+global_node = "player_combatant"
+show_val = true
+show_max_val = true
+
+[node name="luck" parent="." index="3" instance=ExtResource("4_pw5a4")]
+offset_left = 8.0
+offset_top = 63.0
+offset_right = 8.0
+offset_bottom = 63.0
+show_val = true
+show_max_val = true
+
+[node name="deck_size" type="Label" parent="." index="4"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 89.0
+offset_right = 48.0
+offset_bottom = 99.0
+text = "max deck size:99
+-99 used"
+
+[node name="cards_owned" type="Label" parent="." index="5"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 112.0
+offset_right = 128.0
+offset_bottom = 122.0
+text = "Cards Owned:999"

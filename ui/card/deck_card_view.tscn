@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://7argr6tqrugf"]
+
+[ext_resource type="PackedScene" uid="uid://cbjpoouih1f5x" path="res://ui/card/card_view.tscn" id="1_pjlnw"]
+[ext_resource type="Script" uid="uid://de0rpv8ypowbd" path="res://ui/card/deck_card_view.gd" id="2_pjlnw"]
+
+[node name="DeckCardView" instance=ExtResource("1_pjlnw")]
+script = ExtResource("2_pjlnw")
+
+[node name="deck_details" type="Control" parent="details" index="4"]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="held_amount" type="Label" parent="details/deck_details" index="0"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+offset_left = -4.0
+offset_top = 48.0
+offset_right = 36.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "x0"
+horizontal_alignment = 1

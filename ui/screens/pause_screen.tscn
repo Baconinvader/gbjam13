@@ -14,7 +14,7 @@ unique_name_in_owner = true
 layout_mode = 1
 dir_node_paths = Dictionary[Vector2i, NodePath]({
 Vector2i(-1, -1): NodePath(""),
-Vector2i(-1, 0): NodePath(""),
+Vector2i(-1, 0): NodePath("left_status"),
 Vector2i(-1, 1): NodePath(""),
 Vector2i(0, -1): NodePath("up_deck_manage"),
 Vector2i(0, 0): NodePath(""),
@@ -26,22 +26,47 @@ Vector2i(1, 1): NodePath("")
 
 [node name="up_deck_manage" type="TextureButton" parent="screen_select" index="1"]
 show_behind_parent = true
-layout_mode = 0
-offset_left = 56.0
-offset_top = 3.0
-offset_right = 88.0
-offset_bottom = 35.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -16.0
+offset_top = 8.0
+offset_right = 16.0
+offset_bottom = 40.0
+grow_horizontal = 2
 texture_normal = ExtResource("4_ygp33")
 
 [node name="down_exit" type="TextureButton" parent="screen_select" index="2"]
 show_behind_parent = true
-layout_mode = 0
-offset_left = 56.0
-offset_top = 48.0
-offset_right = 88.0
-offset_bottom = 80.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -40.0
+offset_right = 16.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("5_vbeyu")
+
+[node name="left_status" type="TextureButton" parent="screen_select" index="3"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -16.0
+offset_right = 40.0
+offset_bottom = 16.0
+grow_vertical = 2
 texture_normal = ExtResource("5_vbeyu")
 
 [connection signal="selected" from="screen_select" to="." method="_on_screen_select_selected"]
 [connection signal="pressed" from="screen_select/up_deck_manage" to="." method="_on_up_deck_manage_pressed"]
 [connection signal="pressed" from="screen_select/down_exit" to="." method="_on_down_exit_pressed"]
+[connection signal="pressed" from="screen_select/left_status" to="." method="_on_left_status_pressed"]

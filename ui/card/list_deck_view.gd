@@ -11,7 +11,7 @@ signal highlighted_card_set(card:Card)
 func update_info():
 	super()
 	if deck:
-		%list_view.card_list = deck.cards
+		%list_view.card_list = deck.get_first_named_cards()
 	else:
 		%list_view.card_list = [] as Array[Card]
 

@@ -101,6 +101,9 @@ func _input(ev: InputEvent) -> void:
 				do_select()
 				break
 
+func _ready() -> void:
+	update_cursor()
+
 func update_highlighted_dir():
 	var new_dir:Vector2i = Vector2i.ZERO
 	if Input.is_action_pressed("up") or Input.is_action_just_released("up"):

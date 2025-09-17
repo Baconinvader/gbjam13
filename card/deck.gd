@@ -177,6 +177,13 @@ func shuffle_available():
 func reset_available():
 	available_cards = cards.duplicate()
 	
+## Get the first Card for each card name in this Deck
+func get_first_named_cards() -> Array[Card]:
+	var named_cards:Array[Card] = []
+	for named_card_list:Array in cards_dict.values():
+		named_cards.append(named_card_list[0])
+	return named_cards
+	
 ## Randomly shuffle cards
 func organise_shuffle():
 	cards.shuffle()

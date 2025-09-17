@@ -1,14 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://08yfsg0hhbaf"]
+[gd_scene load_steps=4 format=3 uid="uid://08yfsg0hhbaf"]
 
 [ext_resource type="PackedScene" uid="uid://c4xcq8a5fqeur" path="res://level/room.tscn" id="1_6a78d"]
 [ext_resource type="PackedScene" uid="uid://6ifvgpw1auga" path="res://ent/shop_entity.tscn" id="2_opc8v"]
+[ext_resource type="PackedScene" uid="uid://c22q4v8lhbdmu" path="res://ent/battle_test_entity.tscn" id="3_505ps"]
 
 [node name="RTest1" instance=ExtResource("1_6a78d")]
 
 [node name="ShopEntity" parent="entities" index="4" instance=ExtResource("2_opc8v")]
 position = Vector2(88, 104)
-cards_names_to_sell = Dictionary[String, int]({
-"test_damage_card_1": 1,
-"test_damage_card_2": 3,
-"test_damage_card_3": 5
-})
+
+[node name="BattleTestEntity" parent="entities" index="5" instance=ExtResource("3_505ps")]
+position = Vector2(40, 104)

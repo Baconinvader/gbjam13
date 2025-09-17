@@ -10,5 +10,5 @@ block_size = Vector2(3, 8)
 block_start_offset = Vector2(30, 2)
 block_sep = 2.0
 block_colour = Color(1, 1, 0, 1)
-text = "HP:"
+text = "LCK:"
 max_update_ticks = 4
