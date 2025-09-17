@@ -137,14 +137,18 @@ func setup():
 		room_name = start_room_name
 		
 	g.current_screen_set.connect(_on_current_screen_set)
+	g.screen_added.connect(_on_screen_added)
+	g.screen_removed.connect(_on_screen_removed)
+	
 	g.text_box.dialogue_started.connect(_on_text_box_dialogue_started)
 	g.text_box.dialogue_ended.connect(_on_text_box_dialogue_ended)
 	
 func _on_current_screen_set(_old_screen:Screen):
-	if g.current_screen:
-		process_locks += 1
-	else:
-		process_locks -= 1
+	pass
+func _on_screen_added(_screen:Screen):
+	process_locks += 1
+func _on_screen_removed(_screen:Screen):
+	process_locks -= 1
 		
 func _on_text_box_dialogue_started(_res:DialogueResource):
 	print("start dlg")

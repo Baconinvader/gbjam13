@@ -25,8 +25,19 @@ func _set_current_screen(val:Screen):
 	var old_val:Screen = current_screen
 	current_screen = val
 	current_screen_set.emit(old_val)
+## All Screens that are in the screen CanvasLayer
+## Bottom-most should be current_screen
+var screen_nodes:Array[Screen]:get=_get_screen_nodes
+func _get_screen_nodes() -> Array[Screen]:
+	var sn:Array[Screen] = []
+	for node:Node in g.main.screen_base_node.get_children():
+		if node is Screen and not node.is_queued_for_deletion():
+			sn.append(node)
+	return sn
 	
 signal current_screen_set(old_screen:Screen)
+signal screen_added(screen:Screen)
+signal screen_removed(screen:Screen)
 
 const TW:int = 16
 const TH:int = 16
@@ -107,8 +118,24 @@ func _set_sfx_vol(val:float):
 var player_deaths:float = 0
 var finished_game:bool = false
 
+func _on_screen_base_node_child_entered_tree(child:Node):
+	if child is Screen:
+		screen_added.emit(child as Screen)
+		
+func _on_screen_base_node_child_exiting_tree(child:Node):
+	if child is Screen:
+		screen_removed.emit(child as Screen)
+		
+
+## Setup anything that required Main to be ready
+func setup():
+	g.main.screen_base_node.child_entered_tree.connect(_on_screen_base_node_child_entered_tree)
+	g.main.screen_base_node.child_exiting_tree.connect(_on_screen_base_node_child_exiting_tree)
+
 func _ready() -> void:
 	# Set in _ready (and don't use preload) instead of in declaration to prevent export issues
 	default_tileset = load("res://res/gfx/ss_tiles.tres")
 	default_tile_source = default_tileset.get_source_id(0)
 	default_atlas_source = default_tileset.get_source(default_tile_source)
+
+	setup.call_deferred()
