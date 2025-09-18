@@ -3,8 +3,34 @@ extends Node
 class_name Combatant
 
 const COMBATANT_BASE_PATH:String = "res://battle/combatant/"
+const COMBATANT_ICON_BASE_PATH:String = "res://battle/enemy/icons/"
 
 @export var combatant_name:String = "Combatant"
+
+## If set, overrides the default icon taken from res/gfx/card/icons
+@export var icon_override:Texture2D=null:set=_set_icon_override
+func _set_icon_override(val:Texture2D):
+	icon_override = val
+	if icon_override:
+		icon = icon_override
+	else:
+		icon = get_default_icon()
+var icon:Texture2D
+
+## Get the default icon for a card at the icons path
+func get_default_icon() -> Texture2D:
+	var card_scene_path_name:String = scene_file_path
+	var card_scene_file_name:String = card_scene_path_name.get_file()
+	var card_scene_name:String = card_scene_file_name.get_basename()
+	
+	var icon_path:String = "%s%s_icon.tres" % [COMBATANT_ICON_BASE_PATH, card_scene_name]
+	if not ResourceLoader.exists(icon_path):
+		Err.warn("No Card icon found with resource path %s, defaulting to fallback" % icon_path, 0)
+		icon_path = "res://res/gfx/card/icons/fallback_icon.tres"
+		
+	var card_icon:Texture2D = load(icon_path)
+	return card_icon
+
 
 @export var max_health:float = 2.0:set=_set_max_health
 func _set_max_health(val:float):
@@ -34,6 +60,7 @@ func _get_base_defence() -> float:
 ## Since we reparent the Combatant for battles, we have to move it back after
 var old_owner:Node = null
 func _ready() -> void:
+	icon_override = icon_override
 	if old_owner:
 		Err.warn("Combatant %s already had old_owner: %s" % [self, old_owner])
 	old_owner = get_parent()

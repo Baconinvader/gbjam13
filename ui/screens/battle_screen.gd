@@ -36,11 +36,16 @@ signal turn_card_set(card:Card)
 ## Emitted when card selected from drawn_card_list
 signal card_selected(card:Card)
 
+## Emitted when card highlighted from drawn_card_list
+signal card_highlighted(card:Card)
+
 func _ready():
 	super()
 	g.player.deck.reset_available()
 	%deck.deck = g.player.deck
 	%luck_game_base.visible = false
+	
+	%luck_game_card_list.global_position = %drawn_card_list.global_position
 	
 var current_combatant:Combatant:get=_get_current_combatant
 func _get_current_combatant() -> Combatant:
@@ -157,6 +162,9 @@ func _on_drawn_card_list_card_selected(card: Card) -> void:
 		turn_card = card
 	card_selected.emit(card)
 	
+func _on_drawn_card_list_card_highlighted(card: Card) -> void:
+	card_highlighted.emit(card)
+	
 func _on_turn_card_use_ended(_card:Card):
 	pass
 	
@@ -198,8 +206,13 @@ func set_text(text:String):
 	%text_box.start(text_res, "t")
 	
 ## Set current informational text to info about a given card
-func set_card_text(card:Card):
-	var text:String ="%s -%d - %s" % [card.card_name, card.use_cost, card.description]
+func set_card_text(card:Card, detail:bool=true):
+	var text:String
+	if detail:
+		text = "%s    Cost\\: %d Luck\\nDesc\\: %s" % [card.suit_card_name, card.use_cost, card.description]
+	else:
+		text = "%s - LCK-%d" % [card.description, card.use_cost]
+		
 	set_text(text)
 	
 			
@@ -233,9 +246,9 @@ func start_luck_game(game_time:float):
 		Err.err("Attempted to start luck game, but there was no turn_card")
 		return
 	
-	in_luck_game = true
 	
-	set_text("Select a card > %d" % turn_card.use_cost)
+	
+	set_text("Select a card with\nLuck Cost > %d" % turn_card.use_cost)
 	%drawn_card_list.visible = false
 	%luck_game_base.visible = true
 	
@@ -245,6 +258,7 @@ func start_luck_game(game_time:float):
 	%luck_game_timer.wait_time = game_time
 	%luck_game_timer.start()
 	
+	in_luck_game = true
 	luck_game_started.emit()
 
 
@@ -257,11 +271,15 @@ func _on_luck_game_card_list_card_selected(card: Card) -> void:
 		Err.err("luck game card list selected Card out of luck game")
 	end_luck_game(card)
 
-func _on_luck_game_card_list_highlighted_card_set(_card: Card) -> void:
-	pass
-	#set_text("%d %s %d" % [card.use_cost,
-	#">" if card.use_cost >= turn_card.use_cost else "<",
-	#turn_card.use_cost])
+func _on_luck_game_card_list_highlighted_card_set(card: Card) -> void:
+	# So we don't override immediately
+	if not in_luck_game: return
+		
+	if not card.suit_card_name:
+		pass
+	set_text("%s\\nLCK %d %s LCK %d" % [card.suit_card_name, card.use_cost,
+	">" if card.use_cost >= turn_card.use_cost else "<",
+	turn_card.use_cost])
 
 
 ## Called via selection or timeout

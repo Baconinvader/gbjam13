@@ -20,10 +20,10 @@ unique_name_in_owner = true
 
 [node name="deck" parent="." index="2" instance=ExtResource("3_082eu")]
 unique_name_in_owner = true
-offset_left = 125.0
-offset_top = 93.0
-offset_right = 125.0
-offset_bottom = 93.0
+offset_left = 2.0
+offset_top = 94.0
+offset_right = 2.0
+offset_bottom = 94.0
 
 [node name="drawn_card_list" parent="." index="3" instance=ExtResource("4_o1t0g")]
 unique_name_in_owner = true
@@ -32,16 +32,16 @@ anchor_left = 0.35
 anchor_top = 0.722
 anchor_right = 0.35
 anchor_bottom = 0.722
-offset_left = -32.0
-offset_top = -31.968
-offset_right = 32.0
-offset_bottom = 32.032
+offset_left = -50.0
+offset_top = -91.968
+offset_right = 14.0
+offset_bottom = -27.968
 allow_selection = false
 
 [node name="text_box" parent="." index="4" instance=ExtResource("6_55v3w")]
 unique_name_in_owner = true
-offset = Vector2(88, -24)
-transform = Transform2D(1, 0, 0, 1, 88, -24)
+offset = Vector2(52, 0)
+transform = Transform2D(1, 0, 0, 1, 52, 0)
 hide_on_no_line = false
 can_have_focus = false
 
@@ -62,12 +62,16 @@ offset_right = 93.0
 offset_bottom = 3.0
 
 [node name="player" parent="combatant_views" index="0" instance=ExtResource("6_kbaqv")]
-offset_left = -89.0
-offset_top = 1.0
-offset_right = -25.0
-offset_bottom = 49.0
+offset_left = -17.0
+offset_top = 51.0
+offset_right = 47.0
+offset_bottom = 99.0
 
 [node name="0" parent="combatant_views" index="1" instance=ExtResource("6_be5k8")]
+offset_left = -15.0
+offset_top = -1.0
+offset_right = 65.0
+offset_bottom = 47.0
 
 [node name="luck_game_base" type="Control" parent="." index="7"]
 unique_name_in_owner = true
@@ -85,17 +89,17 @@ anchor_left = 0.35
 anchor_top = 0.722
 anchor_right = 0.35
 anchor_bottom = 0.722
-offset_left = -32.0
-offset_top = -31.968
-offset_right = 32.0
-offset_bottom = 32.032
+offset_left = -54.0
+offset_top = -63.968
+offset_right = 10.0
+offset_bottom = 0.0319977
 
 [node name="luck_game_timer_bar" parent="luck_game_base" index="1" node_paths=PackedStringArray("obj") instance=ExtResource("10_ssbp7")]
 unique_name_in_owner = true
-offset_left = 16.0
-offset_top = 48.0
-offset_right = 16.0
-offset_bottom = 48.0
+offset_left = 76.0
+offset_top = 76.0
+offset_right = 76.0
+offset_bottom = 76.0
 obj = NodePath("../luck_game_timer")
 prop_name = "time_left"
 max_prop_name = "wait_time"

@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8dftv1v4fqyt"]
+
+[ext_resource type="PackedScene" uid="uid://itwsb6yykxct" path="res://ui/card/deck_view.tscn" id="1_mcfub"]
+[ext_resource type="Script" uid="uid://bvjsuggyp52p6" path="res://ui/card/battle_deck_view.gd" id="2_skbqt"]
+
+[node name="BattleDeckView" instance=ExtResource("1_mcfub")]
+custom_minimum_size = Vector2(32, 48)
+offset_right = 32.0
+offset_bottom = 48.0
+script = ExtResource("2_skbqt")
+
+[node name="background" parent="." index="0"]
+visible = true
+
+[node name="details" parent="." index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "99/99"
+horizontal_alignment = 1
+vertical_alignment = 1

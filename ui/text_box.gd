@@ -15,6 +15,9 @@ class_name TextBox
 ## Whether or not this TextBox can grab focus
 @export var can_have_focus:bool = true
 
+## If not set, progress arrow will always be hidden
+@export var can_show_progress:bool = true
+
 ## The dialogue resource
 var resource: DialogueResource:
 	set(val):
@@ -44,6 +47,8 @@ var dialogue_line: DialogueLine:
 			if hide_on_no_line:
 				visible = true
 			dialogue_line = value
+			## So we can have newlines
+			dialogue_line.text = dialogue_line.text.replace("\\n","\n")
 			apply_dialogue_line()
 		else:
 			
@@ -93,9 +98,12 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if not can_show_progress:
+		progress.visible = false
+		return
+		
 	if dialogue_line:
 		progress.visible = not dialogue_label.is_typing and dialogue_line.responses.size() == 0
-
 
 func _unhandled_input(_event: InputEvent) -> void:
 	# Only the balloon is allowed to handle input while it's showing

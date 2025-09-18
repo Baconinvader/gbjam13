@@ -10,17 +10,16 @@ script = ExtResource("2_rcntb")
 [node name="background" parent="." index="0"]
 visible = false
 
-[node name="name" parent="." index="1"]
+[node name="name" parent="." index="2"]
 text = "player"
-
-[node name="health_bar" parent="." index="2"]
-offset_left = 0.0
-offset_top = 12.0
-offset_right = 0.0
-offset_bottom = 12.0
 
 [node name="luck_bar" parent="." index="3" instance=ExtResource("3_7d2ly")]
 unique_name_in_owner = true
-offset_top = 28.0
-offset_bottom = 28.0
-text = "LCK:"
+offset_top = 8.0
+offset_bottom = 8.0
+
+[node name="health_bar" parent="." index="5"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0

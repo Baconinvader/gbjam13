@@ -8,10 +8,12 @@ func _set_deck(val:Deck):
 	if deck:
 		deck.cards_changed_tick.disconnect(_on_deck_cards_changed_tick)
 		deck.cards_reordered.disconnect(_on_deck_cards_reordered)
+		deck.available_cards_changed_tick.disconnect(_on_deck_available_cards_changed_tick)
 	deck = val
 	if deck:
 		deck.cards_changed_tick.connect(_on_deck_cards_changed_tick)
 		deck.cards_reordered.connect(_on_deck_cards_reordered)
+		deck.available_cards_changed_tick.connect(_on_deck_available_cards_changed_tick)
 	if deck and is_node_ready():
 		update_info()
 	
@@ -19,6 +21,9 @@ func _on_deck_cards_reordered():
 	update_info()
 	
 func _on_deck_cards_changed_tick(_added:Array[Card], _removed:Array[Card]):
+	update_info()
+	
+func _on_deck_available_cards_changed_tick(_added:Array[Card], _removed:Array[Card]):
 	update_info()
 	
 func update_info():

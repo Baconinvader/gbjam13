@@ -29,6 +29,16 @@ var tick_removed_cards:Array[Card] = []
 ## Like cards_changed but only emitted once per tick for optimisation
 signal cards_changed_tick(added:Array[Card], removed:Array[Card])
 
+
+
+## Emitted whenever available cards list changed
+signal available_cards_changed(added:Card, removed:Card)
+
+var tick_added_available_cards:Array[Card] = []
+var tick_removed_available_cards:Array[Card] = []
+## Like cards_changed but only emitted once per tick for optimisation
+signal available_cards_changed_tick(added:Array[Card], removed:Array[Card])
+
 # Emitted whenever the card list is the same but the card ordering has changed
 signal cards_reordered()
 
@@ -156,6 +166,9 @@ func draw_card(front:bool=false) -> Card:
 		card = available_cards.pop_front()
 	else:
 		card = available_cards.pop_back()
+		
+	tick_removed_available_cards.append(card)
+	available_cards_changed.emit(null, card)
 	return card
 
 func add_available_card(card:Card, front:bool=true):
@@ -168,6 +181,9 @@ func add_available_card(card:Card, front:bool=true):
 	else:
 		available_cards.push_back(card)
 
+	tick_added_available_cards.append(card)
+	available_cards_changed.emit(card, null)
+
 ## Shuffle the available cards
 func shuffle_available():
 	available_cards.shuffle()
@@ -175,7 +191,16 @@ func shuffle_available():
 	
 ## Make available cards a copy of card_list
 func reset_available():
+	var old_available_cards = available_cards.duplicate()
 	available_cards = cards.duplicate()
+	for old_card:Card in old_available_cards:
+		if not old_card in available_cards:
+			tick_removed_available_cards.append(old_card)
+			available_cards_changed.emit(null, old_card)
+	for new_card:Card in available_cards:
+		if not new_card in old_available_cards:
+			tick_added_available_cards.append(new_card)
+			available_cards_changed.emit(new_card, null)
 	
 ## Get the first Card for each card name in this Deck
 func get_first_named_cards() -> Array[Card]:
@@ -224,11 +249,15 @@ func _ready():
 		set_cards_from_names(start_card_names)
 	
 func _physics_process(_delta: float) -> void:
-	if tick_added_cards.is_empty() and tick_removed_cards.is_empty():
-		return
+	if not (tick_added_cards.is_empty() and tick_removed_cards.is_empty()):
+		cards_changed_tick.emit(tick_added_cards.duplicate(), tick_removed_cards.duplicate())
+			
+		tick_added_cards.clear()
+		tick_removed_cards.clear()
 		
-	cards_changed_tick.emit(tick_added_cards.duplicate(), tick_removed_cards.duplicate())
-		
-	tick_added_cards.clear()
-	tick_removed_cards.clear()
+	if not (tick_added_available_cards.is_empty() and tick_removed_available_cards.is_empty()):
+		available_cards_changed_tick.emit(tick_added_available_cards.duplicate(), tick_removed_available_cards.duplicate())
+			
+		tick_added_available_cards.clear()
+		tick_removed_available_cards.clear()
 		

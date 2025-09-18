@@ -84,6 +84,13 @@ func update_highlight_info():
 			if first_draw_index + shown_cards < _highlighted_index:
 				first_draw_index = _highlighted_index - shown_cards 
 		
+	var ci:int = 0
+	for view:CardView in card_view_list:
+		if _highlighted_view == view:
+			view.z_index = 999
+		else:
+			view.z_index = ci
+		ci += 1
 		
 ## Index of first card in list to draw, set via highlighted_index
 var first_draw_index:int = 0
@@ -171,6 +178,8 @@ func update_info():
 	elif views_dirty:
 		update_list_node()
 		
+	
+		
 ## Update card positioning in list
 func update_list_node():
 	var i:int = 0
@@ -178,7 +187,7 @@ func update_list_node():
 	var card_pos:Vector2 = Vector2.ZERO
 	var last_view:CardView = null
 	var next_view:CardView = null
-	for view:CardView in card_view_list:
+	for view:CardView in card_view_list:	
 		if i < first_draw_index or card_pos.x > list_node.size.x:
 			view.visible = false
 			continue
@@ -201,7 +210,7 @@ func update_list_node():
 			else:
 				card_pos.x += card_diff_sep
 				
-			
+		
 				
 ## Get how many cards will be shown from a given index
 func get_shown_card_count(first_i:int) -> int:
@@ -292,5 +301,6 @@ func _input(ev: InputEvent) -> void:
 				
 		elif select_action and ev.is_action_pressed(select_action):
 			if highlighted_card:
+				
 				card_selected.emit(highlighted_card)
 	

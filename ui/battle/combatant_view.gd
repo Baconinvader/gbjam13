@@ -28,10 +28,13 @@ func update_info():
 	if not combatant:
 		%name.visible = false
 		%health_bar.visible = false
+		%icon.visible = false
 		return
 		
 	%name.visible = true
 	%health_bar.visible = true
+	%icon.visible = true
+	%icon.texture = combatant.icon
 	
 	%name.text = combatant.combatant_name
 	

@@ -6,6 +6,8 @@ const CARD_BASE_PATH:String = "res://card/"
 const CARD_ICON_BASE_PATH:String = "res://res/gfx/card/icons/"
 static var next_card_id:int = 0
 
+
+
 @export var card_name:String = "Blank Card":set=_set_card_name
 func _set_card_name(val:String):
 	card_name = val
@@ -35,7 +37,16 @@ func get_short_name() -> String:
 			
 	return s
 
-@export_enum("skull", "heart", "blade", "shielf" ) var suit:String = "skull"
+@export_enum("skull", "heart", "blade", "shield" ) var suit:String = "skull":set=_set_suit
+func _set_suit(val:String):
+	suit = val
+	suit_card_name = get_suit_card_name()
+
+## Version of Card name based off of suit.
+## Cached and updated when required
+@export var suit_card_name:String = ""
+func get_suit_card_name() -> String:
+	return "%d of %s" % [base_use_cost, suit.capitalize()]
 
 ## If set, overrides the default icon taken from res/gfx/card/icons
 @export var icon_override:Texture2D=null:set=_set_icon_override
@@ -49,7 +60,11 @@ var icon:Texture2D
 
 @export_multiline var description:String = "DESC"
 
-@export var base_use_cost:int = 1
+@export var base_use_cost:int = 1:set=_set_base_use_cost
+func _set_base_use_cost(val:int):
+	base_use_cost = val
+	suit_card_name = get_suit_card_name()
+	
 var use_cost:get=_get_use_cost
 func _get_use_cost() -> int:
 	return base_use_cost
@@ -108,6 +123,7 @@ signal use_cancelled(card:Card)
 
 func _ready() -> void:
 	icon_override = icon_override
+	suit_card_name = get_suit_card_name()
 
 ## Get the default icon for a card at the icons path
 func get_default_icon() -> Texture2D:
