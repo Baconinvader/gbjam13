@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://cafgra2nabmmu"]
+[gd_scene load_steps=7 format=3 uid="uid://cafgra2nabmmu"]
 
 [ext_resource type="PackedScene" uid="uid://ctlme3d48x60a" path="res://ent/creature/creature.tscn" id="1_y71ti"]
 [ext_resource type="Script" uid="uid://dp36kg6i204a8" path="res://ent/creature/player.gd" id="2_h2so8"]
 [ext_resource type="Texture2D" uid="uid://bxry8ljd6pblk" path="res://res/gfx/ent/test_player_static.tres" id="3_dr785"]
 [ext_resource type="PackedScene" uid="uid://bn1dlgqdt0vqn" path="res://card/deck.tscn" id="4_oxhjj"]
 [ext_resource type="PackedScene" uid="uid://0qmidhmw74vg" path="res://battle/combatant/player_combatant.tscn" id="5_3h16s"]
+[ext_resource type="PackedScene" uid="uid://d3rot7o0vpmxb" path="res://item/inventory.tscn" id="6_nbwpb"]
 
 [node name="Player" instance=ExtResource("1_y71ti")]
 script = ExtResource("2_h2so8")
@@ -27,4 +28,7 @@ deck_name = "Full Deck"
 start_card_names = Array[String](["test_card1", "test_card1", "test_card1", "test_card2", "test_card2", "test_card3", "test_card3"])
 
 [node name="combatant" parent="." index="6" instance=ExtResource("5_3h16s")]
+unique_name_in_owner = true
+
+[node name="inventory" parent="." index="7" instance=ExtResource("6_nbwpb")]
 unique_name_in_owner = true

@@ -21,7 +21,6 @@ var resource: DialogueResource:
 		var old_val:DialogueResource = resource
 		resource = val
 		if old_val and not resource and dialogue_line:
-			print("res null")
 			dialogue_ended.emit(null)
 
 ## Temporary game states
@@ -47,13 +46,15 @@ var dialogue_line: DialogueLine:
 			dialogue_line = value
 			apply_dialogue_line()
 		else:
-			dialogue_line = null # TODO Remove this?
+			
 			if hide_on_no_line:
 				# The dialogue has finished so hide the balloon
 				visible = false
 				#queue_free()
-			print("no line")
-			dialogue_ended.emit(resource)
+			
+			resource = null
+			dialogue_line = null # TODO Remove this?
+			#dialogue_ended.emit(resource)
 	get:
 		return dialogue_line
 		

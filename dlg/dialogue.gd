@@ -41,7 +41,7 @@ func queue_text(text):
 	else:
 		set_text( as_res(text) )
 	
-## Gives the player the specified card and tells them
+## Gives the player the specified Card and tells them
 func give_card(card:Card) -> String:
 	var current_named_cards:Array = g.player.total_deck.cards_dict.get(card.card_name, [])
 	var old_card_count:int = current_named_cards.size()
@@ -51,6 +51,17 @@ func give_card(card:Card) -> String:
 	
 	queue_text(text)
 	g.player.total_deck.try_add_card(card)
+	return text
+	
+## Givers the player the specified Item and tells them
+func give_item(item:Item) -> String:
+	var old_item_count:int = g.player.inventory.amount_from_name(item.item_name)
+	var item_inc_text:String = "(%d -> %d)" % [old_item_count, old_item_count+item.amount] 
+	
+	var text:String = "Got %s. %s" % [item.item_name, item_inc_text]
+	
+	queue_text(text)
+	g.player.inventory.try_add_item(item)
 	return text
 	
 ## Give the Player a certain amount of money
@@ -93,6 +104,29 @@ func restore_health() -> String:
 	queue_text(text)
 	return text
 	
-func test():
-	print("hi!")
+## Try to unlock/open a door
+func try_open_door(door:Door) -> String:
+	var text:String = ""
+	if not door.locked:
+		# Just open
+		door.open()
+		return text
 	
+	text = "The door was locked." if door.lock_count == 1 else "The door has %d locks" % door.lock_count
+		
+	var keys:int = g.player.inventory.amount_from_name(door.key_item_name)
+	text += "\n"
+	if keys:
+		var used_keys:int = mini(keys, door.lock_count)
+		var keys_item:Item = g.player.inventory.item_from_name(door.key_item_name)
+		keys_item.change_amount(-used_keys)
+		
+		text += "Used a key." if used_keys == 1 else "Used %d keys" % used_keys
+	
+		door.lock_count -= used_keys
+	else:
+		text += "You need a key." if door.lock_count == 1 else "You need %d keys" % door.lock_count
+		
+	queue_text(text)
+	return text
+		

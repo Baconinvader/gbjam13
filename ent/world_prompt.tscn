@@ -31,7 +31,7 @@ vertical_alignment = 1
 [node name="action_base" type="Node2D" parent="."]
 
 [node name="action" type="Sprite2D" parent="action_base"]
-position = Vector2(-8, 0)
+position = Vector2(-8, 5.55418)
 
 [node name="action_info" parent="action_base/action" instance=ExtResource("3_ag6v2")]
 

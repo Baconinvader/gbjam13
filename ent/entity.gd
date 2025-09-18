@@ -322,7 +322,7 @@ var room:Room:set=_set_room
 @export var emit_tile_changed_on_room_set:bool=true
 func _set_room(val:Room):
 	if room:
-		if per_tile_data:
+		if per_tile_data and self in per_tile_data.entities:
 			per_tile_data.remove_entity(self)
 	room = val
 	if room:

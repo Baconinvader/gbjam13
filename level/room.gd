@@ -171,13 +171,13 @@ func pos_from_tile(tp:Vector2i, center:bool=false) -> Vector2:
 
 	
 ## Add the player to one of the spawns
-func spawn_player():
+func spawn_player(spawn_tp:Vector2i = Vector2i(-1.0,1.0) ):
 	add_entity(g.player)
-	
-	var spawn_pos:Vector2 = Vector2(64,64)
+
+	if spawn_tp == Vector2i(-1.0,-1.0):
+		spawn_tp = Vector2i(4,4)
 			
-		
-	var spawn_tp:Vector2i = tile_pos(spawn_pos)
+
 	g.player.tile_pos = spawn_tp
 
 ## TODO fix
@@ -608,7 +608,7 @@ func _to_string() -> String:
 
 func _on_moved_to(from_dir:Vector2i):
 
-	var new_player_pos:Vector2i
+	var new_player_pos:Vector2i = Vector2i(-1,-1)
 	match from_dir:
 		Vector2i.UP:
 			new_player_pos = Vector2i(g.player.tile_pos.x, tiles_height-1)
@@ -618,15 +618,19 @@ func _on_moved_to(from_dir:Vector2i):
 			new_player_pos = Vector2i(tiles_width-1, g.player.tile_pos.y)
 		Vector2i.RIGHT:
 			new_player_pos = Vector2i(0, g.player.tile_pos.y)
+			
+		Vector2i.ZERO:
+			# For doors, etc
+			pass
 		_:
 			Err.warn("Invalid dir for Room._on_moved_to: %s" % from_dir)
 			new_player_pos = Vector2i(2,2)
 
-	add_entity(g.player, true, new_player_pos)
+	add_entity(g.player, bool(new_player_pos != Vector2i(-1,-1)), new_player_pos)
 		
 ## Change room to one of the connected rooms
 func move_to_connection(dir:Vector2i):
-	if not dir in connections:
+	if dir != Vector2i.ZERO and not dir in connections:
 		Err.err("%s not found in Room %s" % [dir, self])
 		return
 		

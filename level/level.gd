@@ -92,7 +92,6 @@ func _set_process_locks(val:int):
 		enabled = false
 	else:
 		enabled = true
-	print("process locks ",process_locks)
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -151,11 +150,9 @@ func _on_screen_removed(_screen:Screen):
 	process_locks -= 1
 		
 func _on_text_box_dialogue_started(_res:DialogueResource):
-	print("start dlg")
 	process_locks += 1
 	
 func _on_text_box_dialogue_ended(_res:DialogueResource):
-	print("end dlg")
 	process_locks -= 1
 	
 func _to_string() -> String:

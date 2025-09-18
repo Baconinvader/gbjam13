@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://btpskuukyi8p2"]
+
+[ext_resource type="PackedScene" uid="uid://1laa3a1bfnja" path="res://item/item.tscn" id="1_hcwju"]
+
+[node name="KeyItem" instance=ExtResource("1_hcwju")]
+item_name = "Key"

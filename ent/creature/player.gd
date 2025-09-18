@@ -10,6 +10,8 @@ class_name Player
 
 @onready var combatant:PlayerCombatant = %combatant
 
+@onready var inventory:Inventory = %inventory
+
 ## Total money player has
 var money:float = 100.0
 func change_money(amount:float):

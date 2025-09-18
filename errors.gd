@@ -34,8 +34,8 @@ func warn(text:String, lines_to_show:int=-1):
 func trace(text:String, lines_to_show:int=-1):
 	var prefix:String = "TRACE:"
 	var trace_string:String = "%s %s" % [prefix, text]
-	if g.trace_logging_enabled:
-		print(trace_string)
-		var stack:Array[Dictionary] = get_stack()
-		print_trunc_stack(stack, lines_to_show)
+
+	print(trace_string)
+	var stack:Array[Dictionary] = get_stack()
+	print_trunc_stack(stack, lines_to_show)
 	

@@ -4,10 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://cxrqndgxyhnjt" path="res://ent/restore_entity.tscn" id="2_bv85w"]
 [ext_resource type="PackedScene" uid="uid://6ifvgpw1auga" path="res://ent/shop_entity.tscn" id="2_opc8v"]
 [ext_resource type="PackedScene" uid="uid://c22q4v8lhbdmu" path="res://ent/battle_test_entity.tscn" id="3_505ps"]
-[ext_resource type="PackedScene" uid="uid://dctqmcj75fkep" path="res://ent/creature/enemy/enemy_spawner.tscn" id="5_imt5s"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ys4dd"]
-size = Vector2(98, 50)
+[ext_resource type="PackedScene" uid="uid://cvb1xd2bsuyk1" path="res://ent/door_entity.tscn" id="5_ys4dd"]
+[ext_resource type="PackedScene" uid="uid://djuaxgfwg7o80" path="res://res/gfx/ent/pickup.tscn" id="6_lwpdw"]
 
 [node name="RTest1" instance=ExtResource("1_6a78d")]
 
@@ -23,15 +21,21 @@ position = Vector2(120, 104)
 [node name="BattleTestEntity" parent="entities" index="6" instance=ExtResource("3_505ps")]
 position = Vector2(88, 104)
 
-[node name="EnemySpawner" parent="entities" index="7" node_paths=PackedStringArray("spawn_bounds_col_shape") instance=ExtResource("5_imt5s")]
-position = Vector2(72, 56)
-spawn_weights = Dictionary[String, float]({
-"test_enemy": 1.0
-})
-min_tiles_from_player = 4.0
-spawn_bounds_col_shape = NodePath("shape")
+[node name="DoorEntity" parent="entities" index="7" instance=ExtResource("5_ys4dd")]
+position = Vector2(40, 24)
+room_name = "r2"
+room_spawn_marker_name = "test_door_spawn"
+lock_count = 2
 
-[node name="shape" type="CollisionShape2D" parent="entities/EnemySpawner" index="5"]
-position = Vector2(39, -15)
-shape = SubResource("RectangleShape2D_ys4dd")
-disabled = true
+[node name="Pickup" parent="entities" index="8" instance=ExtResource("6_lwpdw")]
+position = Vector2(120, 40)
+category = 2
+pickup_name = "key"
+
+[node name="Pickup2" parent="entities" index="9" instance=ExtResource("6_lwpdw")]
+position = Vector2(88, 56)
+category = 2
+pickup_name = "key"
+
+[node name="test_door_spawn" type="Marker2D" parent="misc" index="0"]
+position = Vector2(72, 88)

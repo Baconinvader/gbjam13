@@ -155,7 +155,7 @@ func change_amount(change:int) -> bool:
 		amount = clampi(new_amount, 0, max_amount)
 		amount_changed.emit(self, amount-old_amount)
 		
-		Err.trace("Item %s %d -> %d (%d)" % [item_name, old_amount, amount, new_amount])
+		#Err.trace("Item %s %d -> %d (%d)" % [item_name, old_amount, amount, new_amount])
 		
 		# Remove from Inventory if none left
 		if not amount and inventory:
@@ -165,7 +165,7 @@ func change_amount(change:int) -> bool:
 		amount = new_amount
 		amount_changed.emit(self, amount-old_amount)
 		
-		Err.trace("Item %s %d -> %d (%d)" % [item_name, old_amount, amount, new_amount])
+		#Err.trace("Item %s %d -> %d (%d)" % [item_name, old_amount, amount, new_amount])
 		
 		# Remove from Inventory if none left
 		if not amount and inventory:

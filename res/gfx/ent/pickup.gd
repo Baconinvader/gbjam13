@@ -3,7 +3,8 @@ extends Entity
 class_name Pickup
 
 enum PickupCategory {
-	CARD = 1
+	CARD = 1,
+	ITEM = 2
 }
 
 @export var category:PickupCategory = PickupCategory.CARD
@@ -22,6 +23,8 @@ func _set_static_sprite_override(val:Texture2D):
 var pickup:Node = null
 var pickup_card:Card:
 	get:return pickup as Card
+var pickup_item:Item:
+	get:return pickup as Item
 
 func _ready() -> void:
 	super()
@@ -36,6 +39,8 @@ func create_pickup_from_name() -> Node:
 	match category:
 		PickupCategory.CARD:
 			pickup_node = Card.create_from_name(pickup_name)
+		PickupCategory.ITEM:
+			pickup_node = Item.from_data(pickup_name, 1)
 	if not pickup_node:
 		Err.err("Pickup %s failed to create pickup node from pickup_name: %s" % [self, pickup_name])
 	return pickup_node
@@ -46,6 +51,8 @@ func get_pickup_texture() -> Texture2D:
 	match category:
 		PickupCategory.CARD:
 			return pickup_card.icon
+		PickupCategory.ITEM:
+			return pickup_item.tex
 	return null
 
 func check_can_interact() -> bool:
@@ -56,6 +63,9 @@ func check_can_interact() -> bool:
 		PickupCategory.CARD:
 			if not pickup_card.can_add_to_deck(g.player.total_deck):
 				return false
+		PickupCategory.ITEM:
+			if not g.player.inventory.can_add_item(pickup_item):
+				return false
 	return true
 	
 func interact():
@@ -63,6 +73,8 @@ func interact():
 	match category:
 		PickupCategory.CARD:
 			Dlg.give_card(pickup_card)
+		PickupCategory.ITEM:
+			Dlg.give_item(pickup_item)
 		
 	destroy()
 	
