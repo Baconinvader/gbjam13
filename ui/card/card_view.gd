@@ -38,7 +38,7 @@ func update_info():
 ## Called by update_info, override as required
 func update_text():
 	%cost.text = "%s" % card.use_cost
-	%name.text = card.card_name
+	%name.text = card.short_name
 	%id.text = "%d" % card.card_id
 	
 

@@ -6,7 +6,36 @@ const CARD_BASE_PATH:String = "res://card/"
 const CARD_ICON_BASE_PATH:String = "res://res/gfx/card/icons/"
 static var next_card_id:int = 0
 
-@export var card_name:String = "Blank Card"
+@export var card_name:String = "Blank Card":set=_set_card_name
+func _set_card_name(val:String):
+	card_name = val
+	short_name = get_short_name()
+	
+## If set, overrides the auto-generates short name for this Card
+@export var short_name_override:String = "":set=_set_short_name_override
+func _set_short_name_override(val:String):
+	short_name_override = val
+	short_name = get_short_name()
+	
+## Abbreviated Card name that takes up less space.
+## Cached and updated when required
+var short_name:String
+
+func get_short_name() -> String:
+	if short_name_override: return short_name_override
+	var s:String = ""
+	var words:Array = Array(card_name.split(" ", false))
+	for word:String in words.duplicate():
+		if word.to_lower() == "card":
+			words.erase(word)
+	if words.size() > 2:
+		for i in words.size()-2:
+			words[i] = words[i][0]+"."
+	s += "".join(words)
+			
+	return s
+
+@export_enum("skull", "heart", "blade", "shielf" ) var suit:String = "skull"
 
 ## If set, overrides the default icon taken from res/gfx/card/icons
 @export var icon_override:Texture2D=null:set=_set_icon_override
@@ -88,8 +117,11 @@ func get_default_icon() -> Texture2D:
 	
 	var icon_path:String = "%s%s_icon.tres" % [CARD_ICON_BASE_PATH, card_scene_name]
 	if not ResourceLoader.exists(icon_path):
-		Err.warn("No Card icon found with resource path %s, defaulting to fallback" % icon_path, 0)
-		icon_path = "res://res/gfx/card/icons/fallback_icon.tres"
+		
+		icon_path = "%s%s_suit_icon.tres" % [CARD_ICON_BASE_PATH, suit]
+		if not ResourceLoader.exists(icon_path):
+			Err.warn("No Card icon found with resource path %s, defaulting to fallback" % icon_path, 0)
+			icon_path = "res://res/gfx/card/icons/fallback_icon.tres"
 		
 	var card_icon:Texture2D = load(icon_path)
 	return card_icon

@@ -15,4 +15,4 @@ offset_right = 72.0
 offset_bottom = 72.0
 
 [node name="DialogueLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" index="1"]
-theme_override_font_sizes/normal_font_size = 8
+theme_override_font_sizes/normal_font_size = 5

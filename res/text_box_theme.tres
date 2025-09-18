@@ -59,7 +59,7 @@ border_width_bottom = 1
 corner_detail = 1
 
 [resource]
-default_font_size = 8
+default_font_size = 6
 Button/styles/disabled = SubResource("StyleBoxFlat_235ry")
 Button/styles/focus = SubResource("StyleBoxFlat_ufjut")
 Button/styles/hover = SubResource("StyleBoxFlat_fcbqo")

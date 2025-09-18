@@ -12,6 +12,7 @@ func _set_combatant(val:Combatant):
 	if combatant:
 		combatant.info_updated.connect(_on_combatant_info_updated)
 		combatant.tree_exiting.connect(_on_combatant_tree_exiting)
+	%status_effects.combatant = combatant
 		
 	update_info()
 	

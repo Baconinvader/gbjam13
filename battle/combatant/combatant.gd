@@ -45,6 +45,21 @@ var turn_phases:Array[TurnPhase] = []
 
 var current_phase:TurnPhase = null
 
+## StatusEffect objects currently applied to Combatant
+## Use add_status_effect to add to list
+## Use StatusEffect.end() to remove (or remove_status_effect to remove without ending)
+var status_effects:Array[StatusEffect] = []
+@onready var status_effects_node:Node = %status_effects
+
+## Emitted whenever status effects list changed
+## Only one of added_status_effect and removed_status_effect should be set
+signal status_effects_changed(added_status_effect:StatusEffect, removed_status_effect:StatusEffect)
+
+## Emitted when one of the StatusEffects this Combatant has changes it's number of turns
+## The StatusEffect in question isn't passed in for now because I CBA and it's only used to
+## update views
+signal status_effect_turns_changed(old_turns:int)
+
 func die():
 	# Phases removed in _on_battle_manager_combatant_removed
 	info_updated.emit()
@@ -58,11 +73,15 @@ func change_health(amount:float):
 
 ## Do damage to this Combatant
 ## Damage should be precalculated
-func do_damage(amount:float):
+func do_damage(amount:float, cause:Object=null):
 	amount = maxf(0.0, amount-defence)
 	change_health(-amount)
 	
 func start_turn():
+	for status_effect:StatusEffect in status_effects:
+		status_effect.update_turns()
+	
+		
 	# Sanity check
 	for child:Node in get_children():
 		if child is TurnPhase and not child.is_queued_for_deletion():
@@ -70,10 +89,11 @@ func start_turn():
 	if not turn_phases.is_empty():
 		Err.err("Combatant %s started turn with existing items in turn_phases: %d" % turn_phases.size())
 		
-	do_turn_phases()
+	if health:
+		do_turn_phases()
 		
-	turn_started.emit(self)
-	info_updated.emit()
+		turn_started.emit(self)
+		info_updated.emit()
 	
 ## Called when the BattleManager this Combatant is added to starts
 ## Override as required.
@@ -163,6 +183,136 @@ func clear_turn_phases():
 	for existing_phase:TurnPhase in turn_phases:
 		existing_phase.queue_free()
 	turn_phases.clear()
+	
+## Add a StatusEffect to this Combatant and start it
+func add_status_effect(status_effect:StatusEffect) -> bool:
+	if status_effect in status_effects:
+		Err.err("StatusEffect %s already in %s StatusEffect list" % [status_effect, self] )
+		return false
+		
+	status_effect.entity = self
+	status_effects.append(status_effect)
+	status_effects_node.add_child(status_effect)
+	status_effect.start()
+	status_effect.turns_changed.connect(_on_status_effect_turns_changed)
+	
+	# TODO implement with static effects
+	#Effect.make_detailed_effect(status_effect.icon_tex, self.global_position, null, -1.0, Vector2.ZERO, Vector2.ZERO, Color.WHITE, Color(1.0, 1.0, 1.0, 0.5), false)
+	
+	status_effects_changed.emit(status_effect, null)
+	return true
+	
+func _on_status_effect_turns_changed(old_turns:int):
+	status_effect_turns_changed.emit(old_turns)
+	
+## Whether or not a status effect can be added (e.g. due to max level being reached)
+## Add to as required
+func can_add_status_effect(status_effect:StatusEffect) -> bool:
+	var existing_lvl:int = get_named_status_effect_level(status_effect.status_effect_name)
+	if existing_lvl + status_effect.level > status_effect.max_level:
+		if existing_lvl >= status_effect.max_level:
+			return false
+	return true
+	
+## Try to add a status effect, returns if successful
+func try_add_status_effect(status_effect:StatusEffect) -> bool:
+	if not can_add_status_effect(status_effect):
+		return false
+	
+	var existing_lvl:int = get_named_status_effect_level(status_effect.status_effect_name)
+	var new_level = mini(status_effect.max_level-existing_lvl, status_effect.level)
+	if new_level != status_effect.level:
+		status_effect.level = new_level
+	
+	return add_status_effect(status_effect)
+	
+## Remove a StatusEffect from this Combatant (without ending it)
+## Called by StatusEffect.end
+func remove_status_effect(status_effect:StatusEffect):
+	if not status_effect in status_effects:
+		Err.err("StatusEffect %s not in %s StatusEffect list" % [status_effect, self] )
+		return
+		
+	status_effects.erase(status_effect)
+	status_effects_changed.emit(null, status_effect)
+	status_effect.removed.emit(status_effect)
+	status_effect.turns_changed.disconnect(_on_status_effect_turns_changed)
+	status_effect.queue_free()
+	
+## Add a StatusEffect with a given name and level
+func add_named_status_effect(status_effect_name:String, status_effect_level:int) -> bool:
+	var new_effect:StatusEffect = StatusEffect.from_data(status_effect_name, status_effect_level)
+	return add_status_effect(new_effect)
+	
+
+	
+## Whether or not a StatusEffect can be added to the status effect list
+## Override as required
+func can_add_named_status_effect(status_effect_name:String, status_effect_level:int) -> bool:
+	var lvl:int = get_named_status_effect_level(status_effect_name)
+	if lvl == 0:
+		return true
+	else:
+		var first_effect:StatusEffect = get_named_status_effect(status_effect_name)
+		if lvl >= first_effect.max_level:
+			return false
+		return true
+		
+## Try to add a status effect, returns if successful
+func try_add_named_status_effect(status_effect_name:String, status_effect_level:int) -> bool:
+	if not can_add_named_status_effect(status_effect_name, status_effect_level):
+		return false
+	
+	var first_effect:StatusEffect = get_named_status_effect(status_effect_name)
+	if first_effect:
+		var existing_lvl:int = get_named_status_effect_level(status_effect_name)
+		var new_level = mini(first_effect.max_level-existing_lvl, status_effect_level)
+		if new_level != status_effect_level:
+			status_effect_level = new_level
+		
+	return add_named_status_effect(status_effect_name, status_effect_level)
+	
+## Get all StatusEffects with given name
+func get_named_status_effects(status_effect_name:String) -> Array[StatusEffect]:
+	var effects:Array[StatusEffect] = []
+	for status_effect:StatusEffect in status_effects:
+		if status_effect.status_effect_name == status_effect_name:
+			effects.append(status_effect)
+	return effects
+	
+## Get first StatusEffect with given name
+func get_named_status_effect(status_effect_name:String) -> StatusEffect:
+	for status_effect:StatusEffect in status_effects:
+		if status_effect.status_effect_name == status_effect_name:
+			return status_effect
+	return null
+	
+	
+## Get the combined level of all StatusEffects with a given name
+func get_named_status_effect_level(status_effect_name:String) -> int:
+	var lvl:int = 0
+	for status_effect:StatusEffect in get_named_status_effects(status_effect_name):
+		lvl += status_effect.level
+	return lvl
+	
+## Remove the first StatusEffect with the given name from the effects list
+## returns whether StatusEffect existed and removal was successful
+func remove_named_status_effect(status_effect_name:String) -> bool:
+	var status_effect:StatusEffect = get_named_status_effect(status_effect_name)
+	if not status_effect:
+		return false
+	return remove_status_effect(status_effect)
+	
+## Remove ALL StatusEffects with the given name from the effects list
+func remove_named_status_effects(status_effect_name:String) -> bool:
+	var removed_any:bool = false
+	while true:
+		var status_effect:StatusEffect = get_named_status_effect(status_effect_name)
+		if not status_effect:
+			break
+		else:
+			removed_any = true
+	return removed_any
 
 func reset():
 	health = max_health

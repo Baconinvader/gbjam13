@@ -4,3 +4,6 @@
 
 [node name="Combatant" type="Node"]
 script = ExtResource("1_yk4pb")
+
+[node name="status_effects" type="Node" parent="."]
+unique_name_in_owner = true

@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://b576cft4n3tni"]
+
+[ext_resource type="PackedScene" uid="uid://btey7htlpr3tv" path="res://battle/status/status_effect.tscn" id="1_w6rys"]
+[ext_resource type="Script" uid="uid://dmf8s18rsvtqr" path="res://sickly_status_effect.gd" id="2_c7mnt"]
+
+[node name="SicklyStatusEffect" instance=ExtResource("1_w6rys")]
+script = ExtResource("2_c7mnt")
+status_effect_name = "Sickly"

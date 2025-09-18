@@ -19,7 +19,7 @@ unique_name_in_owner = true
 process_mode = 3
 deck_name = "Current Deck"
 max_cards = 20
-start_card_names = Array[String](["test_card1", "test_damage_card_1", "test_damage_card_1", "test_damage_card_1", "test_damage_card_2", "test_damage_card_2", "test_damage_card_2", "test_damage_card_3", "test_damage_card_3"])
+start_card_names = Array[String](["test_card1", "test_card1", "test_card1", "test_card1", "sickly_card", "sickly_card", "sickly_card", "sickly_card"])
 
 [node name="total_deck" parent="." index="5" instance=ExtResource("4_oxhjj")]
 unique_name_in_owner = true
