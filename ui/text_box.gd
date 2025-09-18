@@ -63,6 +63,8 @@ var dialogue_line: DialogueLine:
 	get:
 		return dialogue_line
 		
+
+		
 signal dialogue_started(res:DialogueResource)
 signal dialogue_ended(res:DialogueResource)
 

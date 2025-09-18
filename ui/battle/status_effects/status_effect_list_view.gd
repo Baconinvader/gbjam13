@@ -4,18 +4,21 @@ class_name StatusEffectListView
 
 @export var combatant:Combatant:set=_set_combatant
 func _set_combatant(val:Combatant):
-	if not is_node_ready():
-		return
-		
 	if combatant:
 		combatant.status_effects_changed.disconnect(_on_combatant_status_effects_changed)
 	combatant = val
+	if combatant:
+		combatant.status_effects_changed.connect(_on_combatant_status_effects_changed)
+	
+	
+	if not is_node_ready():
+		return
+		
+	
 	for child:Node in status_effect_views_node.get_children():
 		var status_effect_view:StatusEffectView = child as StatusEffectView
 		if status_effect_view:
 			status_effect_view.combatant = combatant
-	if combatant:
-		combatant.status_effects_changed.connect(_on_combatant_status_effects_changed)
 	update_info()
 	
 
@@ -28,6 +31,7 @@ func _set_combatant(val:Combatant):
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	update_info()
+	combatant = combatant
 	
 ## Get all children of the StatusEffectListView that are StatusEffectViews
 func get_view_nodes() -> Array[StatusEffectView]:

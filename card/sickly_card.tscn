@@ -1,10 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://c4p01fbs67f8a"]
+[gd_scene load_steps=2 format=3 uid="uid://c0tf8q0s2wu64"]
 
-[ext_resource type="PackedScene" uid="uid://cxgowlp43bgo1" path="res://card/card.tscn" id="1_u2g7y"]
-[ext_resource type="Script" uid="uid://bh1ti8im3dhpa" path="res://card/sickly_card.gd" id="2_u2g7y"]
+[ext_resource type="PackedScene" uid="uid://c4p01fbs67f8a" path="res://card/status_effect_card.tscn" id="1_uahud"]
 
-[node name="SicklyCard" instance=ExtResource("1_u2g7y")]
-script = ExtResource("2_u2g7y")
-damage = 1.0
-card_name = "Sickly"
-description = "Give Sickly"
+[node name="SicklyCard" instance=ExtResource("1_uahud")]
+status_effect_name = "sickly"
+card_name = "Sickly Card"
+description = "Gives \"Sickly\" Effect"

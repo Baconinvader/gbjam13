@@ -58,6 +58,7 @@ func _set_waiting_for_confirmation(val:bool):
 		confirmations += 1
 		waiting_for_confirmation_ended.emit(self)
 		if end_on_first_confirmation:
+			
 			if not is_node_ready() or not is_started or is_ended:
 				Err.warn("Attempted to end TurnPhase %s due to end_on_first_confirmation, but it's state was invalid" % self)
 			else:
@@ -150,7 +151,7 @@ func _on_timer_timeout() -> void:
 	end({})
 	
 func _input(ev: InputEvent) -> void:
-	if not is_started or is_ended:
+	if not is_started or is_ended or g.battle_screen.more_text_to_show:
 		return
 	_started_input(ev)
 	
@@ -158,6 +159,7 @@ func _input(ev: InputEvent) -> void:
 func _started_input(ev: InputEvent) -> void:
 	if waiting_for_confirmation:
 		if ev.is_action_pressed("a"):
+			var bb = g.battle_screen.text_box.dialogue_line
 			waiting_for_confirmation = false
 	
 func _to_string() -> String:

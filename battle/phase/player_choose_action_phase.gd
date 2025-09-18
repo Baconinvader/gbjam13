@@ -2,7 +2,7 @@ extends TurnPhase
 
 class_name PlayerChooseActionPhase
 
-func _started_input(ev: InputEvent) -> void:		
+func _started_input(ev: InputEvent) -> void:
 	if ev.is_action_pressed("a"):
 		#if not g.battle_screen.drawn_cards:
 		var draw_res:bool = g.battle_screen.try_draw_new_cards()

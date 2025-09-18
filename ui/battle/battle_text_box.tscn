@@ -3,8 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://cwi6b6tmnbw2n" path="res://ui/text_box.tscn" id="1_at5r3"]
 
 [node name="BattleTextBox" instance=ExtResource("1_at5r3")]
-next_action = &""
-skip_action = &""
 can_show_progress = false
 
 [node name="Balloon" parent="." index="0"]

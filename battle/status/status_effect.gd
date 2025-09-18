@@ -63,11 +63,17 @@ func _set_level(val:int):
 
 ## Combatant this StatusEffect applies to
 ## Should be set by the Entity
-var combatant:Combatant = null
+var combatant:Combatant = null:set=_set_combatant
+func _set_combatant(val:Combatant):
+	if combatant:
+		combatant.turn_started.disconnect(_on_combatant_turn_started)
+		combatant.turn_ended.disconnect(_on_combatant_turn_ended)
+	combatant = val
+	if combatant:
+		combatant.turn_started.connect(_on_combatant_turn_started)
+		combatant.turn_ended.connect(_on_combatant_turn_ended)
 	
-## Turn this effect started
-var start_turn:int = -1
-	
+
 ## Emitted when start() called
 signal started(status_effect:StatusEffect)
 ## Emitted when end() called
@@ -80,7 +86,7 @@ signal level_changed(status_effect:StatusEffect, old_level:int)
 ## Begin the effect
 ## Prefer to hook up the started event instead of overriding
 func start():
-	start_turn = g.turns_taken
+
 	started.emit(self)
 	
 ## End the effect
@@ -90,10 +96,18 @@ func end():
 	if combatant:
 		combatant.remove_status_effect(self)
 	
+	
+## Called every time the Combatant starts it's new turn
 func update_turns():
-	if temp and (start_turn+1 != g.turns_taken):
+	if temp:
 		turns -= 1
-		
+	
+func _on_combatant_turn_started(_combatant:Combatant):
+	pass
+	
+func _on_combatant_turn_ended(_combatant:Combatant):
+	pass
+	
 ## Converts a StatusEffect class name to it's scene path
 static func name_to_path(status_effect_name:String, suffix:String="") -> String:
 	var path_name:String

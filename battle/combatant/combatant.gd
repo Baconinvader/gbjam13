@@ -32,7 +32,7 @@ func get_default_icon() -> Texture2D:
 	return card_icon
 
 
-@export var max_health:float = 2.0:set=_set_max_health
+@export_range(0,20,1.0) var max_health:float = 2.0:set=_set_max_health
 func _set_max_health(val:float):
 	max_health = val
 	health = minf(health,max_health)
@@ -44,13 +44,13 @@ func _set_health(val:float):
 		die()
 
 ## Added to damage
-@export var base_damage:float = 1.0
+@export_range(0,10,1.0) var base_damage:float = 1.0
 var damage:float:get=_get_damage
 func _get_damage() -> float:
 	return base_damage
 	
 ## Subtracted from damage
-@export var base_defence:float = 0.0
+@export_range(0,5,1.0) var base_defence:float = 0.0
 var defence:float:get=_get_base_defence
 func _get_base_defence() -> float:
 	return base_defence
@@ -98,17 +98,17 @@ func change_health(amount:float):
 	health += amount
 	health = clampf(health, 0.0, max_health)
 
+## Amount of damage this Combatant would take from a given resource
+func calc_damage(amount:float, cause:Object=null):
+	return maxf(0.0, amount-defence)
+
 ## Do damage to this Combatant
 ## Damage should be precalculated
 func do_damage(amount:float, cause:Object=null):
-	amount = maxf(0.0, amount-defence)
+	amount = calc_damage(amount, cause)
 	change_health(-amount)
 	
 func start_turn():
-	for status_effect:StatusEffect in status_effects:
-		status_effect.update_turns()
-	
-		
 	# Sanity check
 	for child:Node in get_children():
 		if child is TurnPhase and not child.is_queued_for_deletion():
@@ -116,7 +116,12 @@ func start_turn():
 	if not turn_phases.is_empty():
 		Err.err("Combatant %s started turn with existing items in turn_phases: %d" % turn_phases.size())
 		
+	# Add turn phases from effects here
+	for status_effect:StatusEffect in status_effects:
+		status_effect.update_turns()
+		
 	if health:
+		
 		do_turn_phases()
 		
 		turn_started.emit(self)
@@ -217,7 +222,7 @@ func add_status_effect(status_effect:StatusEffect) -> bool:
 		Err.err("StatusEffect %s already in %s StatusEffect list" % [status_effect, self] )
 		return false
 		
-	status_effect.entity = self
+	status_effect.combatant = self
 	status_effects.append(status_effect)
 	status_effects_node.add_child(status_effect)
 	status_effect.start()
@@ -264,7 +269,7 @@ func remove_status_effect(status_effect:StatusEffect):
 	status_effects_changed.emit(null, status_effect)
 	status_effect.removed.emit(status_effect)
 	status_effect.turns_changed.disconnect(_on_status_effect_turns_changed)
-	status_effect.queue_free()
+	status_effect.queue_free.call_deferred()
 	
 ## Add a StatusEffect with a given name and level
 func add_named_status_effect(status_effect_name:String, status_effect_level:int) -> bool:

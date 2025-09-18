@@ -16,4 +16,5 @@ func update_turns():
 	
 	if damage_accum_floored >= 1.0:
 		damage_accum -= damage_accum_floored
-		combatant.do_damage(damage_accum_floored, self)
+		combatant.add_named_turn_phase("damage_phase", {"damage":damage_accum_floored, "target":combatant, "cause":self})
+		#combatant.do_damage(damage_accum_floored, self)

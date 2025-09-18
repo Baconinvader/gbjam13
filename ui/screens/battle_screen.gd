@@ -4,7 +4,15 @@ class_name BattleScreen
 
 @onready var drawn_card_list_node:DPadCardListView = %drawn_card_list
 
-@onready var text_box:TextBox
+@onready var text_box:TextBox = %text_box
+## Whether or not all the text box lines have been shown
+var more_text_to_show:bool:get=_get_more_text_to_show
+func _get_more_text_to_show() -> bool:
+	if not text_box: return false
+	if not text_box.dialogue_line: return false
+	if not text_box.dialogue_line.next_id: return false
+	
+	return true
 
 ## Whether or not we are currentl in the luck minigame
 ## Set by start_luck_game/end_luck_game
@@ -248,7 +256,7 @@ func start_luck_game(game_time:float):
 	
 	
 	
-	set_text("Select a card with\nLuck Cost > %d" % turn_card.use_cost)
+	set_text("Select a card with\\nLuck Cost > %d" % turn_card.use_cost)
 	%drawn_card_list.visible = false
 	%luck_game_base.visible = true
 	

@@ -23,26 +23,26 @@ func _get_combine() -> bool:
 	else:
 		return false
 
-## If combine, Entity searched for StatusEffects
-## Otherwise, Entity if single_status_effect
-var entity:Entity:get=_get_entity,set=_set_entity
-var _entity:Entity = null
-func _get_entity() -> Entity:
+## If combine, Combatant searched for StatusEffects
+## Otherwise, Combatant if single_status_effect
+var combatant:Combatant:get=_get_combatant,set=_set_combatant
+var _combatant:Combatant = null
+func _get_combatant() -> Combatant:
 	if not combine:
-		return single_status_effect.entity
+		return single_status_effect.combatant
 	else:
-		return _entity
-func _set_entity(val:Entity):
+		return _combatant
+func _set_combatant(val:Combatant):
 	if not combine:
-		Err.err("Cannot set entity for StatusEffectView with single_status_effect")
+		Err.err("Cannot set combatant for StatusEffectView with single_status_effect")
 	else:
-		if _entity:
-			_entity.status_effects_changed.disconnect(_on_entity_status_effects_changed)
-			_entity.status_effect_turns_changed.disconnect(_on_entity_status_effect_turns_changed)
-		_entity = val
-		if _entity:
-			_entity.status_effects_changed.connect(_on_entity_status_effects_changed)
-			_entity.status_effect_turns_changed.connect(_on_entity_status_effect_turns_changed)
+		if _combatant:
+			_combatant.status_effects_changed.disconnect(_on_combatant_status_effects_changed)
+			_combatant.status_effect_turns_changed.disconnect(_on_combatant_status_effect_turns_changed)
+		_combatant = val
+		if _combatant:
+			_combatant.status_effects_changed.connect(_on_combatant_status_effects_changed)
+			_combatant.status_effect_turns_changed.connect(_on_combatant_status_effect_turns_changed)
 		update_info()
 	
 ## If combine, all the effects in the status effect list being viewed
@@ -55,9 +55,9 @@ func _get_status_effects() -> Array[StatusEffect]:
 		return [single_status_effect]
 
 	else:
-		if not entity:
+		if not combatant:
 			return []
-		return entity.get_named_status_effects(status_effect_name)
+		return combatant.get_named_status_effects(status_effect_name)
 
 ## First effect in status_effects
 ## If not combine, same as single_status_effect
@@ -82,10 +82,10 @@ func _get_status_effect_level() -> int:
 func _on_single_status_effect_level_changed(_effect:StatusEffect, _old_level:int):
 	update_info()
 	
-func _on_entity_status_effects_changed(_added_effect:StatusEffect, _removed_effect:StatusEffect):
+func _on_combatant_status_effects_changed(_added_effect:StatusEffect, _removed_effect:StatusEffect):
 	update_info()
 	
-func _on_entity_status_effect_turns_changed(_old_turns:int):
+func _on_combatant_status_effect_turns_changed(_old_turns:int):
 	update_info()
 
 func update_info():
