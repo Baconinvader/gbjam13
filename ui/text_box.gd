@@ -198,6 +198,10 @@ func _on_mutated(_mutation: Dictionary) -> void:
 func _input(event: InputEvent) -> void:
 	if not can_have_focus:
 		_on_balloon_gui_input(event)
+		
+	var cl:RichTextLabel = %CharacterLabel
+	var cl_theme = cl.theme
+	pass
 
 func _on_balloon_gui_input(event: InputEvent) -> void:
 	# See if we need to skip typing of the dialogue

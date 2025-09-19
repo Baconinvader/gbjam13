@@ -1,6 +1,5 @@
-[gd_scene load_steps=6 format=3 uid="uid://cty6np226i8pg"]
+[gd_scene load_steps=5 format=3 uid="uid://cty6np226i8pg"]
 
-[ext_resource type="Texture2D" uid="uid://t4tlehsr7x75" path="res://res/gfx/battle/combatant_view_bg.tres" id="1_as526"]
 [ext_resource type="Script" uid="uid://d2r65qkn8b4qs" path="res://ui/battle/combatant_view.gd" id="1_n3nl7"]
 [ext_resource type="Texture2D" uid="uid://cn436nbjxvwod" path="res://res/gfx/ent/enemy/battle_icons/fallback_icon.tres" id="3_16mmd"]
 [ext_resource type="PackedScene" uid="uid://ddjfgkiw3rb6b" path="res://ui/battle/status_effects/status_effect_list_view.tscn" id="3_hmlk6"]
@@ -13,43 +12,44 @@ anchors_preset = 0
 offset_right = 80.0
 offset_bottom = 48.0
 script = ExtResource("1_n3nl7")
+metadata/_edit_horizontal_guides_ = [4.0]
 
-[node name="background" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="background" type="PanelContainer" parent="."]
+layout_mode = 2
+offset_right = 80.0
+offset_bottom = 48.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_as526")
 
 [node name="icon" type="TextureRect" parent="."]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 16.0
-offset_top = 8.0
-offset_right = 64.0
-offset_bottom = 32.0
+layout_mode = 2
+offset_right = 80.0
+offset_bottom = 48.0
 texture = ExtResource("3_16mmd")
 stretch_mode = 3
 
 [node name="name" type="Label" parent="."]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 10.0
+layout_mode = 2
+offset_right = 80.0
+offset_bottom = 8.0
 grow_horizontal = 2
 text = "name"
 horizontal_alignment = 1
 
 [node name="status_effects" parent="." instance=ExtResource("3_hmlk6")]
 unique_name_in_owner = true
-layout_mode = 1
+layout_mode = 2
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 80.0
+offset_bottom = 48.0
 
 [node name="health_bar" parent="." instance=ExtResource("3_v43ps")]
 unique_name_in_owner = true
-offset_left = 2.0
-offset_top = 31.0
-offset_right = 2.0
-offset_bottom = 31.0
+layout_mode = 2
+offset_top = 32.0
+offset_right = 80.0
+offset_bottom = 48.0

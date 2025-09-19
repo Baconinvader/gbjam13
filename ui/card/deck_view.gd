@@ -40,3 +40,4 @@ func update_details():
 
 func _ready() -> void:
 	deck = deck
+	g.apply_palette_to_theme(%details.theme, G.PaletteColour.YELLOW, G.PaletteColour.ORANGE)

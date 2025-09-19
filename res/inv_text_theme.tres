@@ -1,0 +1,33 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://cicm76eilgm5o"]
+
+[ext_resource type="FontFile" uid="uid://bi223xbv5ecly" path="res://res/font/8-bit-hud.ttf" id="1_428hf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2_2_gila0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joxn1"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[resource]
+default_font = ExtResource("1_428hf")
+default_font_size = 5
+Label/colors/font_color = Color(1, 0.345098, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = -1
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 5
+Label/fonts/font = ExtResource("1_428hf")
+Label/styles/normal = SubResource("StyleBoxEmpty_2_2_gila0")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_joxn1")

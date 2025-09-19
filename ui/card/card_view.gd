@@ -2,6 +2,8 @@ extends Control
 
 class_name CardView
 
+@export var highlight_colour_index:G.PaletteColour = G.PaletteColour.PURPLE
+
 ## Actual card to show
 @export var card:Card:set=_set_card
 func _set_card(val:Card):
@@ -53,4 +55,4 @@ func _draw() -> void:
 	if has_focus():
 		var r:Rect2 = get_rect()
 		r.position = Vector2.ZERO
-		draw_rect(r, Color(1.0, 0.0, 0.0, 0.75), false, 2)
+		draw_rect(r, g.get_palette_colour(highlight_colour_index), false, 2)

@@ -46,6 +46,19 @@ func _get_phase_name() -> String:
 ## May be put in start_data by Combatant
 var prev_phase_data:Dictionary[String,Variant] = {}
 
+@export_category("Effect")
+
+## If this or effect_text set, an Effect will be created on phase start
+@export var effect_frames_name:String = ""
+@export var effect_text:String = ""
+
+@export var effect_pos:Vector2 = Vector2.ZERO
+@export var effect_lifetime:float = -1.0
+@export var effect_colour:Color
+
+#make_effect(frames_name:String, pos:Vector2, parent:Node=null, lifetime:float=-1.0)
+#text
+
 var is_started:bool = false
 var is_ended:bool = false
 

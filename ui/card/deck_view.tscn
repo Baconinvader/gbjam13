@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://itwsb6yykxct"]
+[gd_scene load_steps=4 format=3 uid="uid://itwsb6yykxct"]
 
 [ext_resource type="Script" uid="uid://b8b4x4iq8m1xi" path="res://ui/card/deck_view.gd" id="1_l215l"]
 [ext_resource type="Texture2D" uid="uid://co1jcnf4y6a6" path="res://res/gfx/card/card_back.tres" id="2_vbqug"]
+[ext_resource type="Theme" uid="uid://cicm76eilgm5o" path="res://res/inv_text_theme.tres" id="3_tjny1"]
 
 [node name="DeckView" type="Control"]
 layout_mode = 3
@@ -21,6 +22,7 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+theme = ExtResource("3_tjny1")
 text = "NAME:
 Cards:x
 available:x"

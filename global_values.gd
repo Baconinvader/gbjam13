@@ -1,5 +1,6 @@
 extends Node
 
+class_name G
 
 var player:Player = null
 var player_combatant:get=_get_player_combatant
@@ -53,6 +54,75 @@ var game_view_scale:float = 1.0
 const WW:int = 160
 const WH:int = 144
 const START_WINDOW_SCALE:float = 5.0
+
+enum PaletteColour {
+	DARK_PURPLE = 0,
+	PURPLE = 1,
+	ORANGE = 2,
+	YELLOW = 3
+}
+
+var palette:Array[Color] = [
+	Color("300030"), #48, 0, 48 DARK PURPLE
+	Color("602878"), # 96, 40, 120 PURPLE
+	Color("F89020"), #248, 144, 32 ORANGE
+	Color("F8F088") #248, 240, 136 YELLOW
+	
+]:set=_set_palette
+func _set_palette(val:Array[Color]):
+	palette = val
+	#var theme:Theme = ProjectSettings.get_setting("gui/theme/custom")
+	var def_theme:Theme = ThemeDB.get_project_theme()
+	var tb_theme:Theme = load("res://res/text_box_theme.tres")
+	for theme:Theme in [def_theme, tb_theme]:
+		apply_palette_to_theme(theme, PaletteColour.DARK_PURPLE, PaletteColour.PURPLE)
+	
+	# Why doesn't this work smh
+	var inv_theme:Theme = load("res://res/inv_text_theme.tres")
+	for theme:Theme in [inv_theme]:
+		apply_palette_to_theme(theme, PaletteColour.YELLOW, PaletteColour.ORANGE)
+
+	RenderingServer.set_default_clear_color(get_palette_colour(G.PaletteColour.YELLOW))
+
+func apply_palette_to_theme(theme:Theme,
+	font_colour_index:PaletteColour=PaletteColour.DARK_PURPLE,
+	font_outline_colour_index:PaletteColour=PaletteColour.PURPLE):
+	
+	for tn:String in theme.get_type_list(): #["Label", "RichTextLabel", "Button", "MarginContainer", "PanelContainer"]:
+			# Label
+			theme.set_color("font_color", tn, palette[font_colour_index])
+			theme.set_color("font_outline_color", tn, palette[font_outline_colour_index])
+			theme.set_color("font_shadow_color", tn, palette[font_outline_colour_index])
+			
+			theme.set_constant("shadow_offset_x", tn, 0)
+			theme.set_constant("shadow_offset_y", tn, 0)
+			theme.set_constant("shadow_outline_size", tn, 0)
+			
+			# Rich Text Label
+			theme.set_color("default_color", tn, palette[font_colour_index])
+			theme.set_color("selection_color", tn, palette[2])
+			
+			
+		
+			for sbn:String in theme.get_stylebox_list(tn):
+				var sb:StyleBox = theme.get_stylebox(sbn, tn)
+				
+				if sb is StyleBoxFlat:
+					sb.corner_detail = 0
+					sb.corner_radius_bottom_left = 0
+					sb.corner_radius_bottom_right = 0
+					sb.corner_radius_top_left = 0
+					sb.corner_radius_top_right = 0
+					sb.bg_color = palette[3]
+					sb.border_color = palette[0]
+
+func get_palette_colour(val):
+	if val is int:
+		return palette[val]
+	if val is String:
+		return palette[PaletteColour[val.to_upper()]]
+	if val is Color:
+		return palette[2] # TODO improve
 
 var default_tileset:TileSet
 var default_tile_source:int
@@ -135,10 +205,13 @@ func setup():
 	g.main.screen_base_node.child_entered_tree.connect(_on_screen_base_node_child_entered_tree)
 	g.main.screen_base_node.child_exiting_tree.connect(_on_screen_base_node_child_exiting_tree)
 
+	palette = palette
+
 func _ready() -> void:
 	# Set in _ready (and don't use preload) instead of in declaration to prevent export issues
 	default_tileset = load("res://res/gfx/ss_tiles.tres")
 	default_tile_source = default_tileset.get_source_id(0)
 	default_atlas_source = default_tileset.get_source(default_tile_source)
+	
 
 	setup.call_deferred()

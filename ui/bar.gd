@@ -30,8 +30,13 @@ func _set_global_node(val:String):
 @export var block_sep:float = 1.0
 @export var show_empty_blocks:bool = true
 
-@export var block_colour:Color = Color.GREEN
-@export var block_outline_colour:Color = Color.BLACK
+@export var block_palette_colour:G.PaletteColour = G.PaletteColour.ORANGE
+@export var block_outline_palette_colour:G.PaletteColour = G.PaletteColour.DARK_PURPLE
+
+var block_colour:Color:
+	get:return g.get_palette_colour(block_palette_colour)
+var block_outline_colour:Color:
+	get:return g.get_palette_colour(block_outline_palette_colour)
 
 @export var text:String="":set=_set_text
 func _set_text(val:String):

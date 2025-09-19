@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://df00pwpxcdxyd"]
 
 [ext_resource type="Script" uid="uid://cc57xl03tfk0j" path="res://effects/effect.gd" id="1_hgmyj"]
-[ext_resource type="SpriteFrames" uid="uid://5sp3w3lgci6x" path="res://res/gfx/effects/damage_frames.tres" id="2_3h1jb"]
+[ext_resource type="SpriteFrames" uid="uid://cb8gwjodlygqn" path="res://res/gfx/effects/damage_frames.tres" id="2_3h1jb"]
 
 [node name="Effect" type="Node2D"]
 script = ExtResource("1_hgmyj")

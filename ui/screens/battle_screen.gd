@@ -304,4 +304,9 @@ func end_luck_game(chosen_card:Card):
 		
 	luck_game_ended.emit(success)
 		
+## Add a graphical effect
+func make_effect(frames_name:String, pos:Vector2, parent:Node=null, lifetime:float=-1.0) -> Effect:
+	return Effect.make_effect(frames_name, pos, %effects, lifetime)
 	
+func make_text_effect(text:String, colour:Color, pos:Vector2, parent:Node=null, move_vec:Vector2=Vector2(0,-24.0), lifetime:float=0.6):
+	return Effect.make_text_effect(text, colour, pos, %effects, move_vec, lifetime)

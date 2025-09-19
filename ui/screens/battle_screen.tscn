@@ -105,12 +105,17 @@ prop_name = "time_left"
 max_prop_name = "wait_time"
 val_per_block = 0.25
 block_start_offset = Vector2(32, 0)
-block_colour = Color(0.574036, 0.574036, 7.70092e-07, 1)
 text = "time"
 
 [node name="luck_game_timer" type="Timer" parent="luck_game_base" index="2"]
 unique_name_in_owner = true
 one_shot = true
+
+[node name="effects" type="Control" parent="." index="8"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [connection signal="combatant_added" from="battle_manager" to="." method="_on_battle_manager_combatant_added"]
 [connection signal="combatant_removed" from="battle_manager" to="." method="_on_battle_manager_combatant_removed"]
