@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://lo7mq53mxjsg"]
+
+[ext_resource type="PackedScene" uid="uid://eqkqcxpqmj0a" path="res://ent/creature/enemy/enemy.tscn" id="1_nvohv"]
+
+[node name="GhostEnemy" instance=ExtResource("1_nvohv")]
+combatant_name = "ghost_enemy_combatant"
+only_chase_on_see = false
+
+[node name="act_timer" parent="." index="4"]
+autostart = true
+
+[node name="nav" parent="." index="5"]
+debug_enabled = true

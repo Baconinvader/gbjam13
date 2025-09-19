@@ -46,7 +46,7 @@ func _set_suit(val:String):
 ## Cached and updated when required
 @export var suit_card_name:String = ""
 func get_suit_card_name() -> String:
-	return "%d of %s" % [base_use_cost, suit.capitalize()]
+	return "%d Of %ss" % [base_use_cost, suit.capitalize()]
 
 ## If set, overrides the default icon taken from res/gfx/card/icons
 @export var icon_override:Texture2D=null:set=_set_icon_override

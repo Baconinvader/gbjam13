@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://3k2nwuolfy8l"]
+
+[ext_resource type="PackedScene" uid="uid://twh6tlpwmdbr" path="res://battle/phase/turn_phase.tscn" id="1_tumxm"]
+[ext_resource type="Script" uid="uid://b7toxv6kpundc" path="res://battle/phase/attack_fail_phase.gd" id="2_tumxm"]
+
+[node name="AttackFailPhase" instance=ExtResource("1_tumxm")]
+script = ExtResource("2_tumxm")
+base_started_text = "{{g.battle_manager.current.combatant_name}} fails to do anything!"
+waiting_for_confirmation = true
+end_on_first_confirmation = true
+
+[connection signal="waiting_for_confirmation_ended" from="." to="." method="_on_waiting_for_confirmation_ended"]

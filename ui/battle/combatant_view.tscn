@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://t4tlehsr7x75" path="res://res/gfx/battle/combatant_view_bg.tres" id="1_as526"]
 [ext_resource type="Script" uid="uid://d2r65qkn8b4qs" path="res://ui/battle/combatant_view.gd" id="1_n3nl7"]
-[ext_resource type="Texture2D" uid="uid://cn436nbjxvwod" path="res://battle/enemy/icons/fallback_icon.tres" id="3_16mmd"]
+[ext_resource type="Texture2D" uid="uid://cn436nbjxvwod" path="res://res/gfx/ent/enemy/battle_icons/fallback_icon.tres" id="3_16mmd"]
 [ext_resource type="PackedScene" uid="uid://ddjfgkiw3rb6b" path="res://ui/battle/status_effects/status_effect_list_view.tscn" id="3_hmlk6"]
 [ext_resource type="PackedScene" uid="uid://dss5eqmgn5fwb" path="res://ui/health_bar.tscn" id="3_v43ps"]
 

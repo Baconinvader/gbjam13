@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bi1ktp8i3wtse"]
+
+[ext_resource type="PackedScene" uid="uid://btey7htlpr3tv" path="res://battle/status/status_effect.tscn" id="1_l175t"]
+[ext_resource type="Script" uid="uid://vq4odf2gcass" path="res://battle/status/serene_status_effect.gd" id="2_l175t"]
+
+[node name="SereneStatusEffect" instance=ExtResource("1_l175t")]
+script = ExtResource("2_l175t")
+defence_increase = 1.0
+status_effect_name = "Serene"
+description = "Increases defence"
+max_level = 1

@@ -8,5 +8,6 @@ script = ExtResource("2_u2g7y")
 status_effect_name = ""
 status_effect_level = 1
 apply_chance = 1.0
+target_self = false
 card_name = "Blank Status"
 description = "Give Status Effect"

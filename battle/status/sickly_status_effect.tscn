@@ -6,4 +6,5 @@
 [node name="SicklyStatusEffect" instance=ExtResource("1_w6rys")]
 script = ExtResource("2_c7mnt")
 status_effect_name = "Sickly"
+description = "Damage over time"
 max_level = 1

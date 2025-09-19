@@ -3,7 +3,7 @@ extends Node
 class_name Combatant
 
 const COMBATANT_BASE_PATH:String = "res://battle/combatant/"
-const COMBATANT_ICON_BASE_PATH:String = "res://battle/enemy/icons/"
+const COMBATANT_ICON_BASE_PATH:String = "res://res/gfx/ent/enemy/battle_icons/"
 
 @export var combatant_name:String = "Combatant"
 
@@ -47,13 +47,25 @@ func _set_health(val:float):
 @export_range(0,10,1.0) var base_damage:float = 1.0
 var damage:float:get=_get_damage
 func _get_damage() -> float:
-	return base_damage
+	var dmg:float = base_damage
+	for eff:StatusEffect in status_effects: dmg = eff.modify_damage(dmg)
+	return maxf(0.0,dmg)
 	
 ## Subtracted from damage
 @export_range(0,5,1.0) var base_defence:float = 0.0
 var defence:float:get=_get_base_defence
 func _get_base_defence() -> float:
-	return base_defence
+	var def:float = base_defence
+	for eff:StatusEffect in status_effects: def = eff.modify_defence(def)
+	return def # You CAN have neg defense
+	
+@export_range(0,1,0.05) var base_accuracy:float = 1.0
+## Chance of an attack being successful
+var accuracy:float:get=_get_accuracy
+func _get_accuracy() -> float:
+	var acc:float = base_accuracy
+	for eff:StatusEffect in status_effects: acc = eff.modify_accuracy(acc)
+	return clamp(acc,0.0,1.0)
 	
 @export var side:String = "Enemy"
 	
@@ -64,7 +76,7 @@ func _ready() -> void:
 	if old_owner:
 		Err.warn("Combatant %s already had old_owner: %s" % [self, old_owner])
 	old_owner = get_parent()
-	
+	reset()
 
 ## Phases used in this Combatant's turn, set via add_turn_phase/add_named_turn_phase
 ## When list depleted, turn ends
@@ -121,8 +133,11 @@ func start_turn():
 		status_effect.update_turns()
 		
 	if health:
-		
-		do_turn_phases()
+		if randf() <= accuracy:
+			do_turn_phases()
+			
+		else:
+			add_named_turn_phase("attack_fail_phase")
 		
 		turn_started.emit(self)
 		info_updated.emit()

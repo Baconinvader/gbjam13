@@ -21,6 +21,9 @@ func _get_pretty_name() -> String:
 	if pretty_name:
 		return pretty_name
 	return status_effect_name.capitalize()
+	
+## Description of StatusEffect
+@export_multiline var description:String
 
 ## Turns this effect will be applied for
 ## If set to -1, effect lasts until manually ended
@@ -101,6 +104,18 @@ func end():
 func update_turns():
 	if temp:
 		turns -= 1
+
+## Change damage being done by Combatant if needed
+func modify_damage(base:float) -> float:
+	return base
+	
+## Change defence of Combatant
+func modify_defence(base:float) -> float:
+	return base
+	
+## Change hit chance of combatant
+func modify_accuracy(base:float) -> float: 
+	return base
 	
 func _on_combatant_turn_started(_combatant:Combatant):
 	pass

@@ -35,10 +35,10 @@ func _on_waiting_for_confirmation_ended(_phase: TurnPhase) -> void:
 		var text:String
 		if randf() <= chance:
 			# Success!
-			var res:bool = target.add_status_effect(status_effect_node)
+			var res:bool = target.try_add_status_effect(status_effect_node)
 			
 			if res:
-				text = "%s gains effect:\\n%s" % [target.combatant_name, status_effect_node.pretty_name]
+				text = "%s gains effect:\\n%s%s" % [target.combatant_name, status_effect_node.pretty_name, "\\n(%s)" % status_effect_node.description if status_effect_node.description else ""]
 			else:
 				text = "%s failed to gain effect:\\n%s" % [target.combatant_name, status_effect_node.pretty_name]
 				

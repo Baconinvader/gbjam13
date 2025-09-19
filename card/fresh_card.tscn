@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://ccyf5f3ml4tlj"]
+
+[ext_resource type="PackedScene" uid="uid://c4p01fbs67f8a" path="res://card/status_effect_card.tscn" id="1_u4pub"]
+
+[node name="FreshCard" instance=ExtResource("1_u4pub")]
+status_effect_name = "fresh"
+target_self = true
+card_name = "Fresh Card"
+suit = "heart"

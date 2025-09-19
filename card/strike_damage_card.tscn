@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bblifjdajnlja"]
+
+[ext_resource type="PackedScene" uid="uid://cxgowlp43bgo1" path="res://card/card.tscn" id="1_4neeg"]
+[ext_resource type="Script" uid="uid://du54216aa43mk" path="res://card/damage_card.gd" id="2_txhbr"]
+
+[node name="StrikeDamageCard" instance=ExtResource("1_4neeg")]
+script = ExtResource("2_txhbr")
+damage = 1.0
+card_name = "Strike Card"
+suit = "blade"
+description = "Deals 1 damage"

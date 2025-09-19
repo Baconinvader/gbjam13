@@ -15,7 +15,8 @@ const ENEMY_CONTESTANT_BASE_PATH:String = "res://battle/enemy/"
 
 func do_turn_phases():
 	if g.battle_screen.turn_card and g.battle_screen.drawn_cards:
-		add_named_turn_phase("luck_test_phase")
+		#add_named_turn_phase("luck_test_phase")
+		add_named_turn_phase("damage_phase", {"damage":damage})
 	else:
 		add_named_turn_phase("damage_phase", {"damage":damage})
 	super()
