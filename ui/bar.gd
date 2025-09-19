@@ -33,6 +33,10 @@ func _set_global_node(val:String):
 @export var block_palette_colour:G.PaletteColour = G.PaletteColour.ORANGE
 @export var block_outline_palette_colour:G.PaletteColour = G.PaletteColour.DARK_PURPLE
 
+@export var block_empty_tex:Texture2D = preload("res://res/gfx/ui/bar_empty.tres")
+@export var block_full_tex:Texture2D = preload("res://res/gfx/ui/bar_full.tres")
+
+
 var block_colour:Color:
 	get:return g.get_palette_colour(block_palette_colour)
 var block_outline_colour:Color:
@@ -107,10 +111,21 @@ func _draw() -> void:
 				break
 				
 		if shown_val + val_per_block <= last_val:
-			draw_rect(rect, block_colour)
-			draw_rect(rect, block_outline_colour, false, 1)
+			if block_full_tex:
+				draw_texture(block_full_tex, rect.position)
+			else:
+				draw_rect(rect, block_colour)
+				
+			if block_empty_tex:
+				draw_texture(block_empty_tex, rect.position)
+			else:
+				draw_rect(rect, block_outline_colour, false, 1)
+				
 		elif show_empty_blocks:
-			draw_rect(rect, block_outline_colour, false, 1)
+			if block_empty_tex:
+				draw_texture(block_empty_tex, rect.position)
+			else:
+				draw_rect(rect, block_outline_colour, false, 1)
 			
 		rect.position.x += block_size.x+block_sep
 		

@@ -1,15 +1,24 @@
-[gd_scene load_steps=6 format=3 uid="uid://csrt156twfnbh"]
+[gd_scene load_steps=8 format=3 uid="uid://csrt156twfnbh"]
 
 [ext_resource type="PackedScene" uid="uid://cs325ktusplbh" path="res://ui/screens/screen.tscn" id="1_pd7ce"]
 [ext_resource type="PackedScene" uid="uid://7nq6bi8cfch1" path="res://ui/d_pad_select.tscn" id="2_m2bf8"]
 [ext_resource type="Script" uid="uid://hsmbt1f0dj0v" path="res://ui/screens/pause_screen.gd" id="2_qaqnv"]
+[ext_resource type="Texture2D" uid="uid://ccg8ik71h20ae" path="res://res/gfx/ui/pause_screen_bg.tres" id="3_vbeyu"]
 [ext_resource type="Texture2D" uid="uid://cxcy6c4tbytkg" path="res://res/gfx/ui/screen_icon_deck_manage.tres" id="4_ygp33"]
 [ext_resource type="Texture2D" uid="uid://cbeo4xrd0mqmu" path="res://res/gfx/ui/screen_icon_exit.tres" id="5_vbeyu"]
+[ext_resource type="Texture2D" uid="uid://bm7q0y5b47tey" path="res://res/gfx/ui/screen_icon_status.tres" id="7_eclxw"]
 
 [node name="PauseScreen" instance=ExtResource("1_pd7ce")]
 script = ExtResource("2_qaqnv")
 
-[node name="screen_select" parent="." index="1" instance=ExtResource("2_m2bf8")]
+[node name="background_texture" parent="." index="0"]
+visible = true
+texture = ExtResource("3_vbeyu")
+
+[node name="background" parent="." index="1"]
+visible = false
+
+[node name="screen_select" parent="." index="2" instance=ExtResource("2_m2bf8")]
 unique_name_in_owner = true
 layout_mode = 1
 dir_node_paths = Dictionary[Vector2i, NodePath]({
@@ -64,7 +73,7 @@ offset_top = -16.0
 offset_right = 40.0
 offset_bottom = 16.0
 grow_vertical = 2
-texture_normal = ExtResource("5_vbeyu")
+texture_normal = ExtResource("7_eclxw")
 
 [connection signal="selected" from="screen_select" to="." method="_on_screen_select_selected"]
 [connection signal="pressed" from="screen_select/up_deck_manage" to="." method="_on_up_deck_manage_pressed"]

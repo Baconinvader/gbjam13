@@ -8,18 +8,18 @@
 [node name="StatusScreen" instance=ExtResource("1_lln4m")]
 script = ExtResource("2_i6v2x")
 
-[node name="header" type="Label" parent="." index="1"]
+[node name="header" type="Label" parent="." index="2"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 2.0
 offset_top = 2.0
 offset_right = 159.0
-offset_bottom = 16.0
+offset_bottom = 25.0
 text = "PLAYER NAME"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="health" parent="." index="2" instance=ExtResource("3_3lqyb")]
+[node name="health" parent="." index="3" instance=ExtResource("3_3lqyb")]
 offset_left = 8.0
 offset_top = 41.0
 offset_right = 8.0
@@ -28,7 +28,7 @@ global_node = "player_combatant"
 show_val = true
 show_max_val = true
 
-[node name="luck" parent="." index="3" instance=ExtResource("4_pw5a4")]
+[node name="luck" parent="." index="4" instance=ExtResource("4_pw5a4")]
 offset_left = 8.0
 offset_top = 63.0
 offset_right = 8.0
@@ -36,21 +36,29 @@ offset_bottom = 63.0
 show_val = true
 show_max_val = true
 
-[node name="deck_size" type="Label" parent="." index="4"]
+[node name="deck_size" type="Label" parent="." index="5"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
 offset_top = 89.0
-offset_right = 48.0
-offset_bottom = 99.0
-text = "max deck size:99
--99 used"
+offset_right = 127.0
+offset_bottom = 138.0
+text = "Deck Size:99/99"
 
-[node name="cards_owned" type="Label" parent="." index="5"]
+[node name="cards_owned" type="Label" parent="." index="6"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
 offset_top = 112.0
-offset_right = 128.0
-offset_bottom = 122.0
+offset_right = 133.0
+offset_bottom = 135.0
 text = "Cards Owned:999"
+
+[node name="keys" type="Label" parent="." index="7"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 128.0
+offset_right = 133.0
+offset_bottom = 151.0
+text = "Keys: 9"

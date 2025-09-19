@@ -8,7 +8,9 @@ class_name DPadSelect
 ## If not set, stopping all D-pad input selects the highlighted dir
 @export var select_input_names:Array[String] = ["a"]
 
-@export var cursor_tex:Texture2D=load("res://ui/ui/cursor.tres"):set=_set_cursor_tex
+@export var cursor_tex:Texture2D=load("res://ui/ui/cursor.tres"):get=_get_cursor_tex,set=_set_cursor_tex
+func _get_cursor_tex() -> Texture2D:
+	return %cursor.texture
 func _set_cursor_tex(val:Texture2D):
 	%cursor.texture = val
 	if val:
