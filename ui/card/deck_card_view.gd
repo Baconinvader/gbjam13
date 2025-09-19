@@ -8,4 +8,4 @@ func update_info():
 	
 func update_text():
 	super()
-	%held_amount.text = "Held:\nx%d" % [card.deck.cards_dict.get(card.card_name,[]).size() ]
+	%held_amount.text = "x%d" % [card.deck.cards_dict.get(card.suit_card_name,[]).size() ]

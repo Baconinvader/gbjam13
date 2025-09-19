@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://1q7mts3s8a7q"]
+
+[ext_resource type="PackedScene" uid="uid://bintgg7yrc40k" path="res://card/heal_card.tscn" id="1_1ofbb"]
+
+[node name="SmallHealCard" instance=ExtResource("1_1ofbb")]
+heal_amount = 2.0
+description = "Heal 2 HP"

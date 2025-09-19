@@ -8,7 +8,13 @@ const SCREEN_BASE_PATH:String = "res://ui/screens/"
 @export var exit_action:String = "start"
 
 ## Whether this Screen is g.current_screen
-var current:bool = false
+var current:bool = false:set=_set_current
+func _set_current(val:bool):
+	current = val
+	if current:
+		process_mode = Node.PROCESS_MODE_INHERIT
+	else:
+		process_mode = Node.PROCESS_MODE_DISABLED
 
 func _ready() -> void:
 	#if g.current_screen:
@@ -46,7 +52,23 @@ func start(deferred:bool=false):
 	else:
 		g.main.screen_base_node.add_child(self)
 		
+## Get a position to create an Effect at given a name
+func get_effect_marker_pos(marker_name:String) -> Vector2:
+	var marker_node_path:String = "marker_%s" % marker_name
+	var marker_node:Marker2D = %effects.get_node_or_null(marker_node_path)
+	if not marker_node:
+		Err.err("Unable to find effect Marker at path %s in Screen %s" % [marker_node_path, self])
+		return Vector2.ZERO
+	return marker_node.position
+		
+		
+## Add a graphical effect
+func make_effect(frames_name:String, pos:Vector2, parent:Node=null, move_vec:Vector2=Vector2(0,0), lifetime:float=-1.0) -> Effect:
+	return Effect.make_effect(frames_name, pos, parent if parent else %effects, move_vec,  lifetime)
 	
+func make_text_effect(text:String, colour:Color, pos:Vector2, parent:Node=null, move_vec:Vector2=Vector2(0,-24.0), lifetime:float=0.6):
+	return Effect.make_text_effect(text, colour, pos, parent if parent else %effects, move_vec, lifetime)
+
 	
 
 ## Create a Screen node from name
@@ -65,5 +87,7 @@ func _input(ev: InputEvent) -> void:
 	if current and exit_action and ev.is_action_pressed(exit_action):
 		queue_free()
 		get_viewport().set_input_as_handled()
+	
+	
 		
 		

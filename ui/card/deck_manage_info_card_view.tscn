@@ -9,8 +9,8 @@ custom_minimum_size = Vector2(0, 0)
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_right = 96.0
-offset_bottom = 40.0
+offset_right = 112.0
+offset_bottom = 39.0
 grow_horizontal = 1
 grow_vertical = 1
 script = ExtResource("2_osl0w")
@@ -18,6 +18,7 @@ front_bg = ExtResource("3_e6ect")
 back_bg = ExtResource("3_e6ect")
 
 [node name="background" parent="." index="0"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,7 +30,15 @@ grow_vertical = 2
 texture = ExtResource("3_e6ect")
 stretch_mode = 0
 
-[node name="details" parent="." index="1"]
+[node name="bg_panel" type="PanelContainer" parent="." index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="details" parent="." index="2"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,22 +48,22 @@ offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="icon" parent="details" index="0"]
-visible = false
-
-[node name="id" parent="details" index="1"]
-visible = false
+[node name="id" parent="details" index="0"]
 offset_left = 79.0
 offset_top = 0.0
 offset_right = 87.0
 offset_bottom = 10.0
 
+[node name="icon" parent="details" index="1"]
+visible = false
+
 [node name="cost" parent="details" index="2"]
-offset_left = 2.0
-offset_top = 11.0
-offset_right = 42.0
-offset_bottom = 21.0
-text = "Luck cost:1"
+offset_left = 0.0
+offset_top = 8.0
+offset_right = 62.0
+offset_bottom = 16.0
+theme_override_font_sizes/font_size = 5
+text = "Luck Cost: 1"
 
 [node name="name" parent="details" index="3"]
 offset_left = 2.0
@@ -71,10 +80,11 @@ anchor_top = 0.975
 anchor_right = 0.979
 anchor_bottom = 0.975
 offset_left = 0.6
-offset_top = -15.0
-offset_right = 0.0159988
+offset_top = -19.025
+offset_right = 0.0160065
+offset_bottom = -0.0250015
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234"
 autowrap_mode = 1
 clip_text = true

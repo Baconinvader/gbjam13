@@ -62,6 +62,8 @@ var prev_phase_data:Dictionary[String,Variant] = {}
 var is_started:bool = false
 var is_ended:bool = false
 
+@export_category("Confirmation")
+
 ## If set, wait for player to press A before continuing
 @export var waiting_for_confirmation:bool = false:set=_set_waiting_for_confirmation
 func _set_waiting_for_confirmation(val:bool):

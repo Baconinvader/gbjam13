@@ -11,17 +11,22 @@ func _get_list_node() -> Control:
 ## Base PackedScene to use for CardViews
 @export var card_view_scene:PackedScene = preload("res://ui/card/card_view.tscn")
 
+@export var highlight_colour_index:G.PaletteColour = G.PaletteColour.PURPLE
+
+
 ## Horizontal spacing for views with different card names
-@export var card_diff_sep:float = 32.0
+@export var card_diff_sep:float = 40.0
 ## Horizontal spacing for views with same card names
-@export var card_same_sep:float = 4.0
+@export var card_same_sep:float = 12.0
 ## Offset to display highlighted Card at, if any
-@export var card_highlight_offset:Vector2 = Vector2(-2.0, -4.0)
+@export var card_highlight_offset:Vector2 = Vector2(0.0, -4.0)
 
 ## If set, can highlight/select cards
 @export var allow_selection:bool = true:set=_set_allow_selection
 func _set_allow_selection(val:bool):
+	var old_val:bool = allow_selection
 	allow_selection = val
+	allow_selection_set.emit(old_val)
 	if allow_selection:
 		highlighted_view = highlighted_view
 	else:
@@ -30,6 +35,8 @@ func _set_allow_selection(val:bool):
 		
 	if draw_allow_selection:
 		queue_redraw()
+## Emitted whenever allow_selection set
+signal allow_selection_set(old_val:bool)
 		
 ## If set, highlighted_view set automatically whenever possible if it is unset
 @export var auto_highlight:bool=true:set=_set_auto_highlight
@@ -74,24 +81,46 @@ func update_highlight_info():
 	highlighted_card_set.emit(highlighted_card)
 	if _highlighted_view:
 		_highlighted_view.grab_focus()
-		update_list_node()
 		
+		
+		var old_first_draw_index:int = first_draw_index
 		# Ensure we always see the highlighted card
 		if first_draw_index > _highlighted_index:
 			first_draw_index = _highlighted_index
+			
+			print(first_draw_index, " (",get_shown_card_count(first_draw_index),"), ",_highlighted_index)
 		else:
-			var shown_cards:int = get_shown_card_count(first_draw_index)
-			if first_draw_index + shown_cards < _highlighted_index:
-				first_draw_index = _highlighted_index - shown_cards 
+			var shown_cards:int = get_shown_card_count(first_draw_index, true)
+			var last_draw_index:int = (first_draw_index + shown_cards) - 1
+			if last_draw_index < _highlighted_index:
+				first_draw_index = (_highlighted_index - shown_cards) + 1
+				
+			print(first_draw_index, "- (",shown_cards,", ",last_draw_index,"), ",_highlighted_index)
+		
+		#if first_draw_index > 0:
+		#	%arrow_scroll_left.visible = true
+		#else:
+		#	%arrow_scroll_left.visible = false
+		
+		#var shown_cards:int = get_shown_card_count(first_draw_index)
+		#var last_draw_index:int = (first_draw_index + shown_cards) - 1	
+		#if last_draw_index == card_view_list.size()-1:
+		#	%arrow_scroll_right.visible = false
+		#else:
+		#	$%arrow_scroll_left.visible = true
+		
+		update_list_node()
 		
 	var ci:int = 0
 	for view:CardView in card_view_list:
 		if _highlighted_view == view:
-			view.z_index = 999
+			view.z_index = 900
 		else:
-			view.z_index = ci
+			view.z_index = ci+1
 		ci += 1
 		
+	
+	
 ## Index of first card in list to draw, set via highlighted_index
 var first_draw_index:int = 0
 
@@ -122,8 +151,9 @@ func _set_card_list(val:Array[Card]):
 var card_view_list:Array[CardView]:get=_get_card_view_list
 func _get_card_view_list() -> Array[CardView]:
 	var c_views:Array[CardView] = []
-	# Assume list_node and all children valid
-	c_views.assign(list_node.get_children())
+	for node:Node in list_node.get_children():
+		if node is CardView: c_views.append(node)
+	#c_views.assign(list_node.get_children())
 	return c_views
 	
 var card_views:Dictionary[Card,CardView] = {}
@@ -166,7 +196,7 @@ func update_info():
 				highlighted_index = card_view_list.size()-1
 				
 		# Cards reordered
-		elif _highlighted_view != card_view_list[_highlighted_index]:
+		elif _highlighted_index < card_view_list.size() and  _highlighted_view != card_view_list[_highlighted_index]:
 			highlighted_view = _highlighted_view
 		update_list_node()
 		
@@ -190,6 +220,7 @@ func update_list_node():
 	for view:CardView in card_view_list:	
 		if i < first_draw_index or card_pos.x > list_node.size.x:
 			view.visible = false
+			i += 1
 			continue
 			
 		if i == _highlighted_index:
@@ -205,7 +236,7 @@ func update_list_node():
 		## Update position
 		if i < card_view_list.size():
 			next_view = card_view_list[i]
-			if next_view.card.card_name == view.card.card_name:
+			if next_view.card.suit_card_name == view.card.suit_card_name:
 				card_pos.x += card_same_sep
 			else:
 				card_pos.x += card_diff_sep
@@ -213,30 +244,38 @@ func update_list_node():
 		
 				
 ## Get how many cards will be shown from a given index
-func get_shown_card_count(first_i:int) -> int:
+func get_shown_card_count(first_i:int, full:bool=false) -> int:
 	var i:int = first_i
 	
 	var card_pos:Vector2 = Vector2.ZERO
 	var next_view:CardView = null
-	for view:CardView in card_view_list:
-		if card_pos.x > list_node.size.x:
-			break
+	var view:CardView
+	while true:
+		view = card_view_list[i]
+		
 			
 		if i == _highlighted_index:
 			card_pos += card_highlight_offset
-		elif i-1 == _highlighted_index:
+		elif i-1 == _highlighted_index:# and i-1 != first_i:
 			card_pos -= card_highlight_offset
+			
+		print("\t",i," ",card_pos," ",view.card.suit_card_name)
+			
+		if (not full and card_pos.x  > list_node.size.x) or \
+		 (full and card_pos.x+view.size.x > list_node.size.x):
+			break
 			
 		i += 1
 		if i < card_view_list.size():
 			next_view = card_view_list[i]
-			if next_view.card.card_name == view.card.card_name:
+			if next_view.card.suit_card_name == view.card.suit_card_name:
 				card_pos.x += card_same_sep
 			else:
 				card_pos.x += card_diff_sep
-				
+		else:
+			break
 			
-	return i-1
+	return i-first_i
 		
 ## Create instance of card_view_scene
 func instantiate_new_view() -> CardView:
@@ -283,7 +322,7 @@ func _draw() -> void:
 		if allow_selection:
 			var r:Rect2 = list_node.get_rect()
 			r.position = Vector2.ZERO
-			draw_rect(r, Color(1.0, 0.0, 0.0, 0.5), false, 2.0)
+			draw_rect(r, g.get_palette_colour(highlight_colour_index), false, 2)
 	
 func _input(ev: InputEvent) -> void:
 	
@@ -294,7 +333,7 @@ func _input(ev: InputEvent) -> void:
 			else:
 				highlighted_index = (highlighted_index + 1) % card_view_list.size()
 		elif highlight_prev_action and ev.is_action_pressed(highlight_prev_action):
-			if highlighted_index == -1:
+			if highlighted_index == -1 or highlighted_index == 0:
 				highlighted_index = card_view_list.size()-1
 			else:
 				highlighted_index = (highlighted_index - 1) % card_view_list.size()

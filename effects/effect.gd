@@ -101,10 +101,11 @@ func _on_lifetime_timeout() -> void:
 func _exit_tree() -> void:
 	finished.emit()
 
-static func make_effect(frames_name:String, pos:Vector2, parent:Node=null, lifetime:float=-1.0) -> Effect:
+static func make_effect(frames_name:String, pos:Vector2, parent:Node=null, move_vec:Vector2=Vector2.ZERO, lifetime:float=-1.0) -> Effect:
 	var effect:Effect = load("res://effects/effect.tscn").instantiate()
 	effect.position = pos
 	effect.lifetime = lifetime
+	effect.move_vec = move_vec
 	var frames:SpriteFrames = ResourceLoader.load(BASE_EFFECTS_GFX_PATH + frames_name + "_frames" + ".tres")
 	effect.frames = frames
 	if parent:
@@ -141,7 +142,7 @@ static func make_detailed_effect(frames_name:String, pos:Vector2, parent:Node=nu
 ## Create an effect overtop a specific tile
 static func make_tile_effect(frames_name:String, tp:Vector2i) -> Effect:
 	var pos:Vector2 = g.room.pos_from_tile(tp)
-	return make_effect(frames_name, pos, null, 1.0)
+	return make_effect(frames_name, pos, null, Vector2.ZERO, -1.0)
 	
 
 static func make_text_effect(text:String, colour:Color, pos:Vector2, parent:Node=null, move_vec:Vector2=Vector2(0,-24.0), lifetime:float=0.6):

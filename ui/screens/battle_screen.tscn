@@ -111,11 +111,20 @@ text = "time"
 unique_name_in_owner = true
 one_shot = true
 
-[node name="effects" type="Control" parent="." index="8"]
-unique_name_in_owner = true
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="marker_use_card" type="Marker2D" parent="effects" index="0"]
+position = Vector2(42, 120)
+
+[node name="marker_from_deck" type="Marker2D" parent="effects" index="1"]
+position = Vector2(18, 92)
+
+[node name="marker_to_deck" type="Marker2D" parent="effects" index="2"]
+position = Vector2(18, 54)
+
+[node name="marker_player" type="Marker2D" parent="effects" index="3"]
+position = Vector2(42, 120)
+
+[node name="marker_enemy" type="Marker2D" parent="effects" index="4"]
+position = Vector2(144, 26)
 
 [connection signal="combatant_added" from="battle_manager" to="." method="_on_battle_manager_combatant_added"]
 [connection signal="combatant_removed" from="battle_manager" to="." method="_on_battle_manager_combatant_removed"]

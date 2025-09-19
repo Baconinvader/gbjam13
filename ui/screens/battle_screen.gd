@@ -38,6 +38,10 @@ func _set_turn_card(val:Card):
 	turn_card_set.emit(turn_card)
 	if %drawn_card_list.highlighted_card != turn_card:
 		%drawn_card_list.highlighted_card = turn_card
+		
+	if turn_card:
+		#drawn_card_list_node.get_global_rect().get_center()
+		make_effect("card_use_effect", get_effect_marker_pos("use_card")  )
 
 signal turn_card_set(card:Card)
 	
@@ -150,9 +154,12 @@ signal drawn_card_added(card:Card)
 func draw_card(update_drawn_card_list:bool=true):
 	if drawn_cards.size() == 4:
 		Err.err("Attempted to draw card, but drawn_cards was already at max size 4")
+		return
 		
 	var drawn_card:Card = g.player.deck.draw_card()
 	add_drawn_card(drawn_card, update_drawn_card_list)
+	
+	make_effect("card_up_effect", get_effect_marker_pos("from_deck"))
 
 func _on_battle_manager_ended(winning_side: String) -> void:
 	print(winning_side)
@@ -304,9 +311,3 @@ func end_luck_game(chosen_card:Card):
 		
 	luck_game_ended.emit(success)
 		
-## Add a graphical effect
-func make_effect(frames_name:String, pos:Vector2, parent:Node=null, lifetime:float=-1.0) -> Effect:
-	return Effect.make_effect(frames_name, pos, %effects, lifetime)
-	
-func make_text_effect(text:String, colour:Color, pos:Vector2, parent:Node=null, move_vec:Vector2=Vector2(0,-24.0), lifetime:float=0.6):
-	return Effect.make_text_effect(text, colour, pos, %effects, move_vec, lifetime)

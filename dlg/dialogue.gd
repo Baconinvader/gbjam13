@@ -43,11 +43,11 @@ func queue_text(text):
 	
 ## Gives the player the specified Card and tells them
 func give_card(card:Card) -> String:
-	var current_named_cards:Array = g.player.total_deck.cards_dict.get(card.card_name, [])
+	var current_named_cards:Array = g.player.total_deck.cards_dict.get(card.suit_card_name, [])
 	var old_card_count:int = current_named_cards.size()
 	var card_inc_text:String = "(%d -> %d)" % [old_card_count, old_card_count+1] 
 	
-	var text:String = "Got %s. %s" % [card.card_name, card_inc_text]
+	var text:String = "Got %s. %s" % [card.suit_card_name, card_inc_text]
 	
 	queue_text(text)
 	g.player.total_deck.try_add_card(card)

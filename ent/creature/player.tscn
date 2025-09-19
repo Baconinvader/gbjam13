@@ -19,13 +19,13 @@ unique_name_in_owner = true
 process_mode = 3
 deck_name = "Current Deck"
 max_cards = 20
-start_card_names = Array[String](["strike_damage_card", "strike_damage_card", "feeble_card", "inert_card", "peppy_card", "serene_card", "weary_card", "fresh_card"])
+start_card_names = Array[String](["strike_damage_card", "strike_damage_card", "feeble_card", "inert_card", "peppy_card", "serene_card", "weary_card", "fresh_card", "small_heal_card", "med_heal_card"])
 
 [node name="total_deck" parent="." index="5" instance=ExtResource("4_oxhjj")]
 unique_name_in_owner = true
 process_mode = 3
 deck_name = "Full Deck"
-start_card_names = Array[String](["test_card1", "test_card1", "test_card1", "test_card2", "test_card2", "test_card3", "test_card3"])
+start_card_names = Array[String](["strike_damage_card", "strike_damage_card", "feeble_card", "inert_card", "peppy_card", "serene_card", "weary_card", "fresh_card", "small_heal_card", "med_heal_card"])
 
 [node name="combatant" parent="." index="6" instance=ExtResource("5_3h16s")]
 unique_name_in_owner = true

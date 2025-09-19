@@ -10,17 +10,15 @@ script = ExtResource("2_0sdd5")
 
 [node name="deck" parent="." index="1" instance=ExtResource("2_vax0p")]
 unique_name_in_owner = true
-offset_left = 3.0
-offset_top = 3.0
-offset_right = 3.0
-offset_bottom = 3.0
+offset_top = 1.0
+offset_bottom = 1.0
+card_highlight_offset = Vector2(0, 4)
 
 [node name="total_deck" parent="." index="2" instance=ExtResource("2_vax0p")]
 unique_name_in_owner = true
-offset_left = 3.0
-offset_top = 93.0
-offset_right = 3.0
-offset_bottom = 93.0
+offset_top = 95.0
+offset_bottom = 95.0
+card_highlight_offset = Vector2(0, -4)
 
 [node name="compare_base" type="Control" parent="." index="3"]
 layout_mode = 1
@@ -30,19 +28,19 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -72.0
-offset_top = -20.0
+offset_top = -18.0
 offset_right = -72.0
-offset_bottom = -20.0
+offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="amount_compare" type="Label" parent="compare_base" index="0"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 94.0
-offset_top = -5.0
-offset_right = 150.0
-offset_bottom = 23.0
+offset_left = 96.0
+offset_top = -3.0
+offset_right = 152.0
+offset_bottom = 25.0
 text = "Held:x0
 Have:x0
 A - Move"
@@ -52,9 +50,15 @@ vertical_alignment = 1
 unique_name_in_owner = true
 layout_mode = 1
 offset_left = -5.0
-offset_top = -4.0
+offset_top = -2.0
 offset_right = 91.0
-offset_bottom = 36.0
+offset_bottom = 38.0
+
+[node name="marker_from_deck" type="Marker2D" parent="effects" index="0"]
+position = Vector2(18, 89)
+
+[node name="marker_from_total" type="Marker2D" parent="effects" index="1"]
+position = Vector2(18, 51)
 
 [connection signal="card_selected" from="deck" to="." method="_on_deck_card_selected"]
 [connection signal="highlighted_card_set" from="deck" to="." method="_on_deck_highlighted_card_set"]

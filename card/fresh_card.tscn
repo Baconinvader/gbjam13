@@ -7,3 +7,4 @@ status_effect_name = "fresh"
 target_self = true
 card_name = "Fresh Card"
 suit = "heart"
+base_use_cost = 2

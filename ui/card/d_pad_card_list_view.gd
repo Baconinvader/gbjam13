@@ -37,7 +37,7 @@ func update_list_node():
 		
 		view.position = card_pos
 				
-func get_shown_card_count(first_i:int) -> int:
+func get_shown_card_count(first_i:int, full:bool=false) -> int:
 	# Ignore first_draw_index
 	return 4
 	

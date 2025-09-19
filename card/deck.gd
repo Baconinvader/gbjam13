@@ -2,6 +2,9 @@ extends Node
 
 class_name Deck
 
+## The order in which to have the suits when organising the deck
+const SUIT_NAME_ORDER:Array[String] = ["skull", "heart", "blade", "shield"]
+
 @export var deck_name:String = "Deck"
 
 ## If set != -1, maximum number of cards in Deck
@@ -79,9 +82,9 @@ func add_card(card:Card) -> bool:
 	reset_available()
 	card.deck = self
 	
-	var named_card_list:Array = cards_dict.get(card.card_name, [])
+	var named_card_list:Array = cards_dict.get(card.suit_card_name, [])
 	named_card_list.append(card)
-	cards_dict[card.card_name] = named_card_list
+	cards_dict[card.suit_card_name] = named_card_list
 	
 	tick_added_cards.append(card)
 	cards_changed.emit(card, null)
@@ -100,12 +103,12 @@ func remove_card(card:Card) -> bool:
 	reset_available()
 	card.deck = null
 	
-	var named_card_list:Array = cards_dict.get(card.card_name, [])
+	var named_card_list:Array = cards_dict.get(card.suit_card_name, [])
 	named_card_list.erase(card)
 	if named_card_list.is_empty():
-		cards_dict.erase(card.card_name)
+		cards_dict.erase(card.suit_card_name)
 	else:
-		cards_dict[card.card_name] = named_card_list
+		cards_dict[card.suit_card_name] = named_card_list
 	
 	tick_removed_cards.append(card)
 	cards_changed.emit(null, card)
@@ -205,8 +208,16 @@ func reset_available():
 ## Get the first Card for each card name in this Deck
 func get_first_named_cards() -> Array[Card]:
 	var named_cards:Array[Card] = []
-	for named_card_list:Array in cards_dict.values():
-		named_cards.append(named_card_list[0])
+	
+	var last_name:String = "NO CARD"
+	# Maintain order
+	for card:Card in cards:
+		if card.suit_card_name != last_name:
+			last_name == card.suit_card_name
+			named_cards.append(card)
+	
+	#for named_card_list:Array in cards_dict.values():
+	#	named_cards.append(named_card_list[0])
 	return named_cards
 	
 ## Randomly shuffle cards
@@ -224,13 +235,14 @@ func organise_by_cost():
 func _card_sort_cost(a:Card, b:Card) -> bool:
 	return a.base_use_cost < b.base_use_cost
 
+
 ## Organise card list by grouping same name cards
 func organise_by_name():
-	var card_names:Array[String] = cards_dict.keys()
-	card_names.sort_custom(_card_sort_named_cost)
+	var suit_card_names:Array[String] = cards_dict.keys()
+	suit_card_names.sort_custom(_card_sort_suit_name)
 	
 	var new_cards:Array[Card] = []
-	for sorted_name:String in card_names:
+	for sorted_name:String in suit_card_names:
 		var cards_of_name:Array = cards_dict[sorted_name]
 		new_cards.append_array(cards_of_name)
 	# Shouldn't usually set cards directly but since values are all the same it should work
@@ -238,9 +250,13 @@ func organise_by_name():
 	reset_available()
 	cards_reordered.emit()
 		
-	
-func _card_sort_named_cost(a:String, b:String):
-	return cards_dict[a][0].base_use_cost < cards_dict[b][0].base_use_cost
+func _card_sort_suit_name(a:String, b:String):
+	var c1:Card = cards_dict[a][0] as Card
+	var c2:Card = cards_dict[b][0] as Card
+	if c1.suit == c2.suit:
+		return c1.base_use_cost < c2.base_use_cost
+	else:
+		return SUIT_NAME_ORDER.find(c1.suit) < SUIT_NAME_ORDER.find(c2.suit)
 	
 
 	

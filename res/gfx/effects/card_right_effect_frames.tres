@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3 uid="uid://do7kn1wbfmeba"]
+
+[ext_resource type="Texture2D" uid="uid://c2bc6muuv6hpu" path="res://res/gfx/ss_cards.png" id="1_70se6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfei3"]
+atlas = ExtResource("1_70se6")
+region = Rect2(128, 184, 32, 15)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfei3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.5
+}]
