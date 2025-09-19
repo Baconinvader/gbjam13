@@ -368,17 +368,14 @@ func update_info():
 ## Make the text effect that shows a difference
 func make_change_effect(diff:int):
 	var effect_text:String
-	var effect_colour:Color
 	if diff > 0:
 		effect_text = "+%d" % diff
-		effect_colour = Color.LAWN_GREEN
 	else:
 		effect_text = "%d" % diff
-		effect_colour = Color.ORANGE_RED
-	
+
 	var effect_pos:Vector2 = $amount.position
 	effect_pos += Vector2(16,24)
-	Effect.make_text_effect(effect_text, effect_colour, effect_pos, self)
+	Effect.make_text_effect(effect_text, G.PaletteColour.PURPLE, effect_pos, self)
 	
 func _physics_process(delta: float) -> void:
 	if doing_use_flash or doing_equip_flash:
@@ -439,7 +436,7 @@ func draw_selected():
 	border_rect.size.x = $amount.get_rect().end.x
 	border_rect.position = Vector2.ZERO
 	border_rect = border_rect.grow(-1)
-	draw_rect(border_rect, Color.BLACK, false, 2)
+	draw_rect(r, g.get_palette_colour(0), false, 2)
 	
 	
 	var name_rect:Rect2 = $item_name.get_rect()

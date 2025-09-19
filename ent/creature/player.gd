@@ -62,6 +62,7 @@ func _input(ev: InputEvent) -> void:
 		pause_screen.start()
 		
 func _ready() -> void:
+	super()
 	g.reset.connect(_on_reset)
 	_on_reset()
 		

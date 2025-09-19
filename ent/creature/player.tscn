@@ -10,6 +10,7 @@
 [node name="Player" instance=ExtResource("1_y71ti")]
 script = ExtResource("2_h2so8")
 move_speed_tiles = 6.0
+show_drop_shadow = true
 
 [node name="static_sprite" parent="." index="0"]
 texture = ExtResource("3_dr785")

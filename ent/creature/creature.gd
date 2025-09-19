@@ -8,6 +8,12 @@ class_name Creature
 ## If true, will continue moving until new tile set
 @export var force_tile_move:bool = true
 
+## Used to try and automatically load SpriteFrames for a creature
+@export var base_sprite_path:String = "res://res/gfx/ent/"
+
+## If set, overrides attempted SpriteFrames loading from base_sprite_path
+@export var sprite_override:SpriteFrames = null
+
 ## The tile being moved to, if any
 var moving_tile_pos:Vector2i = Vector2i(-1,-1)
 
@@ -48,13 +54,60 @@ func _set_doing_movement(val:bool):
 	if doing_movement and not val:
 		if force_tile_move:
 			ending_movement = true
+		update_animation()
 	elif not doing_movement and val:
 		moving_tile_pos = current_tile_pos + facing_dir_i
+		update_animation()
 	doing_movement = val
-	
 
 ## Used by force_tile_move
-var ending_movement:bool = false
+var ending_movement:bool = false:set=_set_ending_movement
+func _set_ending_movement(val:bool):
+	var old_val:bool = ending_movement
+	ending_movement = val
+	if old_val != ending_movement:
+		update_animation()
+	
+
+func get_sprite_frames() -> SpriteFrames:
+	if sprite_override:
+		return sprite_override
+		
+	var scene_path_name:String = scene_file_path
+	var scene_file_name:String = scene_path_name.get_file()
+	var scene_name:String = scene_file_name.get_basename()
+		
+	var frames_path:String = "%s%s_frames.tres" % [base_sprite_path, scene_name]
+	if not ResourceLoader.exists(frames_path):
+		Err.err("Unable to find Creature frames at \"%s\" for Creature %s" % [frames_path, self], 0)
+		return preload("res://res/gfx/ent/enemy/enemy_ghost_frames.tres")
+	return load(frames_path)
+	
+func update_animation():
+	super()
+	var anim_name:String
+	match facing_dir_i:
+		Vector2i.UP: anim_name = "up"
+		Vector2i.DOWN: anim_name = "down"
+		Vector2i.LEFT: anim_name = "left"
+		Vector2i.RIGHT: anim_name = "right"
+		_: anim_name = "default"
+	
+	if doing_movement or ending_movement:
+		sprite_node.play(anim_name)
+	else:
+		sprite_node.stop()
+
+func _ready() -> void:
+	super()
+	if sprite_node:
+		
+		sprite_node.sprite_frames = get_sprite_frames()
+		
+		if static_sprite_node and sprite_node.sprite_frames:
+			static_sprite_node.queue_free()
+			static_sprite_node = null
+	
 
 func _physics_process(delta: float) -> void:
 	super(delta)

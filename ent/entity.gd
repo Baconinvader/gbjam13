@@ -289,6 +289,7 @@ func _set_facing_dir(val:Vector2):
 			facing_dir = val
 		_:
 			facing_dir = get_closest_facing_dir(val)
+	try_update_animation()
 			
 	queue_redraw()
 	
@@ -369,7 +370,7 @@ func _ready():
 	
 	show_drop_shadow = show_drop_shadow
 	
-	
+	try_update_animation()
 
 func _draw() -> void:
 	pass
@@ -689,6 +690,22 @@ func can_see_tile(tp:Vector2i, max_tiles:int, inclusive:bool=true) -> bool:
 
 	return false
 	
+## Update the animation being used by this Entity, if any.
+## Call as required
+func update_animation():
+	pass
+
+## Update the animation if the node exists	
+func try_update_animation() -> bool:
+	if not sprite_node:
+		return false
+	if not sprite_node.sprite_frames:
+		return false
+		
+	update_animation()
+	return true
+	
+
 ## NOT called by a signal
 func _on_entity_tile_changed(old_tile: Vector2i) -> void:
 	var tp:Vector2i = tile_pos
@@ -716,6 +733,7 @@ func _on_entity_tile_changed(old_tile: Vector2i) -> void:
 
 	# This is in case tile_pos is manually set in between _physics_process
 	last_tile_pos = current_tile_pos
+	try_update_animation()
 	
 func _to_string() -> String:
 	if not is_instance_valid(self):

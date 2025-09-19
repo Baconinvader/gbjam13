@@ -49,16 +49,16 @@ text = "Deck Size:99/99"
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
-offset_top = 112.0
+offset_top = 104.0
 offset_right = 133.0
-offset_bottom = 135.0
+offset_bottom = 127.0
 text = "Cards Owned:999"
 
 [node name="keys" type="Label" parent="." index="7"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
-offset_top = 128.0
+offset_top = 120.0
 offset_right = 133.0
-offset_bottom = 151.0
+offset_bottom = 143.0
 text = "Keys: 9"

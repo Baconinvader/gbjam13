@@ -7,3 +7,6 @@
 script = ExtResource("2_d7i4w")
 move_speed_tiles = 2.2
 force_tile_move = true
+base_sprite_path = "res://res/gfx/ent/"
+sprite_override = null
+remove_unused_sprite = false

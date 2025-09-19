@@ -11,14 +11,7 @@ const BASE_EFFECTS_GFX_PATH:String = "res://res/gfx/effects/"
 @export var text:String = ""
 
 ## Colour of Effect text
-@export var text_colour:Color = Color.WHITE
-
-## Colour of Effect sprite
-@export var sprite_colour:Color = Color.WHITE
-
-## If set, the Effect will tween it's sprite colour between sprite_colour and sprite_end_colour
-@export var has_sprite_end_colour:bool = false
-@export var sprite_end_colour:Color = Color.WHITE
+@export var text_colour_index:G.PaletteColour = G.PaletteColour.DARK_PURPLE
 
 ## Offset of Effect sprite at start
 @export var start_offset:Vector2 = Vector2.ZERO
@@ -63,11 +56,6 @@ func _ready():
 				$sprite.play_backwards("default", anim_time / lifetime)
 			else:
 				$sprite.play("default")
-				
-		$sprite.modulate = sprite_colour
-		if has_sprite_end_colour:
-			var sprite_colour_tween:Tween = create_tween()
-			sprite_colour_tween.tween_property($sprite, "modulate", sprite_end_colour, lifetime)
 
 		$sprite.position = start_offset
 		if start_offset != end_offset:
@@ -80,7 +68,7 @@ func _ready():
 	if text:
 		$text.visible = true
 		$text.text = text
-		$text.add_theme_color_override("font_color",text_colour)
+		$text.add_theme_color_override("font_color", g.get_palette_colour(text_colour_index))
 	else:
 		$text.visible = false
 	
@@ -116,17 +104,11 @@ static func make_effect(frames_name:String, pos:Vector2, parent:Node=null, move_
 	
 ## Version of make_effect with more parameters
 static func make_detailed_effect(frames_name:String, pos:Vector2, parent:Node=null, lifetime:float=-1.0,
- 			start_offset:Vector2=Vector2.ZERO, end_offset:Vector2=Vector2.ZERO,
-			start_colour:Color=Color.WHITE, end_colour:Color=Color.WHITE, reverse:bool=false):
+ 			start_offset:Vector2=Vector2.ZERO, end_offset:Vector2=Vector2.ZERO, reverse:bool=false):
 	var effect:Effect = load("res://effects/effect.tscn").instantiate()
 	effect.position = pos
 	effect.lifetime = lifetime
 	effect.reverse_frames = reverse
-	
-	effect.sprite_colour = start_colour
-	if start_colour != end_colour:
-		effect.has_sprite_end_colour = true
-	effect.sprite_end_colour = end_colour
 	
 	effect.start_offset = start_offset
 	effect.end_offset = end_offset
@@ -145,13 +127,13 @@ static func make_tile_effect(frames_name:String, tp:Vector2i) -> Effect:
 	return make_effect(frames_name, pos, null, Vector2.ZERO, -1.0)
 	
 
-static func make_text_effect(text:String, colour:Color, pos:Vector2, parent:Node=null, move_vec:Vector2=Vector2(0,-24.0), lifetime:float=0.6):
+static func make_text_effect(text:String, colour_index:G.PaletteColour, pos:Vector2, parent:Node=null, move_vec:Vector2=Vector2(0,-24.0), lifetime:float=0.6):
 	var effect:Effect = load("res://effects/effect.tscn").instantiate()
 	effect.position = pos
 	effect.lifetime = lifetime
 	effect.move_vec = move_vec
 	effect.text = text
-	effect.text_colour = colour
+	effect.text_colour_index = colour_index
 	
 	effect.frames = null
 	if parent:

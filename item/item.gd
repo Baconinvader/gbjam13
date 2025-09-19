@@ -66,10 +66,6 @@ signal amount_changed(item:Item, change:int)
 @export var effect_start_offset:Vector2 = -Vector2(0.0, 0.0)
 ## End offset of use/end/cancel Effects
 @export var effect_end_offset:Vector2 = -Vector2(0.0, g.TH*0.5)
-## Start colour of use/end/cancel Effects
-@export var effect_colour_start:Color = Color.WHITE
-## End colour of use/end/cancel Effects
-@export var effect_colour_end:Color = Color(1.0, 1.0, 1.0, 0.5)
 
 @export_category("Sounds")
 ## If set, name of the sound to play when using this item
@@ -291,7 +287,7 @@ func make_use_effect(effect_name:String, user:Entity, reverse:bool=false):
 		
 
 	Effect.make_detailed_effect(effect_name, -Vector2(0.0, g.TH*0.5), user, effect_time,
-	start_offset, end_offset, effect_colour_start, effect_colour_end, reverse)
+	start_offset, end_offset, reverse)
 	
 
 ## Called when Item used

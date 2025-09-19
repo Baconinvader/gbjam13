@@ -13,6 +13,8 @@ max_range_tiles = 10.0
 do_chase_target = true
 only_chase_on_see = true
 max_no_see_chase_actions = 1
+base_sprite_path = "res://res/gfx/ent/enemy"
+sprite_override = null
 
 [node name="static_sprite" parent="." index="0"]
 texture = ExtResource("2_0fgqh")
