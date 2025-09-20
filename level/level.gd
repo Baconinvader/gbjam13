@@ -35,7 +35,7 @@ func _set_rooms(val:Array[Room]):
 		else:
 			%rooms.add_child(new_room)
 		
-var room_dict:Dictionary = {}
+var room_dict:Dictionary[String, Room] = {}
 
 @export var start_room_name:String = ""
 var room_name:String:get=_get_room_name,set=_set_room_name
@@ -143,6 +143,38 @@ func setup():
 	g.text_box.dialogue_started.connect(_on_text_box_dialogue_started)
 	g.text_box.dialogue_ended.connect(_on_text_box_dialogue_ended)
 	
+## Get a list of properties that will be saved/loaded.
+## Override as required
+func get_save_props() -> Array[String]:
+	return [
+		"room_name",
+		"process_locks"
+	]
+	
+## Save this Level to a Resource
+func save_data() -> LevelData:
+	var dat:LevelData = LevelData.new()
+	for prop:String in get_save_props():
+		var val = get(prop)
+		dat.data[prop] = val
+		
+	for room_name:String in room_dict:
+		var room:Room = room_dict[room_name]
+		var room_dat:RoomData = room.save_data()
+		
+		dat.rooms[room_name] = room_dat
+	return dat
+	
+## Load this Level's data from a Resource
+func load_data(dat:LevelData):
+	for prop:String in dat.data:
+		var val = dat.data[prop]
+		set(prop, val)
+		
+	for room_name:String in room_dict:
+		var room:Room = room_dict[room_name]
+		room.load_data(dat.rooms[room_name])
+		
 func _on_current_screen_set(_old_screen:Screen):
 	pass
 func _on_screen_added(_screen:Screen):

@@ -315,6 +315,9 @@ func _get_facing_entity() -> Entity:
 	# self added in ignore due to covering_tiles
 	return g.room.get_entity_at(facing_tile_pos, [self])	
 
+## If not set, Entity will not be saved for saved/loading
+@export var do_save:bool = true
+
 ## Unique entity id
 var entity_id:int
 static var next_entity_id:int = 1
@@ -749,6 +752,68 @@ func _on_entity_tile_changed(old_tile: Vector2i) -> void:
 	if move_sound_names:
 		var chosen_sound_name:String = move_sound_names.pick_random()
 		Sound.play(chosen_sound_name)
+	
+## Get a list of properties that will be saved/loaded.
+## Override as required
+func get_save_props() -> Array[String]:
+	return [
+		"name",
+		"health",
+		"can_interact"
+	]
+	
+## Get any custom data that needs to be handled in a special way for saving/loading.
+## Override load_data to load this
+func get_save_custom_data() -> Dictionary:
+	return {}
+	
+	
+## Save this Entity to a Resource
+func save_data() -> EntityData:
+	if not do_save:
+		return null
+		
+	var dat:EntityData = EntityData.new()
+	for prop:String in get_save_props():
+		var val = get(prop)
+		dat.data[prop] = val
+		
+	dat.custom_data = get_save_custom_data()
+		
+	dat.scene_path = scene_file_path
+	
+	dat.add_to_room = true
+	
+	# Must be set after room property set
+	dat.tile_pos = tile_pos
+	return dat
+	
+## Load this Entity's data from a Resource
+func load_data(dat:EntityData):
+	# We will recreate this if needed later
+	if interact_trigger:
+		interact_trigger.queue_free()
+		interact_trigger = null
+		
+		
+	for prop:String in dat.data:
+		var val = dat.data[prop]
+		set(prop, val)
+		
+		
+## Load elements of this Entity's data that require it to already be ready
+func load_data_ready(dat:EntityData):
+	tile_pos = dat.tile_pos # Already set in room.load_data?
+	# Remake interact_trigger
+	interactable = interactable
+	
+## Create new Entity from save data
+## Make sure to call load_data_ready after
+static func from_data(dat:EntityData) -> Entity:
+	var ent:Entity = load(dat.scene_path).instantiate()
+	ent.load_data(dat)
+	return ent
+	
 	
 func _to_string() -> String:
 	if not is_instance_valid(self):

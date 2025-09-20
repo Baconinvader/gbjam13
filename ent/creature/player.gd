@@ -63,6 +63,11 @@ func _input(ev: InputEvent) -> void:
 	elif not g.battle_manager and ev.is_action_pressed("debug"):
 		die()
 		
+	if ev.is_action_pressed("debug_save"):
+		Save.save_to_file("test_save1")
+	elif ev.is_action_pressed("debug_load"):
+		Save.load_from_file("test_save1")
+		
 func _ready() -> void:
 	super()
 	g.reset.connect(_on_reset)
@@ -80,6 +85,46 @@ func _on_reset():
 	# Reset level
 	combatant.player_levels_dict[1].set_as_current()
 	
+#func get_save_custom_data() -> Dictionary:
+#	var dat:Dictionary = super()
+#	return dat
+	
+#func save_data() -> EntityData:
+#	var dat:EntityData = super()
+#	return dat
+	
+#func load_data(dat:EntityData):
+#	super(dat)
+
+func get_save_props() -> Array[String]:
+	var props:Array[String] = super()
+	props.append_array(["money"])
+	return props
+
+func get_save_custom_data() -> Dictionary:
+	var dat:Dictionary = super()
+	dat["player_level"] = combatant.level.level
+	dat["deck"] = deck.save_data()
+	dat["total_deck"] = total_deck.save_data()
+	dat["room_name"] = room.room_name
+	return dat
+	
+func save_data() -> EntityData:
+	var dat:EntityData = super()
+	dat.add_to_room = false
+	return dat
+	
+func load_data(dat:EntityData):
+	super(dat)
+	
+func load_data_ready(dat:EntityData):
+	super(dat)
+	var cdat:Dictionary = dat.custom_data
+	
+	var lvl:PlayerLevel = combatant.player_levels_dict[ cdat["player_level"] ]
+	lvl.set_as_current()
+	deck.load_data(cdat["deck"])
+	total_deck.load_data(cdat["total_deck"])
 	
 func _on_added_to_room(old_room:Room):
 	super(old_room)

@@ -23,6 +23,14 @@ func _set_short_name_override(val:String):
 ## Cached and updated when required
 var short_name:String
 
+## Get the name (not the full path) of the .tscn file (exc. suffix) of this Card
+var scene_name:String:get=_get_scene_name
+func _get_scene_name() -> String:
+	var s_path:String = scene_file_path
+	s_path = s_path.trim_prefix(CARD_BASE_PATH)
+	s_path = s_path.trim_suffix(".tscn")
+	return s_path
+	
 func get_short_name() -> String:
 	if short_name_override: return short_name_override
 	var s:String = ""
@@ -146,6 +154,7 @@ func get_default_icon() -> Texture2D:
 func _to_string() -> String:
 	var s:String = "%s_%d[%s]" % [card_name, card_id, deck.deck_name if deck else "X"] 
 	return s
+
 	
 static func create_from_name(card_name:String) -> Card:
 	var card_path:String = "%s%s.tscn" % [CARD_BASE_PATH, card_name]

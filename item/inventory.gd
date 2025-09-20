@@ -68,6 +68,20 @@ func _set_selected_index(val:int):
 func _set_entity(val:Entity):
 	_entity = val
 
+## Get a item name String for each Item in this Inventory
+func get_item_names() -> Array[String]:
+	var item_names:Array[String] = []
+	for item:Item in items:
+		for i in item.amount:
+			item_names.append(item.item_name)
+	return item_names
+
+## Clear all Items in this Inventory and load from names
+func set_from_item_names(item_names:Array[String]):
+	clear()
+	for item_name:String in item_names:
+		try_add_item_data(item_name, 1)
+
 ## Returns Item in this inventory from an item name
 ## Returns null if none exist
 func item_from_name(item_name:StringName) -> Item:
@@ -286,3 +300,20 @@ func select_next(only_usable:bool=false):
 		# No usable items
 		#Err.err("Unable to find valid next index for Inventory %s" % self)
 		selected_index = -1
+		
+## Save this Inventory to a Resource
+func save_data() -> InventoryData:
+	var dat:InventoryData = InventoryData.new()
+
+	dat.max_items = max_items
+	dat.item_names = get_item_names()
+	dat.selected_index = selected_index
+	
+	return dat
+	
+## Load this Inventory's data from a Resource
+func load_data(dat:InventoryData):
+	max_items = dat.max_items
+	set_from_item_names(dat.item_names)
+	selected_index = dat.selected_index
+		

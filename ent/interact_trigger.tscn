@@ -9,10 +9,10 @@ size = Vector2(32, 32)
 
 [node name="InteractTrigger" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("1_vna30")]
 script = ExtResource("2_3gsc0")
-debug_tile_colour = Color(1, 0, 0, 0.75)
 trigger_col_shape = NodePath("shape")
 trigger_type = 3
 move_sound_names = Array[String]([])
+do_save = false
 
 [node name="shape" type="CollisionShape2D" parent="." index="3"]
 shape = SubResource("RectangleShape2D_i7six")

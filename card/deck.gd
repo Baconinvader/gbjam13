@@ -148,7 +148,22 @@ func set_cards(new_cards:Array[Card]):
 	for new_card:Card in new_cards:
 		add_card(new_card)
 
-## Generate a set of new cards and then replace existing cards with them
+## Get the names of all the Cards in this Deck
+func get_card_names() -> Array[String]:
+	var card_names:Array[String] = []
+	for card:Card in cards:
+		card_names.append(card.card_name)
+	return card_names
+	
+## Get the scene names of all the Cards in this Deck
+func get_card_scene_names() -> Array[String]:
+	var card_names:Array[String] = []
+	for card:Card in cards:
+		card_names.append(card.scene_name)
+	return card_names
+
+
+## Generate a set of new Cards and then replace existing cards with them
 func set_cards_from_names(new_card_names:Array[String]):
 	var new_cards:Array[Card] = []
 	for new_card_name:String in new_card_names:
@@ -276,4 +291,20 @@ func _physics_process(_delta: float) -> void:
 			
 		tick_added_available_cards.clear()
 		tick_removed_available_cards.clear()
+		
+## Save this Deck to a Resource
+func save_data() -> DeckData:
+	var dat:DeckData = DeckData.new()
+	
+	dat.deck_name = deck_name
+	dat.max_cards = max_cards
+	dat.card_names = get_card_scene_names()
+	
+	return dat
+	
+## Load this Deck's data from a Resource
+func load_data(dat:DeckData):
+	deck_name = dat.deck_name
+	max_cards = dat.max_cards
+	set_cards_from_names(dat.card_names)
 		

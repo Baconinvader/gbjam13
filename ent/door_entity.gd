@@ -10,8 +10,10 @@ class_name  Door
 ## Number of keys needed to unlock the door
 @export var lock_count:int = 1:
 	set(val):
+		var old_val = val
 		lock_count = val
-		if not lock_count: Sound.play("door_unlock")
+		if old_val > 0 and not lock_count: Sound.play("door_unlock")
+		update_player_action()
 var locked:bool:
 	get: return bool(lock_count)
 
@@ -35,7 +37,6 @@ func update_player_action():
 		%locks_base.visible = false
 	
 		
-		
 ## Open this door and travel through
 func open():
 	Sound.play("door_open")
@@ -52,4 +53,8 @@ func open():
 		else:
 			g.player.tile_pos = room.tile_pos(spawn_marker.position)
 	
+func get_save_props() -> Array[String]:
+	var props:Array[String] = super()
+	props.append_array(["lock_count"])
+	return props
 	

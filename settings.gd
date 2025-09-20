@@ -6,11 +6,10 @@ const SETTINGS_PATH:String = "user://settings.cfg"
 
 ## Sections and keys to store
 const GLOBAL_KEYS:Dictionary = {
-	"UI":["show_minimap", "show_input_map", "show_detailed_inventory",
-		  "show_hotbar", "show_player_view"],
+	"UI":[],
 	"Sound":["master_vol", "music_vol", "sfx_vol"],
-	"Game":["action_speed_multiplier", "use_item_on_equip", "equip_item_on_select"],
-	"Misc":["force_mobile_ui"] # Move out of UI and changing device_mode causes UI settings reload
+	"Game":[],
+	"Misc":[]
 	
 }
 

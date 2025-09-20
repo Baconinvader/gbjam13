@@ -238,3 +238,11 @@ func _draw() -> void:
 func _on_entity_tile_changed(old_tile: Vector2i) -> void:
 	super(old_tile)
 	update_shape_tiles()
+
+func get_save_props() -> Array[String]:
+	var props:Array[String] = super()
+	props.append_array([
+		"triggered_this_turn",
+		"has_triggered_once"
+		])
+	return props

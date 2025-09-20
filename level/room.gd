@@ -602,6 +602,78 @@ func destroy_tile(coords:Vector2i, layer=TileProps.TileType.WALL):
 	
 	Effect.make_effect("rock_destroy", pos_from_tile(coords))
 	
+	
+## Get a list of properties that will be saved/loaded.
+## Override as required
+func get_save_props() -> Array[String]:
+	return [
+		"room_name"
+	]
+	
+	
+## Save this Room to a Resource
+func save_data() -> RoomData:
+	var dat:RoomData = RoomData.new()
+	for prop:String in get_save_props():
+		var val = get(prop)
+		dat.data[prop] = val
+		
+	for ent:Entity in entities:
+		if ent.is_queued_for_deletion():
+			continue
+		var ent_dat:EntityData = ent.save_data()
+		if not ent_dat: # Some Entities do not save
+			continue
+		dat.entities.append(ent_dat)
+		
+	return dat
+	
+## Load this Entity's data from a Resource
+func load_data(dat:RoomData):
+	for prop:String in dat.data:
+		var val = dat.data[prop]
+		set(prop, val)
+		
+	var ent_list:Array[Entity] = entities
+	# Ensure all non-loaded Entities are removed
+	var keep_entities:Dictionary[String, bool]
+	for ent:Entity in ent_list:
+		keep_entities[ent.name] = false
+		
+	# Array of new Entities we will need to create
+	var new_entities:Array[EntityData] = []
+	for ent_dat:EntityData in dat.entities:
+		if not ent_dat.name in keep_entities:
+			new_entities.append(ent_dat)
+		else:
+			keep_entities[ent_dat.name] = true
+			
+	var ent_dat_dict:Dictionary[String, EntityData] = dat.entity_dict
+	# Remove/modify existing Entities
+	for ent_name:String in keep_entities:
+		var do_keep:bool = keep_entities[ent_name]
+		var ent:Entity = entities_node.get_node(ent_name)
+		if not do_keep:
+			ent.queue_free()
+			#print("FREEING ENTITY: ", ent_name)
+			continue
+			
+		var old_tp:Vector2i = ent.current_tile_pos
+		ent.load_data(ent_dat_dict[ent_name])
+		ent.load_data_ready(ent_dat_dict[ent_name])
+		#print("MODDING ENTITY: ", ent_name, old_tp," -> ", ent.tile_pos)
+		
+	# Create new Entities
+	for new_ent_dat:EntityData in new_entities:
+		var new_ent:Entity
+		if new_ent_dat.add_to_room:
+			new_ent = Entity.from_data(new_ent_dat)
+			
+			add_entity(new_ent, true, new_ent_dat.tile_pos)
+			new_ent.load_data_ready(new_ent_dat)
+			
+			#print("ADDING ENTITY: ", new_ent_dat.name)
+			
 func update_debug():
 	%debug_text.text = "%s" % self
 	
