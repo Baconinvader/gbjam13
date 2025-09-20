@@ -1,0 +1,37 @@
+~ start
+if g.flags.get("done_intro", false):
+	=> after_intro
+else
+	=> intro
+
+~ intro
+do g.flags["done_intro"] = true
+{{g.player_name}}: I wouldn't know
+Cat: hello there
+Cat: Why do they call it "oven" when you "of in" in the cold food out hot eat the food?
+Cat: ...
+- Help
+	=> tutorial
+- Leave
+	=> skip_tutorial
+	
+=> END
+
+~ tutorial
+Player: Not sure I understand.
+Cat: Take this deck of cards.
+Player: Oh.
+=> finish
+
+~ skip_tutorial
+Player: I think I understand.
+Cat: Then clearly we are both wasting time with our little charades.
+=> finish
+
+~ after_intro
+Cat: Still here, are we?
+Cat: I'm afraid the denizens of the night have far more patience
+Than you.
+
+~ finish
+=> END

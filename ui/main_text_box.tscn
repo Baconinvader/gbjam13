@@ -1,5 +1,63 @@
-[gd_scene load_steps=2 format=3 uid="uid://dk45pxn2u3m55"]
+[gd_scene load_steps=7 format=3 uid="uid://dk45pxn2u3m55"]
 
 [ext_resource type="PackedScene" uid="uid://cwi6b6tmnbw2n" path="res://ui/text_box.tscn" id="1_dkg5h"]
+[ext_resource type="Script" uid="uid://barxntv8menqm" path="res://ui/main_text_box.gd" id="2_8lp73"]
+[ext_resource type="Texture2D" uid="uid://dcnjdfv7wdfkj" path="res://res/gfx/ui/main_text_box_bg_no_speaker.tres" id="4_eax3s"]
+[ext_resource type="Texture2D" uid="uid://d0lga084arj83" path="res://res/gfx/ui/main_text_box_bg_player_speaker.tres" id="5_7s5cs"]
+[ext_resource type="Texture2D" uid="uid://sefuj2cx0c3w" path="res://res/gfx/ui/main_text_box_speaker_bg.tres" id="5_8lp73"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8lp73"]
 
 [node name="MainTextBox" instance=ExtResource("1_dkg5h")]
+script = ExtResource("2_8lp73")
+bg_speaker = ExtResource("4_eax3s")
+bg_no_speaker = ExtResource("4_eax3s")
+bg_player_speaker = ExtResource("5_7s5cs")
+
+[node name="background" type="TextureRect" parent="Balloon" index="0"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_7s5cs")
+expand_mode = 1
+stretch_mode = 2
+
+[node name="CharacterLabel" parent="Balloon" index="1"]
+offset_left = 80.0
+offset_top = 56.0
+offset_right = 160.0
+offset_bottom = 80.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="speaker_bg" type="TextureRect" parent="Balloon/CharacterLabel" index="1"]
+unique_name_in_owner = true
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_8lp73")
+stretch_mode = 2
+
+[node name="text_container" parent="Balloon" index="2"]
+offset_top = -64.0
+
+[node name="PanelContainer" parent="Balloon/text_container" index="0"]
+theme_override_styles/panel = SubResource("StyleBoxEmpty_8lp73")
+
+[node name="MarginContainer" parent="Balloon/text_container/PanelContainer" index="0"]
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="ResponsesMenu" parent="Balloon" index="3"]
+visible = false

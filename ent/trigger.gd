@@ -12,7 +12,7 @@ enum TriggerType {
 
 ## If set, show debug information
 const DEBUG:bool = false
-const DEBUG_TILE_COLOUR:Color = Color(1.0, 0.0, 0.0, 0.75)
+@export var debug_tile_colour:Color = Color(1.0, 0.0, 0.0, 0.75)
 @export var debug_font:Font = ThemeDB.get_project_theme().default_font
 @export var debug_font_size:int = 11
 
@@ -214,7 +214,7 @@ func _draw() -> void:
 	for tp:Vector2i in shape_tiles:
 		var real_pos:Vector2 = (Vector2(tp)*g.TS) - position
 		tile_rect.position = real_pos
-		draw_rect(tile_rect, DEBUG_TILE_COLOUR, true)
+		draw_rect(tile_rect, debug_tile_colour, true)
 		ptd = room.get_per_tile_data(tp)
 		
 		var triggerers_in_tile:int = 0

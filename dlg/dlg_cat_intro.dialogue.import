@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c2j21ew3kojwk"
+path="res://.godot/imported/dlg_cat_intro.dialogue-47a91d897c63ab17767285b0a435273b.tres"
+
+[deps]
+
+source_file="res://dlg/dlg_cat_intro.dialogue"
+dest_files=["res://.godot/imported/dlg_cat_intro.dialogue-47a91d897c63ab17767285b0a435273b.tres"]
+
+[params]
+
+defaults=true

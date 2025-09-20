@@ -57,6 +57,7 @@ func _on_battle_started():
 	super()
 	luck = max_luck
 	g.player.deck.shuffle_available()
+	Sound.play("shuffle", true)
 	
 	g.battle_screen.turn_card_set.connect(_on_battle_screen_turn_card_set)
 	g.battle_manager.ended.connect(_on_battle_manager_ended, CONNECT_ONE_SHOT)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://08yfsg0hhbaf"]
+[gd_scene load_steps=13 format=4 uid="uid://08yfsg0hhbaf"]
 
 [ext_resource type="PackedScene" uid="uid://c4xcq8a5fqeur" path="res://level/room.tscn" id="1_6a78d"]
 [ext_resource type="PackedScene" uid="uid://lo7mq53mxjsg" path="res://ent/creature/enemy/ghost_enemy.tscn" id="2_lwpdw"]
@@ -9,6 +9,11 @@
 [ext_resource type="PackedScene" uid="uid://btxky6w4ek32w" path="res://ent/creature/enemy/zombie_enemy.tscn" id="7_m7848"]
 [ext_resource type="Resource" uid="uid://bb71mc36cfs5p" path="res://dlg/dlg_test.dialogue" id="8_sec05"]
 [ext_resource type="PackedScene" uid="uid://b5dlsrghvi4d7" path="res://ent/hazard/ladder_hazard.tscn" id="9_jk35e"]
+[ext_resource type="PackedScene" uid="uid://cjota17bw3in4" path="res://ent/dialogue_trigger.tscn" id="10_a6xoc"]
+[ext_resource type="PackedScene" uid="uid://utfa5pqki074" path="res://ent/creature/cat.tscn" id="10_dup66"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m7848"]
+size = Vector2(58, 20)
 
 [node name="RTest1" instance=ExtResource("1_6a78d")]
 
@@ -16,19 +21,7 @@
 tile_map_data = PackedByteArray("AAAAAAAAAAAFAAwAAAABAAEAAAAFAAwAAAABAAIAAAAFAAwAAAACAAIAAAAFAAwAAAACAAMAAAAFAAwAAAAJAAgAAAAFAAwAAAAJAAcAAAAFAAwAAAAJAAYAAAAFAAwAAAAJAAUAAAAFAAwAAAAJAAQAAAAFAAwAAAAJAAMAAAAFAAwAAAAJAAIAAAAFAAwAAAAJAAEAAAAFAAwAAAAJAAAAAAAFAAwAAAAIAAgAAAAFAAwAAAAIAAcAAAAFAAwAAAAIAAYAAAAFAAwAAAAIAAUAAAAFAAwAAAAIAAQAAAAFAAwAAAAIAAMAAAAFAAwAAAAIAAIAAAAFAAwAAAAIAAEAAAAFAAwAAAAIAAAAAAAFAAwAAAAHAAgAAAAFAAwAAAAHAAcAAAAFAAwAAAAHAAYAAAAFAAwAAAAHAAUAAAAFAAwAAAAHAAQAAAAFAAwAAAAHAAMAAAAFAAwAAAAHAAIAAAAFAAwAAAAHAAEAAAAFAAwAAAAHAAAAAAAFAAwAAAAGAAgAAAAFAAwAAAAGAAcAAAAFAAwAAAAGAAYAAAAFAAwAAAAGAAUAAAAFAAwAAAAGAAQAAAAFAAwAAAAGAAMAAAAFAAwAAAAGAAIAAAAFAAwAAAAGAAEAAAAFAAwAAAAGAAAAAAAFAAwAAAAFAAgAAAAFAAwAAAAFAAcAAAAFAAwAAAAFAAYAAAAFAAwAAAAFAAUAAAAFAAwAAAAFAAQAAAAFAAwAAAAFAAMAAAAFAAwAAAAFAAIAAAAFAAwAAAAFAAEAAAAFAAwAAAAFAAAAAAAFAAwAAAAEAAgAAAAFAAwAAAAEAAcAAAAFAAwAAAAEAAYAAAAFAAwAAAAEAAUAAAAFAAwAAAAEAAQAAAAFAAwAAAAEAAMAAAAFAAwAAAAEAAIAAAAFAAwAAAAEAAEAAAAFAAwAAAAEAAAAAAAFAAwAAAADAAgAAAAFAAwAAAADAAcAAAAFAAwAAAADAAYAAAAFAAwAAAADAAUAAAAFAAwAAAADAAQAAAAFAAwAAAADAAMAAAAFAAwAAAADAAIAAAAFAAwAAAADAAEAAAAFAAwAAAADAAAAAAAFAAwAAAACAAgAAAAFAAwAAAACAAcAAAAFAAwAAAACAAYAAAAFAAwAAAACAAUAAAAFAAwAAAACAAQAAAAFAAwAAAACAAEAAAAFAAwAAAACAAAAAAAFAAwAAAABAAgAAAAFAAwAAAABAAcAAAAFAAwAAAABAAYAAAAFAAwAAAABAAUAAAAFAAwAAAABAAQAAAAFAAwAAAABAAMAAAAFAAwAAAABAAAAAAAFAAwAAAAAAAgAAAAFAAwAAAAAAAcAAAAFAAwAAAAAAAYAAAAFAAwAAAAAAAUAAAAFAAwAAAAAAAQAAAAFAAwAAAAAAAMAAAAFAAwAAAAAAAIAAAAFAAwAAAAAAAEAAAAFAAwAAAA=")
 
 [node name="tiles" parent="tiles" index="1"]
-tile_map_data = PackedByteArray("AAAJAAUAAAADAAcAAAAAAAUAAAADAAYAAAAHAAUAAAABAAYAAAAGAAUAAAABAAYAAAAIAAUAAAABAAYAAAAHAAQAAAABAAQAAAAGAAQAAAABAAQAAAABAAQAAAABAAQAAAADAAQAAAABAAQAAAAEAAQAAAABAAQAAAAFAAQAAAABAAQAAAAIAAQAAAABAAQAAAAJAAQAAAABAAQAAAACAAQAAAABAAQAAAAAAAQAAAABAAQAAAABAAUAAAABAAYAAAACAAUAAAABAAYAAAADAAUAAAABAAYAAAAEAAUAAAABAAYAAAAFAAUAAAABAAYAAAA=")
-
-[node name="move_room_up" parent="entities" index="0"]
-move_sound_names = Array[String]([])
-
-[node name="move_room_down" parent="entities" index="1"]
-move_sound_names = Array[String]([])
-
-[node name="move_room_left" parent="entities" index="2"]
-move_sound_names = Array[String]([])
-
-[node name="move_room_right" parent="entities" index="3"]
-move_sound_names = Array[String]([])
+tile_map_data = PackedByteArray("AAAJAAYAAAADAAcAAAAAAAYAAAADAAYAAAAHAAYAAAABAAYAAAABAAYAAAABAAYAAAACAAYAAAABAAYAAAADAAYAAAABAAYAAAAEAAYAAAABAAYAAAAFAAYAAAABAAYAAAAGAAYAAAABAAYAAAAIAAYAAAABAAYAAAA=")
 
 [node name="GhostEnemy" parent="entities" index="4" instance=ExtResource("2_lwpdw")]
 position = Vector2(16, 128)
@@ -65,15 +58,33 @@ interact_text = "Sign3"
 
 [node name="LadderHazard" parent="entities" index="12" instance=ExtResource("9_jk35e")]
 position = Vector2(88, 40)
-move_sound_names = Array[String]([])
 
 [node name="LadderHazard2" parent="entities" index="13" instance=ExtResource("9_jk35e")]
 position = Vector2(120, 40)
-move_sound_names = Array[String]([])
 
 [node name="LadderHazard3" parent="entities" index="14" instance=ExtResource("9_jk35e")]
 position = Vector2(136, 56)
-move_sound_names = Array[String]([])
+
+[node name="DialogueTrigger" parent="entities" index="15" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("10_a6xoc")]
+position = Vector2(24, 16)
+trigger_col_shape = NodePath("col2")
+solid = true
+interact_text = "Player: WTF
+This is some cool dialogue
+- Okay
+	1
+- Nah
+	2"
+
+[node name="col2" type="CollisionShape2D" parent="entities/DialogueTrigger" index="4"]
+position = Vector2(19, 0)
+shape = SubResource("RectangleShape2D_m7848")
+
+[node name="Cat" parent="entities" index="16" instance=ExtResource("10_dup66")]
+position = Vector2(24, 72)
 
 [node name="test_door_spawn" type="Marker2D" parent="misc" index="0"]
 position = Vector2(72, 88)
+
+[node name="dbg" parent="." index="5"]
+visible = false

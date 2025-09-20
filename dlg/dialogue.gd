@@ -21,11 +21,14 @@ func as_res(text) -> DialogueResource:
 		text_resource = text
 	return text_resource
 
+class GameState:
+	var player_name:String = g.player_name
+
 ## Set the global text box text
 func set_text(text):
 	Sound.play("talk")
 	var text_resource = as_res(text)
-	g.text_box.start(text_resource, "")
+	g.text_box.start(text_resource, "", [GameState.new()])
 	
 	# Since g.text_box not set on _ready
 	if not g.text_box.dialogue_ended.is_connected(_on_text_box_dialogue_ended):
@@ -41,6 +44,10 @@ func queue_text(text):
 		text_queue.append( as_res(text) )
 	else:
 		set_text( as_res(text) )
+	
+## Starts dialogue with THE FELINE
+func talk_to_cat(convo_name:String):
+	queue_text(load("res://dlg/dlg_cat_%s.dialogue" % convo_name))
 	
 ## Gives the player the specified Card and tells them
 func give_card(card:Card) -> String:

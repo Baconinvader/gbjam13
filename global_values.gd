@@ -6,6 +6,10 @@ var player:Player = null
 var player_combatant:get=_get_player_combatant
 func _get_player_combatant() -> PlayerCombatant:
 	return player.combatant if player else null
+var player_name:String:get=_get_player_name
+func _get_player_name() -> String:
+	return player.combatant.combatant_name if player else "[Player]"
+
 ## Global currency symbol
 const CUR:String = "$"
 
@@ -19,6 +23,9 @@ signal reset
 var camera:Camera2D = null
 
 var main:Main = null
+
+## General game state flags
+var flags:Dictionary[String,Variant] = {}
 
 var text_box:TextBox:
 	get:
@@ -102,6 +109,10 @@ func apply_palette_to_theme(theme:Theme,
 			theme.set_color("default_color", tn, palette[font_colour_index])
 			theme.set_color("selection_color", tn, palette[2])
 			
+			# Button
+			theme.set_color("font_disabled_color", tn, palette[font_colour_index])
+			theme.set_color("font_focus_color", tn, palette[font_colour_index])
+			theme.set_color("font_hover_color", tn, palette[font_colour_index])
 			
 		
 			for sbn:String in theme.get_stylebox_list(tn):

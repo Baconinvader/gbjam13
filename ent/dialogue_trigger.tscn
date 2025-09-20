@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://cjota17bw3in4"]
+
+[ext_resource type="PackedScene" uid="uid://cpg174j6tmis7" path="res://ent/trigger.tscn" id="1_y7hn7"]
+[ext_resource type="Script" uid="uid://dwskihsph0jhq" path="res://ent/dialogue_trigger.gd" id="2_dn3m1"]
+
+[node name="DialogueTrigger" instance=ExtResource("1_y7hn7")]
+script = ExtResource("2_dn3m1")
+debug_tile_colour = Color(0, 1, 0, 0.74902)
+trigger_type = 0

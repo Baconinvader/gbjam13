@@ -41,8 +41,10 @@ var locals: Dictionary = {}
 var _locale: String = TranslationServer.get_locale()
 
 ## The current line
-var dialogue_line: DialogueLine:
-	set(value):
+var dialogue_line: DialogueLine:get=_get_dialogue_line,set=_set_dialogue_line
+func _get_dialogue_line() -> DialogueLine:
+	return dialogue_line
+func _set_dialogue_line(value:DialogueLine):
 		if value:
 			if hide_on_no_line:
 				visible = true
@@ -60,8 +62,7 @@ var dialogue_line: DialogueLine:
 			resource = null
 			dialogue_line = null # TODO Remove this?
 			#dialogue_ended.emit(resource)
-	get:
-		return dialogue_line
+	
 		
 
 		
@@ -205,9 +206,8 @@ func _input(event: InputEvent) -> void:
 	if not can_have_focus:
 		_on_balloon_gui_input(event)
 		
-	var cl:RichTextLabel = %CharacterLabel
-	var cl_theme = cl.theme
-	pass
+	if event is InputEventMouseButton:
+		get_viewport().set_input_as_handled()
 
 func _on_balloon_gui_input(event: InputEvent) -> void:
 	# See if we need to skip typing of the dialogue

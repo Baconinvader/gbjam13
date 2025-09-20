@@ -7,6 +7,7 @@
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("2_bqgkt")
+debug_tile_colour = Color(1, 0, 0, 0.75)
 debug_font = null
 debug_font_size = 11
 trigger_action = "a"
@@ -17,9 +18,11 @@ trigger_type = 1
 trigger_multiple_times_per_turn = false
 can_trigger_if_level_cleared = false
 only_trigger_on_first_run = false
+solid = false
 
 [node name="static_sprite" parent="." index="0"]
 texture = null
 
 [node name="col" parent="." index="2"]
 shape = null
+disabled = true
