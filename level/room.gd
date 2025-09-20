@@ -93,16 +93,19 @@ func _set_enabled(val:bool):
 		position = Vector2.ZERO
 		
 		if not old_val:
-			if music_name:
-				if Sound.current_music_name != music_name:
-					Sound.play_music(music_name)
-			else:
-				Sound.stop_music()
+			update_music()
 	else:
 		process_mode = Node.PROCESS_MODE_DISABLED
 		visible = false
 		position = Vector2(1000, 1000)
 		
+## Play the music for this room, if any
+func update_music():
+	if music_name:
+		if Sound.current_music_name != music_name:
+			Sound.play_music(music_name)
+	else:
+		Sound.stop_music()
 
 ### SETUP
 ## Actual number of tiles in horizontal direction

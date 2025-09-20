@@ -34,12 +34,18 @@ func _ready():
 	
 	g.reset.connect(_on_reset)
 	
-	
+	Settings.load_settings()
 	
 	var start_screen:StartScreen = Screen.create_from_name("start_screen")
 	start_screen.start()
 	
+	var mat:ShaderMaterial = %pp_rect.material
 	
+	for i in 4:
+		var col:Color = g.get_palette_colour(i)
+		var vec4:Vector4 = Vector4(col.r, col.g, col.b, col.a)
+		print(vec4)
+		mat.set_shader_parameter("out_colour%d" % (i+1), vec4)
 	#text_box.start(load("res://dlg/dlg_test.dialogue"), "start")
 	
 func _on_reset():

@@ -34,3 +34,5 @@ unique_name_in_owner = true
 
 [node name="inventory" parent="." index="7" instance=ExtResource("6_nbwpb")]
 unique_name_in_owner = true
+
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]

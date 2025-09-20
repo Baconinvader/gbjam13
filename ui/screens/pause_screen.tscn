@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://csrt156twfnbh"]
+[gd_scene load_steps=9 format=3 uid="uid://csrt156twfnbh"]
 
 [ext_resource type="PackedScene" uid="uid://cs325ktusplbh" path="res://ui/screens/screen.tscn" id="1_pd7ce"]
 [ext_resource type="PackedScene" uid="uid://7nq6bi8cfch1" path="res://ui/d_pad_select.tscn" id="2_m2bf8"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cxcy6c4tbytkg" path="res://res/gfx/ui/screen_icon_deck_manage.tres" id="4_ygp33"]
 [ext_resource type="Texture2D" uid="uid://cbeo4xrd0mqmu" path="res://res/gfx/ui/screen_icon_exit.tres" id="5_vbeyu"]
 [ext_resource type="Texture2D" uid="uid://bm7q0y5b47tey" path="res://res/gfx/ui/screen_icon_status.tres" id="7_eclxw"]
+[ext_resource type="Texture2D" uid="uid://ofahaqb1pqk" path="res://res/gfx/ui/screen_icon_settings.tres" id="8_k8low"]
 
 [node name="PauseScreen" instance=ExtResource("1_pd7ce")]
 script = ExtResource("2_qaqnv")
@@ -29,8 +30,7 @@ Vector2i(0, -1): NodePath("up_deck_manage"),
 Vector2i(0, 0): NodePath(""),
 Vector2i(0, 1): NodePath("down_exit"),
 Vector2i(1, -1): NodePath(""),
-Vector2i(1, 0): NodePath(""),
-Vector2i(1, 1): NodePath("")
+Vector2i(1, 0): NodePath("right_settings")
 })
 
 [node name="up_deck_manage" type="TextureButton" parent="screen_select" index="1"]
@@ -75,8 +75,22 @@ offset_bottom = 16.0
 grow_vertical = 2
 texture_normal = ExtResource("7_eclxw")
 
+[node name="right_settings" type="TextureButton" parent="screen_select" index="4"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 112.0
+offset_top = -16.0
+offset_right = 144.0
+offset_bottom = 16.0
+grow_vertical = 2
+texture_normal = ExtResource("8_k8low")
+
 [connection signal="child_exiting_tree" from="." to="." method="_on_child_exiting_tree"]
 [connection signal="selected" from="screen_select" to="." method="_on_screen_select_selected"]
 [connection signal="pressed" from="screen_select/up_deck_manage" to="." method="_on_up_deck_manage_pressed"]
 [connection signal="pressed" from="screen_select/down_exit" to="." method="_on_down_exit_pressed"]
 [connection signal="pressed" from="screen_select/left_status" to="." method="_on_left_status_pressed"]
+[connection signal="pressed" from="screen_select/right_settings" to="." method="_on_right_settings_pressed"]

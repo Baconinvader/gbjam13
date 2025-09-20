@@ -1,16 +1,47 @@
-[gd_resource type="SpriteFrames" load_steps=3 format=3 uid="uid://yngwh8d4jher"]
+[gd_resource type="SpriteFrames" load_steps=10 format=3 uid="uid://yngwh8d4jher"]
 
 [ext_resource type="Texture2D" uid="uid://dkxxvq7qpa8ct" path="res://res/gfx/ss_entities.png" id="1_ufnw8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ufnw8"]
 atlas = ExtResource("1_ufnw8")
-region = Rect2(256, 272, 32, 30)
+region = Rect2(256, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf4ab"]
+atlas = ExtResource("1_ufnw8")
+region = Rect2(272, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8hwm"]
+atlas = ExtResource("1_ufnw8")
+region = Rect2(256, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpnbd"]
+atlas = ExtResource("1_ufnw8")
+region = Rect2(272, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sooe5"]
+atlas = ExtResource("1_ufnw8")
+region = Rect2(256, 112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dd6gn"]
+atlas = ExtResource("1_ufnw8")
+region = Rect2(272, 112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1eix0"]
+atlas = ExtResource("1_ufnw8")
+region = Rect2(256, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0db3l"]
+atlas = ExtResource("1_ufnw8")
+region = Rect2(272, 80, 16, 16)
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ufnw8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hf4ab")
 }],
 "loop": true,
 "name": &"default",
@@ -19,6 +50,9 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ufnw8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hf4ab")
 }],
 "loop": true,
 "name": &"down",
@@ -26,7 +60,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ufnw8")
+"texture": SubResource("AtlasTexture_f8hwm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpnbd")
 }],
 "loop": true,
 "name": &"left",
@@ -34,7 +71,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ufnw8")
+"texture": SubResource("AtlasTexture_sooe5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dd6gn")
 }],
 "loop": true,
 "name": &"right",
@@ -42,7 +82,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ufnw8")
+"texture": SubResource("AtlasTexture_1eix0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0db3l")
 }],
 "loop": true,
 "name": &"up",

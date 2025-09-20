@@ -60,7 +60,7 @@ func play(sound_name:String, once_per_frame:bool=false):
 ## Currently playing music track name, if any
 var current_music_name:String = ""
 
-func play_music(music_name:String, vol:float=-5.0):
+func play_music(music_name:String, vol:float=0.5):
 	var node:AudioStreamPlayer = get_or_load_sound_node(music_name, "music", $music)
 	if not node:
 		return
@@ -89,5 +89,7 @@ func _ready() -> void:
 func _on_vol_changed(vol_cat:String, _old_val:float):
 	if vol_cat == "master" or vol_cat == "music":
 		music_player_node.stream_paused = true
-		music_player_node.volume_linear = g.current_music_vol * g.master_vol * g.music_vol
+		var new_vol:float =  g.current_music_vol * g.master_vol * g.music_vol
+		print(new_vol," - ",g.current_music_vol,"*",g.master_vol,"*",g.music_vol)
+		music_player_node.volume_linear = new_vol
 		music_player_node.stream_paused = false

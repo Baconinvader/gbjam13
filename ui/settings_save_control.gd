@@ -1,0 +1,47 @@
+extends SettingsControl
+
+class_name SettingsSaveControl
+
+var save_info:SaveInfoData
+
+
+@export var save_name:String:
+	set(val):
+		save_name = val
+		if is_node_ready(): update_info()
+		
+var save_exists:bool:
+	get:
+		return ResourceLoader.exists(Save.get_save_path(save_name))
+
+func _ready() -> void:
+	super()
+		
+func update_info():
+	super()
+	if save_exists:
+		save_info = Save.load_info_from_file(save_name)
+	
+	if save_exists and save_info:
+		%save_info.text = " - %s" % save_info.info
+	else:
+		%save_info.text = " - %s" % "EMPTY"
+		
+func _input(ev: InputEvent) -> void:
+	if not highlighted:
+		return
+		
+	if ev.is_action_pressed("a"):
+		Save.save_to_file(save_name)
+		
+		update_info()
+		var t:Tween = create_tween()
+		t.tween_interval(1.0)
+		t.tween_callback(update_info)
+		
+		Sound.play("button_highlight")
+	elif ev.is_action_pressed("b"):
+		if save_exists:
+			g.level.queue_save = Save.load_from_file(save_name, false)
+			Sound.play("button_select")
+		

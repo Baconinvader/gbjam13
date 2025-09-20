@@ -7,6 +7,7 @@
 [node name="StartScreen" instance=ExtResource("1_0gvs3")]
 script = ExtResource("2_jtwnf")
 exit_action = ""
+music_name = "ambient2"
 
 [node name="background_texture" parent="." index="0"]
 visible = true
@@ -20,6 +21,10 @@ layout_mode = 0
 offset_top = 96.0
 offset_right = 160.0
 offset_bottom = 144.0
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 8
 text = "PRESS START
 "
 horizontal_alignment = 1

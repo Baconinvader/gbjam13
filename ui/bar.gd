@@ -17,6 +17,8 @@ func _set_global_node(val:String):
 @export var prop_name:String = ""
 
 @export var max_prop_name:String = ""
+## Can be used instead of max_prop_name
+@export var max_val_override:int = 0
 
 ## If not set, bar itself will be hidden
 @export var show_bar:bool = true
@@ -81,7 +83,7 @@ func update_bar():
 		return
 		
 	var val:float = obj.get(prop_name)
-	var max_val:float = obj.get(max_prop_name) if max_prop_name else 0
+	var max_val:float = obj.get(max_prop_name) if max_prop_name else max_val_override
 	if val != last_val or max_val != last_max_val:
 		last_val = val
 		last_max_val = max_val

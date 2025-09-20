@@ -129,3 +129,7 @@ func load_data_ready(dat:EntityData):
 func _on_added_to_room(old_room:Room):
 	super(old_room)
 	process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func _on_tree_exiting() -> void:
+	pass # Replace with function body.

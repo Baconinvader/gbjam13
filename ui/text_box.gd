@@ -99,6 +99,8 @@ func _ready() -> void:
 	mutation_cooldown.timeout.connect(_on_mutation_cooldown_timeout)
 	add_child(mutation_cooldown)
 	
+	progress.color = g.get_palette_colour(G.PaletteColour.DARK_PURPLE)
+	
 	g.reset.connect(_on_reset)
 	
 func _on_reset():

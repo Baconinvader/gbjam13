@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://bvkgnf3xejpm3"]
+
+[ext_resource type="PackedScene" uid="uid://lucct2xnj1i5" path="res://ui/settings_control.tscn" id="1_18mpy"]
+[ext_resource type="Script" uid="uid://lsglaupohc5u" path="res://ui/settings_save_control.gd" id="2_smsmh"]
+
+[node name="SettingsSaveControl" instance=ExtResource("1_18mpy")]
+custom_minimum_size = Vector2(48, 18)
+script = ExtResource("2_smsmh")
+save_name = ""
+description = "Save/Load Game
+A - Save To File
+B - Load From File"
+
+[node name="save_info" type="Label" parent="." index="2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 8.0
+offset_right = 45.0
+offset_bottom = 16.0
+text = " - EMPTY"

@@ -1,0 +1,69 @@
+[gd_scene load_steps=4 format=3 uid="uid://tscevswuljbq"]
+
+[ext_resource type="Script" uid="uid://cghg5u03emxc1" path="res://ui/settings_list.gd" id="1_b1i0r"]
+[ext_resource type="PackedScene" uid="uid://bm0kn6n5sc4h7" path="res://ui/settings_slider_control.tscn" id="2_1jbnw"]
+[ext_resource type="PackedScene" uid="uid://bvkgnf3xejpm3" path="res://ui/settings_save_control.tscn" id="3_mgjbu"]
+
+[node name="SettingsList" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 104.0
+offset_bottom = 65.0
+script = ExtResource("1_b1i0r")
+
+[node name="list" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 3
+
+[node name="master_vol" parent="list" instance=ExtResource("2_1jbnw")]
+custom_minimum_size = Vector2(32, 12)
+layout_mode = 2
+global_prop_name = "master_vol"
+max_val = 2.0
+step = 0.2
+setting_name = "Vol"
+description = "Master Sound Volume
+Left - Lower
+Right - Raise"
+
+[node name="sfx_vol" parent="list" instance=ExtResource("2_1jbnw")]
+custom_minimum_size = Vector2(32, 12)
+layout_mode = 2
+global_prop_name = "sfx_vol"
+setting_name = "SFX Vol"
+description = "Sound Effects Volume
+Left - Lower
+Right - Raise"
+
+[node name="music_vol" parent="list" instance=ExtResource("2_1jbnw")]
+custom_minimum_size = Vector2(32, 12)
+layout_mode = 2
+global_prop_name = "music_vol"
+setting_name = "Mus. Vol"
+description = "Music Volume
+Left - Lower
+Right - Raise"
+
+[node name="save_slot1" parent="list" instance=ExtResource("3_mgjbu")]
+custom_minimum_size = Vector2(32, 12)
+layout_mode = 2
+save_name = "slot1"
+setting_name = "Save Slot 1"
+
+[node name="save_slot2" parent="list" instance=ExtResource("3_mgjbu")]
+custom_minimum_size = Vector2(32, 12)
+layout_mode = 2
+save_name = "slot2"
+setting_name = "Save Slot 2"
+
+[node name="save_slot3" parent="list" instance=ExtResource("3_mgjbu")]
+custom_minimum_size = Vector2(32, 12)
+layout_mode = 2
+save_name = "slot3"
+setting_name = "Save Slot 3"

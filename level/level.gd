@@ -61,6 +61,11 @@ var room:Room = null:set=_set_room
 func _set_room(val:Room):
 	if room:
 		room.enabled = false
+		if queue_save:
+			var save_to_load:SaveData = queue_save
+			queue_save = null
+			Save.load_from_save(save_to_load)
+			
 	room = val
 	if room:
 		room.enabled = true
@@ -74,6 +79,8 @@ func _set_enabled(val:bool):
 		process_mode = Node.PROCESS_MODE_INHERIT
 		#visible = true
 		#position = Vector2.ZERO
+		if room:
+			room.update_music()
 	else:
 		process_mode = Node.PROCESS_MODE_DISABLED
 		#visible = false
@@ -142,6 +149,9 @@ func setup():
 	
 	g.text_box.dialogue_started.connect(_on_text_box_dialogue_started)
 	g.text_box.dialogue_ended.connect(_on_text_box_dialogue_ended)
+	
+## If set, this will be loaded as soon as level becomes enabled
+var queue_save:SaveData = null
 	
 ## Get a list of properties that will be saved/loaded.
 ## Override as required

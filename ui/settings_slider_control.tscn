@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bm0kn6n5sc4h7"]
+
+[ext_resource type="PackedScene" uid="uid://lucct2xnj1i5" path="res://ui/settings_control.tscn" id="1_yw3tn"]
+[ext_resource type="Script" uid="uid://dch0x8u5ycljh" path="res://ui/settings_slider_control.gd" id="2_86ar2"]
+[ext_resource type="PackedScene" uid="uid://csn07jgy34ovm" path="res://ui/bar.tscn" id="3_86ar2"]
+
+[node name="SettingsSliderControl" instance=ExtResource("1_yw3tn")]
+script = ExtResource("2_86ar2")
+global_prop_name = ""
+min_val = 0.0
+max_val = 1.0
+step = 0.1
+
+[node name="name" parent="." index="0"]
+visible = false
+
+[node name="bar" parent="." index="2" instance=ExtResource("3_86ar2")]
+unique_name_in_owner = true
+offset_top = 1.0
+offset_bottom = 1.0

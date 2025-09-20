@@ -7,14 +7,19 @@ const SCREEN_BASE_PATH:String = "res://ui/screens/"
 ## Action to use to exit the screen, if any
 @export var exit_action:String = "start"
 
+## If set, determines what music to play when made current
+@export var music_name:String = ""
+
 ## Whether this Screen is g.current_screen
 var current:bool = false:set=_set_current
 func _set_current(val:bool):
 	current = val
 	if current:
 		process_mode = Node.PROCESS_MODE_INHERIT
+		if music_name and Sound.current_music_name != music_name: Sound.play_music(music_name)
 	else:
 		process_mode = Node.PROCESS_MODE_DISABLED
+		if music_name and Sound.current_music_name == music_name: Sound.stop_music()
 
 func _ready() -> void:
 	#if g.current_screen:
