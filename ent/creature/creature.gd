@@ -80,7 +80,7 @@ func get_sprite_frames() -> SpriteFrames:
 	var frames_path:String = "%s%s_frames.tres" % [base_sprite_path, scene_name]
 	if not ResourceLoader.exists(frames_path):
 		Err.err("Unable to find Creature frames at \"%s\" for Creature %s" % [frames_path, self], 0)
-		return preload("res://res/gfx/ent/enemy/enemy_ghost_frames.tres")
+		return preload("res://res/gfx/ent/enemy/ghost_enemy_frames.tres")
 	return load(frames_path)
 	
 func update_animation():
@@ -96,7 +96,11 @@ func update_animation():
 	if doing_movement or ending_movement:
 		sprite_node.play(anim_name)
 	else:
-		sprite_node.stop()
+		if sprite_node.is_playing():
+			sprite_node.stop()
+		sprite_node.animation = anim_name
+		sprite_node.frame = 0
+		
 
 func _ready() -> void:
 	super()
@@ -108,6 +112,23 @@ func _ready() -> void:
 			static_sprite_node.queue_free()
 			static_sprite_node = null
 	
+
+## Tries to set doing_movement to true
+func try_do_movement() -> bool:
+	if force_tile_move:
+		var move_test:Vector2 = (facing_dir)*g.TS*0.5
+		var res:KinematicCollision2D = move_and_collide(move_test, true)
+		if not res:
+			doing_movement = true
+			return true
+		else:
+			update_animation()
+		doing_movement = false
+		return false
+	else:
+		doing_movement = true
+		return true
+		
 
 func _physics_process(delta: float) -> void:
 	super(delta)

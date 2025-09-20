@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://be50ggqxymg77"]
+
+[ext_resource type="PackedScene" uid="uid://dwjjnwif5grwh" path="res://battle/combatant/enemy_combatant.tscn" id="1_7uwrx"]
+
+[node name="EnemyImpCombatant" instance=ExtResource("1_7uwrx")]
+combatant_name = "Imp"
+base_accuracy = 0.0

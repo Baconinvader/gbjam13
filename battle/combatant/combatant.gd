@@ -3,33 +3,33 @@ extends Node
 class_name Combatant
 
 const COMBATANT_BASE_PATH:String = "res://battle/combatant/"
-const COMBATANT_ICON_BASE_PATH:String = "res://res/gfx/ent/enemy/battle_icons/"
+@export var combatant_icon_base_path:String = "res://res/gfx/ent/enemy/battle_icons/"
 
 @export var combatant_name:String = "Combatant"
 
-## If set, overrides the default icon taken from res/gfx/card/icons
+## If set, overrides the default icon
 @export var icon_override:Texture2D=null:set=_set_icon_override
 func _set_icon_override(val:Texture2D):
 	icon_override = val
 	if icon_override:
 		icon = icon_override
 	else:
-		icon = get_default_icon()
-var icon:Texture2D
+		icon = get_default_icon() if is_node_ready() else icon
+var icon:Texture2D = null
 
 ## Get the default icon for a card at the icons path
 func get_default_icon() -> Texture2D:
-	var card_scene_path_name:String = scene_file_path
-	var card_scene_file_name:String = card_scene_path_name.get_file()
-	var card_scene_name:String = card_scene_file_name.get_basename()
+	var scene_path_name:String = scene_file_path
+	var scene_file_name:String = scene_path_name.get_file()
+	var scene_name:String = scene_file_name.get_basename()
 	
-	var icon_path:String = "%s%s_icon.tres" % [COMBATANT_ICON_BASE_PATH, card_scene_name]
+	var icon_path:String = "%s%s.tres" % [combatant_icon_base_path, scene_name]
 	if not ResourceLoader.exists(icon_path):
-		Err.warn("No Card icon found with resource path %s, defaulting to fallback" % icon_path, 0)
+		Err.warn("No Combatant icon found with resource path %s, defaulting to fallback" % icon_path, 0)
 		icon_path = "res://res/gfx/card/icons/fallback_icon.tres"
 		
-	var card_icon:Texture2D = load(icon_path)
-	return card_icon
+	var combatant_icon:Texture2D = load(icon_path)
+	return combatant_icon
 
 
 @export_range(0,20,1.0) var max_health:float = 2.0:set=_set_max_health
@@ -73,6 +73,7 @@ func _get_accuracy() -> float:
 var old_owner:Node = null
 func _ready() -> void:
 	icon_override = icon_override
+	print(combatant_name,": ",icon)
 	if old_owner:
 		Err.warn("Combatant %s already had old_owner: %s" % [self, old_owner])
 	old_owner = get_parent()
@@ -374,7 +375,7 @@ signal info_updated()
 static func create_from_name(combatant_name:String) -> Combatant:
 	var combatant_path:String = "%s%s.tscn" % [COMBATANT_BASE_PATH, combatant_name]
 	if not ResourceLoader.exists(combatant_path):
-		Err.err("No Combatant found with scene path %s" % combatant_path)
+		Err.err("No Combatant found with scene path %s" % combatant_path, 0)
 		
 	var combatant_scene:PackedScene = load(combatant_path)
 	

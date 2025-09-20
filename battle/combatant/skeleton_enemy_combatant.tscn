@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://1reifoqcsiaa"]
+
+[ext_resource type="PackedScene" uid="uid://dwjjnwif5grwh" path="res://battle/combatant/enemy_combatant.tscn" id="1_afmq3"]
+
+[node name="EnemySkeletonCombatant" instance=ExtResource("1_afmq3")]
+combatant_name = "Skeleton"
+base_accuracy = 0.0

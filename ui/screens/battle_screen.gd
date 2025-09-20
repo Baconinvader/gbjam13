@@ -198,8 +198,12 @@ func _on_drawn_card_use_cancelled(card:Card):
 	
 
 
-func _on_battle_manager_combatant_added(_combatant: Combatant) -> void:
-	update_enemy_combatant_view()
+func _on_battle_manager_combatant_added(combatant: Combatant) -> void:
+	if combatant.is_node_ready():
+		update_enemy_combatant_view()
+	else:
+		# So combatant becomes ready
+		update_enemy_combatant_view.call_deferred()
 
 func _on_battle_manager_combatant_removed(_combatant: Combatant) -> void:
 	update_enemy_combatant_view()

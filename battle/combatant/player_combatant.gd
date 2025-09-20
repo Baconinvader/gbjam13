@@ -37,7 +37,8 @@ var experience:float = 0.0
 func change_experience(amount:float):
 	experience += amount
 	
-	
+func get_default_icon() -> Texture2D:
+	return null
 
 func _ready() -> void:
 	super()

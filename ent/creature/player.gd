@@ -30,19 +30,19 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_pressed("up"):
 			facing_dir = Vector2.UP
 			if (not doing_movement or facing_dir_i == Vector2i.UP):
-				doing_movement = true
+				try_do_movement()
 		elif Input.is_action_pressed("down"):
 			facing_dir = Vector2.DOWN
 			if (not doing_movement or facing_dir_i == Vector2i.DOWN):
-				doing_movement = true
+				try_do_movement()
 		elif Input.is_action_pressed("left"):
 			facing_dir = Vector2.LEFT
 			if (not doing_movement or facing_dir_i == Vector2i.LEFT):
-				doing_movement = true
+				try_do_movement()
 		elif Input.is_action_pressed("right"):
 			facing_dir = Vector2.RIGHT
 			if (not doing_movement or facing_dir_i == Vector2i.RIGHT):
-				doing_movement = true
+				try_do_movement()
 		else:
 			doing_movement = false
 		

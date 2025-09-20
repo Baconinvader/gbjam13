@@ -15,11 +15,12 @@ text = "player"
 
 [node name="luck_bar" parent="." index="3" instance=ExtResource("3_7d2ly")]
 unique_name_in_owner = true
-offset_top = 8.0
-offset_bottom = 8.0
+offset_top = 24.0
+offset_bottom = 24.0
+show_val = true
+show_max_val = true
 
 [node name="health_bar" parent="." index="5"]
-offset_left = 0.0
-offset_top = 0.0
+offset_top = 8.0
 offset_right = 0.0
-offset_bottom = 0.0
+offset_bottom = 8.0

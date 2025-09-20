@@ -18,14 +18,14 @@ exit_action = ""
 [node name="battle_manager" parent="." index="0" instance=ExtResource("5_o1t0g")]
 unique_name_in_owner = true
 
-[node name="deck" parent="." index="2" instance=ExtResource("3_082eu")]
+[node name="deck" parent="." index="3" instance=ExtResource("3_082eu")]
 unique_name_in_owner = true
 offset_left = 2.0
 offset_top = 94.0
-offset_right = 2.0
-offset_bottom = 94.0
+offset_right = 34.0
+offset_bottom = 142.0
 
-[node name="drawn_card_list" parent="." index="3" instance=ExtResource("4_o1t0g")]
+[node name="drawn_card_list" parent="." index="4" instance=ExtResource("4_o1t0g")]
 unique_name_in_owner = true
 layout_mode = 1
 anchor_left = 0.35
@@ -38,14 +38,14 @@ offset_right = 14.0
 offset_bottom = -27.968
 allow_selection = false
 
-[node name="text_box" parent="." index="4" instance=ExtResource("6_55v3w")]
+[node name="text_box" parent="." index="5" instance=ExtResource("6_55v3w")]
 unique_name_in_owner = true
 offset = Vector2(52, 0)
 transform = Transform2D(1, 0, 0, 1, 52, 0)
 hide_on_no_line = false
 can_have_focus = false
 
-[node name="card_info" parent="." index="5" instance=ExtResource("6_5lvm0")]
+[node name="card_info" parent="." index="6" instance=ExtResource("6_5lvm0")]
 unique_name_in_owner = true
 visible = false
 offset_left = 93.0
@@ -53,7 +53,7 @@ offset_top = 52.0
 offset_right = 157.0
 offset_bottom = 100.0
 
-[node name="combatant_views" type="Control" parent="." index="6"]
+[node name="combatant_views" type="Control" parent="." index="7"]
 unique_name_in_owner = true
 anchors_preset = 0
 offset_left = 93.0
@@ -73,7 +73,7 @@ offset_top = -1.0
 offset_right = 65.0
 offset_bottom = 47.0
 
-[node name="luck_game_base" type="Control" parent="." index="7"]
+[node name="luck_game_base" type="Control" parent="." index="8"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15

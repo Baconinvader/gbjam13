@@ -7,8 +7,19 @@ const ENEMY_BASE_PATH:String = "res://ent/creature/enemy/"
 ## Set to enable visual navigation debugging
 const DEBUG_NAV:bool = false
 
-## Used to create Combatant node at start of battle
-@export var combatant_name:String = "enemy_combatant"
+## Used to create Combatant node at start of battle.
+## If not set, use scene path name
+@export var combatant_name_override:String = ""
+var combatant_name:String:get=_get_combatant_name
+func _get_combatant_name() -> String:
+	if combatant_name_override:
+		return combatant_name_override
+		
+	var scene_path_name:String = scene_file_path
+	var scene_file_name:String = scene_path_name.get_file()
+	var scene_name:String = scene_file_name.get_basename()+"_combatant"
+	return scene_name
+
 var combatant:Combatant:set=_set_combatant
 func _set_combatant(val:Combatant):
 	combatant = val
@@ -241,7 +252,7 @@ func _on_act_timer_timeout() -> void:
 ## Do next move/attack/whatever action
 func do_action():
 	if doing_action:
-		Err.warn("Enemy %s attempted to do action while already doing action")
+		Err.warn("Enemy %s attempted to do action while already doing action" % self, 0)
 		return
 	
 	if not can_see_target():

@@ -8,13 +8,13 @@
 [node name="ShopScreen" instance=ExtResource("1_ae3wv")]
 script = ExtResource("2_eeqgk")
 
-[node name="money" parent="." index="1" instance=ExtResource("2_yv2q4")]
+[node name="money" parent="." index="2" instance=ExtResource("2_yv2q4")]
 offset_left = 2.0
 offset_top = 2.0
 offset_right = 2.0
 offset_bottom = 2.0
 
-[node name="card_list" parent="." index="2" instance=ExtResource("4_2vnls")]
+[node name="card_list" parent="." index="3" instance=ExtResource("4_2vnls")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
