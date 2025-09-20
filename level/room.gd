@@ -56,6 +56,9 @@ func _set_rng_seed(val:int):
 ## If rng_seed != -1, random number generator used for this Room
 var rng:RandomNumberGenerator = null
 
+var player_spawn_pos:Vector2:
+	get: return %player_spawn_marker.position if %player_spawn_marker else Vector2(3,3)*g.TS
+
 ## Get all Entity objects in room
 var entities:Array[Entity]:get=_get_entities
 func _get_entities() -> Array[Entity]:

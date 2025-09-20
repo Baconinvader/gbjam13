@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://bji7jdyo8twgt"]
+
+[ext_resource type="Script" uid="uid://hs3rkiqrtsmh" path="res://ui/player_hud.gd" id="1_n0n2g"]
+[ext_resource type="PackedScene" uid="uid://b85ig4mfvu5w4" path="res://ui/hud_player_combatant_view.tscn" id="2_n0n2g"]
+[ext_resource type="PackedScene" uid="uid://rn35grar76et" path="res://ui/money_bar.tscn" id="3_7pawb"]
+
+[node name="PlayerHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n0n2g")
+
+[node name="background" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="combatant" parent="." instance=ExtResource("2_n0n2g")]
+unique_name_in_owner = true
+
+[node name="money" parent="." instance=ExtResource("3_7pawb")]
+unique_name_in_owner = true

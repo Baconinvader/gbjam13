@@ -39,9 +39,12 @@ func _set_max_health(val:float):
 
 var health:float = max_health:set=_set_health
 func _set_health(val:float):
+	var old_val:float = health
 	health = val
 	if health <= 0.0:
 		die()
+## Emitted whenever health value set
+signal health_set(old_health:float)
 
 ## Added to damage
 @export_range(0,10,1.0) var base_damage:float = 1.0

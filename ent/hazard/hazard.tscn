@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://chlyqbae6bxud"]
+
+[ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_wem6u"]
+[ext_resource type="Script" uid="uid://b76o5dgg0ba4n" path="res://hazard.gd" id="2_lnka4"]
+
+[node name="Hazard" instance=ExtResource("1_wem6u")]
+script = ExtResource("2_lnka4")
+damage = 1.0
+luck_decrease = 1.0
+destroy_on_apply = true
+solid = false

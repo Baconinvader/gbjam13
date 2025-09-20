@@ -98,6 +98,7 @@ func _ready() -> void:
 		return
 		
 	setup()
+
 		
 ## Create all rooms and their connections
 func create_rooms():

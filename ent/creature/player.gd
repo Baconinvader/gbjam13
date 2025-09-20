@@ -60,6 +60,8 @@ func _input(ev: InputEvent) -> void:
 	if ev.is_action_pressed("start"):
 		var pause_screen:PauseScreen = Screen.create_from_name("pause_screen")
 		pause_screen.start()
+	elif not g.battle_manager and ev.is_action_pressed("debug"):
+		die()
 		
 func _ready() -> void:
 	super()

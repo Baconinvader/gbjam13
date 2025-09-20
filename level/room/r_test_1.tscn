@@ -1,16 +1,22 @@
-[gd_scene load_steps=7 format=4 uid="uid://08yfsg0hhbaf"]
+[gd_scene load_steps=10 format=4 uid="uid://08yfsg0hhbaf"]
 
 [ext_resource type="PackedScene" uid="uid://c4xcq8a5fqeur" path="res://level/room.tscn" id="1_6a78d"]
 [ext_resource type="PackedScene" uid="uid://lo7mq53mxjsg" path="res://ent/creature/enemy/ghost_enemy.tscn" id="2_lwpdw"]
 [ext_resource type="PackedScene" uid="uid://ehwd0g5p1w65" path="res://ent/creature/enemy/hellfly_enemy.tscn" id="3_sec05"]
 [ext_resource type="PackedScene" uid="uid://dh14oblhgn025" path="res://ent/creature/enemy/imp_enemy.tscn" id="4_jk35e"]
 [ext_resource type="PackedScene" uid="uid://bmk4csmh5kqhr" path="res://ent/creature/enemy/skeleton_enemy.tscn" id="5_dup66"]
+[ext_resource type="PackedScene" uid="uid://ceuksiilpibcl" path="res://ent/sign_entity.tscn" id="7_lwpdw"]
 [ext_resource type="PackedScene" uid="uid://btxky6w4ek32w" path="res://ent/creature/enemy/zombie_enemy.tscn" id="7_m7848"]
+[ext_resource type="Resource" uid="uid://bb71mc36cfs5p" path="res://dlg/dlg_test.dialogue" id="8_sec05"]
+[ext_resource type="PackedScene" uid="uid://b5dlsrghvi4d7" path="res://ent/hazard/ladder_hazard.tscn" id="9_jk35e"]
 
 [node name="RTest1" instance=ExtResource("1_6a78d")]
 
+[node name="tiles_floor" parent="tiles" index="0"]
+tile_map_data = PackedByteArray("AAAAAAAAAAAFAAwAAAABAAEAAAAFAAwAAAABAAIAAAAFAAwAAAACAAIAAAAFAAwAAAACAAMAAAAFAAwAAAAJAAgAAAAFAAwAAAAJAAcAAAAFAAwAAAAJAAYAAAAFAAwAAAAJAAUAAAAFAAwAAAAJAAQAAAAFAAwAAAAJAAMAAAAFAAwAAAAJAAIAAAAFAAwAAAAJAAEAAAAFAAwAAAAJAAAAAAAFAAwAAAAIAAgAAAAFAAwAAAAIAAcAAAAFAAwAAAAIAAYAAAAFAAwAAAAIAAUAAAAFAAwAAAAIAAQAAAAFAAwAAAAIAAMAAAAFAAwAAAAIAAIAAAAFAAwAAAAIAAEAAAAFAAwAAAAIAAAAAAAFAAwAAAAHAAgAAAAFAAwAAAAHAAcAAAAFAAwAAAAHAAYAAAAFAAwAAAAHAAUAAAAFAAwAAAAHAAQAAAAFAAwAAAAHAAMAAAAFAAwAAAAHAAIAAAAFAAwAAAAHAAEAAAAFAAwAAAAHAAAAAAAFAAwAAAAGAAgAAAAFAAwAAAAGAAcAAAAFAAwAAAAGAAYAAAAFAAwAAAAGAAUAAAAFAAwAAAAGAAQAAAAFAAwAAAAGAAMAAAAFAAwAAAAGAAIAAAAFAAwAAAAGAAEAAAAFAAwAAAAGAAAAAAAFAAwAAAAFAAgAAAAFAAwAAAAFAAcAAAAFAAwAAAAFAAYAAAAFAAwAAAAFAAUAAAAFAAwAAAAFAAQAAAAFAAwAAAAFAAMAAAAFAAwAAAAFAAIAAAAFAAwAAAAFAAEAAAAFAAwAAAAFAAAAAAAFAAwAAAAEAAgAAAAFAAwAAAAEAAcAAAAFAAwAAAAEAAYAAAAFAAwAAAAEAAUAAAAFAAwAAAAEAAQAAAAFAAwAAAAEAAMAAAAFAAwAAAAEAAIAAAAFAAwAAAAEAAEAAAAFAAwAAAAEAAAAAAAFAAwAAAADAAgAAAAFAAwAAAADAAcAAAAFAAwAAAADAAYAAAAFAAwAAAADAAUAAAAFAAwAAAADAAQAAAAFAAwAAAADAAMAAAAFAAwAAAADAAIAAAAFAAwAAAADAAEAAAAFAAwAAAADAAAAAAAFAAwAAAACAAgAAAAFAAwAAAACAAcAAAAFAAwAAAACAAYAAAAFAAwAAAACAAUAAAAFAAwAAAACAAQAAAAFAAwAAAACAAEAAAAFAAwAAAACAAAAAAAFAAwAAAABAAgAAAAFAAwAAAABAAcAAAAFAAwAAAABAAYAAAAFAAwAAAABAAUAAAAFAAwAAAABAAQAAAAFAAwAAAABAAMAAAAFAAwAAAABAAAAAAAFAAwAAAAAAAgAAAAFAAwAAAAAAAcAAAAFAAwAAAAAAAYAAAAFAAwAAAAAAAUAAAAFAAwAAAAAAAQAAAAFAAwAAAAAAAMAAAAFAAwAAAAAAAIAAAAFAAwAAAAAAAEAAAAFAAwAAAA=")
+
 [node name="tiles" parent="tiles" index="1"]
-tile_map_data = PackedByteArray("AAAJAAAAAAAFAAYAAAAIAAAAAAAEAAgAAAAHAAAAAAAEAAgAAAAGAAAAAAADAAgAAAADAAAAAAAFAAYAAAACAAAAAAAEAAYAAAAJAAgAAAAFAAgAAAAJAAcAAAAFAAcAAAAJAAYAAAADAAcAAAAJAAIAAAAFAAgAAAAJAAEAAAAFAAcAAAAAAAgAAAADAAgAAAABAAgAAAAEAAgAAAACAAgAAAAEAAgAAAADAAgAAAAFAAYAAAAGAAgAAAAEAAgAAAAHAAgAAAAEAAYAAAAIAAgAAAAEAAYAAAAAAAIAAAAFAAgAAAAAAAYAAAAFAAcAAAAAAAcAAAADAAcAAAAAAAEAAAAFAAcAAAAAAAAAAAADAAYAAAABAAAAAAAEAAgAAAA=")
+tile_map_data = PackedByteArray("AAAJAAUAAAADAAcAAAAAAAUAAAADAAYAAAAHAAUAAAABAAYAAAAGAAUAAAABAAYAAAAIAAUAAAABAAYAAAAHAAQAAAABAAQAAAAGAAQAAAABAAQAAAABAAQAAAABAAQAAAADAAQAAAABAAQAAAAEAAQAAAABAAQAAAAFAAQAAAABAAQAAAAIAAQAAAABAAQAAAAJAAQAAAABAAQAAAACAAQAAAABAAQAAAAAAAQAAAABAAQAAAABAAUAAAABAAYAAAACAAUAAAABAAYAAAADAAUAAAABAAYAAAAEAAUAAAABAAYAAAAFAAUAAAABAAYAAAA=")
 
 [node name="GhostEnemy" parent="entities" index="4" instance=ExtResource("2_lwpdw")]
 position = Vector2(16, 128)
@@ -26,6 +32,28 @@ position = Vector2(64, 128)
 
 [node name="ZombieEnemy" parent="entities" index="8" instance=ExtResource("7_m7848")]
 position = Vector2(40, 128)
+
+[node name="sign1" parent="entities" index="9" instance=ExtResource("7_lwpdw")]
+position = Vector2(88, 8)
+interact_text = ""
+interact_dlg_resource = ExtResource("8_sec05")
+
+[node name="sign2" parent="entities" index="10" instance=ExtResource("7_lwpdw")]
+position = Vector2(120, 8)
+interact_text = "Sign2"
+
+[node name="sign3" parent="entities" index="11" instance=ExtResource("7_lwpdw")]
+position = Vector2(152, 8)
+interact_text = "Sign3"
+
+[node name="LadderHazard" parent="entities" index="12" instance=ExtResource("9_jk35e")]
+position = Vector2(88, 40)
+
+[node name="LadderHazard2" parent="entities" index="13" instance=ExtResource("9_jk35e")]
+position = Vector2(120, 40)
+
+[node name="LadderHazard3" parent="entities" index="14" instance=ExtResource("9_jk35e")]
+position = Vector2(136, 56)
 
 [node name="test_door_spawn" type="Marker2D" parent="misc" index="0"]
 position = Vector2(72, 88)

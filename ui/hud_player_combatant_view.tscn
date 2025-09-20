@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://b85ig4mfvu5w4"]
+
+[ext_resource type="PackedScene" uid="uid://87hmwhj67jqm" path="res://ui/battle/player_combatant_view.tscn" id="1_x0i18"]
+
+[node name="PlayerCombatantView" instance=ExtResource("1_x0i18")]
+
+[node name="icon" parent="." index="1"]
+visible = false
+
+[node name="name" parent="." index="2"]
+visible = false
+
+[node name="luck_bar" parent="." index="3"]
+offset_left = 80.0
+offset_top = 0.0
+offset_right = 80.0
+offset_bottom = 0.0
+show_bar = false
+
+[node name="health_bar" parent="." index="5"]
+offset_left = 40.0
+offset_top = 0.0
+offset_right = 40.0
+offset_bottom = 0.0
+show_bar = false

@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://b2t86eaqlwqex"]
+[gd_scene load_steps=5 format=3 uid="uid://b2t86eaqlwqex"]
 
 [ext_resource type="Script" uid="uid://daw6og0ajkwd5" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dk45pxn2u3m55" path="res://ui/main_text_box.tscn" id="2_1bvp3"]
 [ext_resource type="Material" uid="uid://cjucmvb7ak5e1" path="res://res/post_process.tres" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bji7jdyo8twgt" path="res://ui/player_hud.tscn" id="3_1bvp3"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_0xm2m")
@@ -17,6 +18,11 @@ script = ExtResource("1_0xm2m")
 
 [node name="main_text_box" parent="ui" instance=ExtResource("2_1bvp3")]
 unique_name_in_owner = true
+
+[node name="player_hud" parent="ui" instance=ExtResource("3_1bvp3")]
+unique_name_in_owner = true
+offset_bottom = 0.0
+grow_vertical = 1
 
 [node name="post_process" type="CanvasLayer" parent="."]
 layer = 2

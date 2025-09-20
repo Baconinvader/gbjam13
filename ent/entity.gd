@@ -37,6 +37,10 @@ func _set_interactable(val:bool):
 		interact_trigger.queue_free()
 		interact_trigger = null
 		
+## If set, text that is displayed when interaction occurs
+@export_multiline var interact_text:String = ""
+@export var interact_dlg_resource:DialogueResource = null
+		
 ## Trigger used for player interaction, created when interactable set
 var interact_trigger:InteractTrigger = null
 
@@ -488,6 +492,8 @@ var interaction_count:int = 0
 ## Update as required
 func interact():
 	interaction_count += 1
+	if interact_text or interact_dlg_resource:
+		Dlg.queue_text(interact_text if interact_text else interact_dlg_resource)
 	
 ## Damage this Entity and set it's damage source
 ## Returns the actual amount of damage done after damage model/defense applied

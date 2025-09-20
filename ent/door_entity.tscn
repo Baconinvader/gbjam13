@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_lksad"]
 [ext_resource type="Script" uid="uid://drqphogjmcxgm" path="res://ent/door_entity.gd" id="2_tiscv"]
-[ext_resource type="Texture2D" uid="uid://bf77k2c48rq5u" path="res://res/gfx/ent/door/lock.tres" id="3_iw615"]
+[ext_resource type="Texture2D" uid="uid://bf77k2c48rq5u" path="res://res/gfx/ent/door/lock_orange.tres" id="3_iw615"]
 
 [node name="DoorEntity" instance=ExtResource("1_lksad")]
 script = ExtResource("2_tiscv")

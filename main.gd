@@ -14,6 +14,7 @@ var old_window_size:Vector2 = DisplayServer.window_get_size()
 @onready var default_window_size:Vector2 = Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height")) #DisplayServer.window_get_size()
 
 @onready var text_box:TextBox = %main_text_box
+@onready var player_hud:PlayerHUD = %player_hud
 
 func _ready():
 	g.main = self
@@ -27,33 +28,55 @@ func _ready():
 	
 	get_window().size = Vector2i(g.WW * g.START_WINDOW_SCALE, g.WH * g.START_WINDOW_SCALE)
 
-	create_player()
-	create_or_update_level()
 	
 	
+	g.reset.connect(_on_reset)
+	g.reset.emit()
 	
 	#text_box.start(load("res://dlg/dlg_test.dialogue"), "start")
+	
+func _on_reset():
+	
+	var old_process_locks:int
+	var had_level:bool = false
+	if g.level:
+		take_player()
+		old_process_locks = g.level.process_locks
+		delete_level()
+		
+	create_or_update_player()
+	create_or_update_level()
+	if had_level:
+		g.level.process_locks = old_process_locks
 	
 # Used to reparent the player to stop it from being freed
 func take_player():
 	if g.player.get_parent():
+		g.player.owner = $player_temp
 		g.player.reparent($player_temp)
 	else:
 		$player_temp.add_child(g.player)
 	g.player.facing_dir = g.player.facing_dir
 	
-func create_player() -> Player:
-	var player:Player = load("res://ent/creature/player.tscn").instantiate()
-	g.player = player
+func create_or_update_player():
+	if not g.player:
+		var player:Player = load("res://ent/creature/player.tscn").instantiate()
+		g.player = player
 	
 	create_or_update_level()
 	g.room.add_entity(g.player)
 	
-	g.player.position = Vector2(3,3)*g.TS
+	g.player.position = g.room.player_spawn_pos
 	g.player.tile_pos = g.player.tile_pos
-	return player
+	return g.player
+	
+func delete_level():
+	if g.level:
+		g.level.free()
+		g.level = null
 	
 func create_level() -> Level:
+		
 	var level:Level = load("res://level/level.tscn").instantiate()
 	game_node.add_child(level) # Calls Level.setup
 	game_node.move_child(level, 0)

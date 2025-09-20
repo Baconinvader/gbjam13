@@ -97,6 +97,11 @@ func _ready() -> void:
 
 	mutation_cooldown.timeout.connect(_on_mutation_cooldown_timeout)
 	add_child(mutation_cooldown)
+	
+	g.reset.connect(_on_reset)
+	
+func _on_reset():
+	resource = null
 
 
 func _process(_delta: float) -> void:

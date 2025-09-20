@@ -5,16 +5,13 @@ remove prof
 
 
 room.start fix
-wall vibrate fix
 card effects
-status effects
 environment
-cards
+more cards
 sound/music
 items?
 saving
 settings
 player death/reset (inc. inventory reset)
 tutorial
-enemies
-deck manage
+more enemies

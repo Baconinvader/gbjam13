@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5dlsrghvi4d7"]
+
+[ext_resource type="PackedScene" uid="uid://chlyqbae6bxud" path="res://ent/hazard/hazard.tscn" id="1_886o6"]
+[ext_resource type="Texture2D" uid="uid://dal5saoe0q7ad" path="res://res/gfx/ent/hazard/ladder_purple.tres" id="2_6nodh"]
+
+[node name="LadderHazard" instance=ExtResource("1_886o6")]
+damage = 1.45519e-11
+luck_decrease = 3.0
+
+[node name="static_sprite" parent="." index="0"]
+texture = ExtResource("2_6nodh")
+
+[node name="col" parent="." index="2"]
+disabled = true

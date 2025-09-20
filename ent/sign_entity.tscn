@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://ceuksiilpibcl"]
+
+[ext_resource type="Script" uid="uid://cfla4shf4ogjc" path="res://ent/entity.gd" id="1_14eu3"]
+[ext_resource type="Texture2D" uid="uid://cgiw7cr85cviv" path="res://res/gfx/ent/sign.tres" id="2_14eu3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14eu3"]
+size = Vector2(16, 16)
+
+[node name="Sign" type="CharacterBody2D"]
+script = ExtResource("1_14eu3")
+interactable = true
+interact_text = "SIGN TEXT"
+show_drop_shadow = false
+
+[node name="static_sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_14eu3")
+
+[node name="sprite" type="AnimatedSprite2D" parent="."]
+
+[node name="col" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_14eu3")
+
+[node name="tile_marker" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-8, -8)
+gizmo_extents = 32.0
+
+[connection signal="added_to_room" from="." to="." method="_on_added_to_room"]

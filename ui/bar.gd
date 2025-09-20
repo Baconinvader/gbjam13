@@ -61,6 +61,13 @@ var last_max_val:float = -1.0
 @export var max_update_ticks:int = 1
 var update_ticks:int = 0
 
+func _ready():
+	if global_node and not obj:
+		update_global_node.call_deferred()
+		
+func update_global_node():
+	global_node = global_node
+
 func _physics_process(_delta: float) -> void:
 	if update_ticks:
 		update_ticks -= 1

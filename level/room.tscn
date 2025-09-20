@@ -80,6 +80,10 @@ unique_name_in_owner = true
 [node name="misc" type="Node2D" parent="."]
 unique_name_in_owner = true
 
+[node name="player_spawn_marker" type="Marker2D" parent="misc"]
+unique_name_in_owner = true
+position = Vector2(80, 40)
+
 [node name="dbg" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0

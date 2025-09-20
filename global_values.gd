@@ -5,7 +5,7 @@ class_name G
 var player:Player = null
 var player_combatant:get=_get_player_combatant
 func _get_player_combatant() -> PlayerCombatant:
-	return player.combatant
+	return player.combatant if player else null
 ## Global currency symbol
 const CUR:String = "$"
 
