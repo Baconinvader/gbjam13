@@ -131,6 +131,7 @@ func try_do_movement() -> bool:
 		
 
 func _physics_process(delta: float) -> void:
+	delta = minf(delta, 0.5)
 	super(delta)
 	var vel:Vector2 = Vector2.ZERO
 	if doing_movement:

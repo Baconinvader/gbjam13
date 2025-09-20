@@ -428,14 +428,19 @@ func next_to(entity:Entity) -> Vector2i:
 ## Whether this entity can move to certain tile
 ## If ignore set, blocking Entities in the ignore list won't be factored in
 func can_move_to(move_to_pos:Vector2i, ignore:Array[Entity]=[]) -> bool:
-	var tile_props:TileProps
-	for layer:TileProps.TileType in [TileProps.TileType.WALL, TileProps.TileType.AIR, TileProps.TileType.FLOOR]:
-		tile_props = room.get_tile_props(move_to_pos, layer)
+	#var tile_props:TileProps
+	#for layer:TileProps.TileType in [TileProps.TileType.WALL, TileProps.TileType.AIR, TileProps.TileType.FLOOR]:
+	#	tile_props = room.get_tile_props(move_to_pos, layer)
 
-
-	var move_to_entity:Entity = g.room.get_entity_at(move_to_pos, ignore)
-	if move_to_entity and move_to_entity.solid:
+	var ptd:PerTileData = g.room.get_per_tile_data(move_to_pos)
+	if not ptd:
 		return false
+	if not ptd.can_entity_pass(self):
+		return false
+
+	#var move_to_entity:Entity = g.room.get_entity_at(move_to_pos, ignore)
+	#if move_to_entity and move_to_entity.solid:
+	#	return false
 		
 	return true
 		

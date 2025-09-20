@@ -73,7 +73,8 @@ func die(cause:Object=null):
 
 func finish_die():
 	g.player_died.emit()
-	g.reset.emit()
+	var gameover_screen:GameoverScreen = Screen.create_from_name("gameover_screen")
+	gameover_screen.start()
 	
 func _on_reset():
 	# Reset level

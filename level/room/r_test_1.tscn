@@ -20,18 +20,23 @@ tile_map_data = PackedByteArray("AAAJAAUAAAADAAcAAAAAAAUAAAADAAYAAAAHAAUAAAABAAY
 
 [node name="GhostEnemy" parent="entities" index="4" instance=ExtResource("2_lwpdw")]
 position = Vector2(16, 128)
+move_cooldown = 0.0
 
 [node name="HellflyEnemy" parent="entities" index="5" instance=ExtResource("3_sec05")]
 position = Vector2(88, 128)
+move_cooldown = 0.0
 
 [node name="ImpEnemy" parent="entities" index="6" instance=ExtResource("4_jk35e")]
 position = Vector2(112, 128)
+move_cooldown = 0.0
 
 [node name="SkeletonEnemy" parent="entities" index="7" instance=ExtResource("5_dup66")]
 position = Vector2(64, 128)
+move_cooldown = 0.0
 
 [node name="ZombieEnemy" parent="entities" index="8" instance=ExtResource("7_m7848")]
 position = Vector2(40, 128)
+move_cooldown = 0.0
 
 [node name="sign1" parent="entities" index="9" instance=ExtResource("7_lwpdw")]
 position = Vector2(88, 8)

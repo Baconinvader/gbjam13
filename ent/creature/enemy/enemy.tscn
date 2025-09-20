@@ -8,7 +8,7 @@
 [node name="Enemy" instance=ExtResource("1_4i1om")]
 script = ExtResource("2_u2epq")
 combatant_name_override = ""
-move_cooldown = 0.0
+move_cooldown = 0.5
 max_range_tiles = 10.0
 do_chase_target = true
 only_chase_on_see = true
@@ -23,6 +23,8 @@ unique_name_in_owner = true
 one_shot = true
 
 [node name="nav" type="NavigationAgent2D" parent="." index="5"]
+path_max_distance = 128.0
+debug_enabled = true
 
 [node name="nav_target_sprite" type="Sprite2D" parent="." index="6"]
 visible = false

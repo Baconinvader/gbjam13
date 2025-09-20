@@ -57,9 +57,17 @@ var has_space:bool:get=_get_has_space
 func _get_has_space() -> bool:
 	if solid:
 		return false
+	#for ent:Entity in room.entities:
+	#	if ent.solid:
+	#		if ent.current_tile_pos == self.tile_pos:
+	#			return false
+	#		if ent is Creature: # TODO optimise
+	#			if tile_pos == ent.moving_tile_pos:
+	#				return false
 	for ent:Entity in entities:
 		if ent.solid:
 			return false
+	
 	return true
 
 var floor:PerTileLayerData:get=_get_floor

@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjkb720uuikb4"]
+
+[ext_resource type="PackedScene" uid="uid://cs325ktusplbh" path="res://ui/screens/screen.tscn" id="1_yehas"]
+[ext_resource type="Script" uid="uid://ccbfodbmih8vn" path="res://ui/screens/gameover_screen.gd" id="2_yehas"]
+
+[node name="GameoverScreen" instance=ExtResource("1_yehas")]
+script = ExtResource("2_yehas")
+exit_action = ""
+
+[node name="background_texture" parent="." index="0"]
+visible = true
+
+[node name="gameover_text" type="Label" parent="." index="3"]
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 144.0
+text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button_prompt" type="Label" parent="." index="4"]
+layout_mode = 0
+offset_top = 96.0
+offset_right = 160.0
+offset_bottom = 144.0
+text = "PRESS START
+"
+horizontal_alignment = 1
+vertical_alignment = 1

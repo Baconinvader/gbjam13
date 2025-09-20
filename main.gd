@@ -28,10 +28,17 @@ func _ready():
 	
 	get_window().size = Vector2i(g.WW * g.START_WINDOW_SCALE, g.WH * g.START_WINDOW_SCALE)
 
-	
+	var player:Player = load("res://ent/creature/player.tscn").instantiate()
+	g.player = player
+	take_player() # So it's ready
 	
 	g.reset.connect(_on_reset)
-	g.reset.emit()
+	
+	
+	
+	var start_screen:StartScreen = Screen.create_from_name("start_screen")
+	start_screen.start()
+	
 	
 	#text_box.start(load("res://dlg/dlg_test.dialogue"), "start")
 	
@@ -44,7 +51,7 @@ func _on_reset():
 		old_process_locks = g.level.process_locks
 		delete_level()
 		
-	create_or_update_player()
+	update_player()
 	create_or_update_level()
 	if had_level:
 		g.level.process_locks = old_process_locks
@@ -58,11 +65,7 @@ func take_player():
 		$player_temp.add_child(g.player)
 	g.player.facing_dir = g.player.facing_dir
 	
-func create_or_update_player():
-	if not g.player:
-		var player:Player = load("res://ent/creature/player.tscn").instantiate()
-		g.player = player
-	
+func update_player():
 	create_or_update_level()
 	g.room.add_entity(g.player)
 	

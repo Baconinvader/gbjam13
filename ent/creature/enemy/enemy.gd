@@ -182,7 +182,8 @@ func update_player_action():
 	update_chasing_target()
 	
 func _on_collision_res(res:KinematicCollision2D):
-	super(res)
+	#super(res)
+	ending_movement = false
 	if res.get_collider() == g.player:
 		do_attack_behaviour()
 	
@@ -210,13 +211,13 @@ func update_target_position():
 		if absi(target_diff.x) < absi(target_diff.y):
 			var target_pos_hor:Vector2i = target.moving_tile_pos + (Vector2i(target_diff.x/absi(target_diff.x), 0) if target_diff.x else Vector2i.ZERO)
 			var target_pos_hor_ptd:PerTileData = room.get_per_tile_data(target_pos_hor)
-			if target_pos_hor_ptd and not target_pos_hor_ptd.c_solid_layer:
+			if target_pos_hor_ptd and target_pos_hor_ptd.can_entity_pass(self):# not target_pos_hor_ptd.c_solid_layer:
 				# Horizontal dir
 				target_pos = target_pos_hor
 			else:
 				var target_pos_ver:Vector2i = target.moving_tile_pos + (Vector2i(target_diff.y/absi(target_diff.y), 0) if target_diff.y else Vector2i.ZERO)
 				var target_pos_ver_ptd:PerTileData = room.get_per_tile_data(target_pos_ver)
-				if target_pos_ver_ptd and not target_pos_ver_ptd.c_solid_layer:
+				if target_pos_ver_ptd and target_pos_ver_ptd.can_entity_pass(self):# not target_pos_ver_ptd.c_solid_layer:
 					# Vertical dir
 					target_pos = target_pos_ver
 				else:
@@ -225,13 +226,13 @@ func update_target_position():
 		else:
 			var target_pos_ver:Vector2i = target.moving_tile_pos + (Vector2i(target_diff.y/absi(target_diff.y), 0) if target_diff.y else Vector2i.ZERO)
 			var target_pos_ver_ptd:PerTileData = room.get_per_tile_data(target_pos_ver)
-			if target_pos_ver_ptd and not target_pos_ver_ptd.c_solid_layer:
+			if target_pos_ver_ptd and target_pos_ver_ptd.can_entity_pass(self):# not target_pos_ver_ptd.c_solid_layer:
 				# Vertical dir
 				target_pos = target_pos_ver
 			else:
 				var target_pos_hor:Vector2i = target.moving_tile_pos + (Vector2i(target_diff.x/absi(target_diff.x), 0) if target_diff.x else Vector2i.ZERO)
 				var target_pos_hor_ptd:PerTileData = room.get_per_tile_data(target_pos_hor)
-				if target_pos_hor_ptd and not target_pos_hor_ptd.c_solid_layer:
+				if target_pos_hor_ptd and target_pos_hor_ptd.can_entity_pass(self):# not target_pos_hor_ptd.c_solid_layer:
 					# Horizontal dir
 					target_pos = target_pos_hor
 				else:
@@ -241,6 +242,7 @@ func update_target_position():
 		#target.old_tile_pos #target.position
 		nav_node.target_position = room.pos_from_tile(target_pos)
 		
+	
 	next_path_pos = nav_node.get_next_path_position()
 	next_path_tile_pos = next_path_pos/g.TS
 	
@@ -248,6 +250,8 @@ func update_target_position():
 ## TODO fix for small timer vals
 func _on_act_timer_timeout() -> void:
 	do_action()
+	
+
 	
 ## Do next move/attack/whatever action
 func do_action():

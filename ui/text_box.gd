@@ -102,6 +102,7 @@ func _ready() -> void:
 	
 func _on_reset():
 	resource = null
+	dialogue_line = null
 
 
 func _process(_delta: float) -> void:
