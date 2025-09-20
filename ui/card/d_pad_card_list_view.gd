@@ -56,6 +56,7 @@ func _input(ev: InputEvent) -> void:
 			
 		elif select_action and ev.is_action_pressed(select_action):
 			if highlighted_card:
+				Sound.play("button_select")
 				card_selected.emit(highlighted_card)
 				
 		if new_highlighted_index != -1:

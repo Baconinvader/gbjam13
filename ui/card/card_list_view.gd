@@ -73,11 +73,15 @@ var _highlighted_index:int = -1
 func _get_highlighted_index() -> int:
 	return _highlighted_index
 func _set_highlighted_index(val:int):
+	old_highlighted_index = _highlighted_index
 	_highlighted_index = val
 	_highlighted_view = card_view_list[_highlighted_index] if _highlighted_index != -1 else null
 	update_highlight_info()
 	
+var old_highlighted_index = -1
 func update_highlight_info():
+	if old_highlighted_index != _highlighted_index:
+		Sound.play("highlight_card", true)
 	highlighted_card_set.emit(highlighted_card)
 	if _highlighted_view:
 		_highlighted_view.grab_focus()

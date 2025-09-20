@@ -146,6 +146,12 @@ signal ended(winning_side:String)
 	
 ## Call to actually start the battle
 func start():
+	# Start music
+	for combatant:Combatant in combatants:
+		var enemy_combatant:EnemyCombatant = combatant as EnemyCombatant
+		if enemy_combatant:
+			Sound.play_music(enemy_combatant.music_name)
+	
 	battle_over = false
 	for combatant:Combatant in combatants:
 		combatant._on_battle_started()

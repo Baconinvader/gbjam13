@@ -63,6 +63,7 @@ func take_player():
 		g.player.reparent($player_temp)
 	else:
 		$player_temp.add_child(g.player)
+	g.player.process_mode = Node.PROCESS_MODE_DISABLED
 	g.player.facing_dir = g.player.facing_dir
 	
 func update_player():

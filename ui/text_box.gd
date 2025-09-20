@@ -238,3 +238,7 @@ func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
 
 
 #endregion
+
+
+func _on_dialogue_label_spoke(_letter: String, _letter_index: int, _speed: float) -> void:
+	Sound.play("dialog_character_reveal", true)

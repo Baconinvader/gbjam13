@@ -81,3 +81,6 @@ func _on_reset():
 	combatant.player_levels_dict[1].set_as_current()
 	
 	
+func _on_added_to_room(old_room:Room):
+	super(old_room)
+	process_mode = Node.PROCESS_MODE_INHERIT

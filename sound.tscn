@@ -1,11 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://b5jcb7tmkm0j7"]
+[gd_scene load_steps=6 format=3 uid="uid://b5jcb7tmkm0j7"]
 
 [ext_resource type="Script" uid="uid://b6oedfxkhkiti" path="res://sound.gd" id="1_qep72"]
-[ext_resource type="AudioStream" uid="uid://cb3hdt7a0y8xf" path="res://res/sound/music/music_area2.mp3" id="21_6cyfo"]
-[ext_resource type="AudioStream" uid="uid://c4de1fy0qqsud" path="res://res/sound/music/music_area1.mp3" id="21_88dfs"]
-[ext_resource type="AudioStream" uid="uid://dmfr5kaaoxi8v" path="res://res/sound/music/music_start.mp3" id="21_eambp"]
-[ext_resource type="AudioStream" uid="uid://cn3ph0obhuot2" path="res://res/sound/music/music_shop.mp3" id="22_hee50"]
-[ext_resource type="AudioStream" uid="uid://dsycedkagi6b7" path="res://res/sound/music/music_area3.mp3" id="23_88dfs"]
+[ext_resource type="AudioStream" uid="uid://kf6j8rt03oir" path="res://res/sound/music/ambient1.mp3" id="2_7ywqe"]
+[ext_resource type="AudioStream" uid="uid://dbl16rq3xynj5" path="res://res/sound/music/ambient2.mp3" id="3_tdv2v"]
+[ext_resource type="AudioStream" uid="uid://okdv4ku6tgul" path="res://res/sound/music/battle1.wav" id="4_aoqq5"]
+[ext_resource type="AudioStream" uid="uid://cg3hluiaq20nf" path="res://res/sound/music/battle2.wav" id="5_glhti"]
 
 [node name="Sound" type="Node"]
 script = ExtResource("1_qep72")
@@ -16,20 +15,14 @@ script = ExtResource("1_qep72")
 
 [node name="music" type="Node" parent="."]
 
-[node name="music_start" type="AudioStreamPlayer" parent="music"]
-stream = ExtResource("21_eambp")
+[node name="ambient1" type="AudioStreamPlayer" parent="music"]
+stream = ExtResource("2_7ywqe")
 
-[node name="music_area1" type="AudioStreamPlayer" parent="music"]
-stream = ExtResource("21_88dfs")
+[node name="ambient2" type="AudioStreamPlayer" parent="music"]
+stream = ExtResource("3_tdv2v")
 
-[node name="music_area2" type="AudioStreamPlayer" parent="music"]
-stream = ExtResource("21_6cyfo")
+[node name="battle1" type="AudioStreamPlayer" parent="music"]
+stream = ExtResource("4_aoqq5")
 
-[node name="music_area3" type="AudioStreamPlayer" parent="music"]
-stream = ExtResource("23_88dfs")
-
-[node name="music1" type="AudioStreamPlayer" parent="music"]
-stream = ExtResource("21_eambp")
-
-[node name="music_shop" type="AudioStreamPlayer" parent="music"]
-stream = ExtResource("22_hee50")
+[node name="battle2" type="AudioStreamPlayer" parent="music"]
+stream = ExtResource("5_glhti")

@@ -75,6 +75,7 @@ offset_bottom = 16.0
 grow_vertical = 2
 texture_normal = ExtResource("7_eclxw")
 
+[connection signal="child_exiting_tree" from="." to="." method="_on_child_exiting_tree"]
 [connection signal="selected" from="screen_select" to="." method="_on_screen_select_selected"]
 [connection signal="pressed" from="screen_select/up_deck_manage" to="." method="_on_up_deck_manage_pressed"]
 [connection signal="pressed" from="screen_select/down_exit" to="." method="_on_down_exit_pressed"]

@@ -29,6 +29,7 @@ func _set_highlighted_dir(val:Vector2i):
 	var old_dir = highlighted_dir
 	if old_dir != val:
 		highlighted_dir = val
+		Sound.play("highlight")
 		
 		if highlighted_first_set:
 			if not select_input_names and select_on_release:
@@ -125,6 +126,7 @@ func update_highlighted_dir():
 ## Or use signal I guess
 func do_select():
 	selected_dir = highlighted_dir
+	Sound.play("button_select")
 	selected.emit()
 	
 ## Set cursor position based on highlight

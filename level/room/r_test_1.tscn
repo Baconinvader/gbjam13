@@ -18,6 +18,18 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAFAAwAAAABAAEAAAAFAAwAAAABAAIAAAAFAAw
 [node name="tiles" parent="tiles" index="1"]
 tile_map_data = PackedByteArray("AAAJAAUAAAADAAcAAAAAAAUAAAADAAYAAAAHAAUAAAABAAYAAAAGAAUAAAABAAYAAAAIAAUAAAABAAYAAAAHAAQAAAABAAQAAAAGAAQAAAABAAQAAAABAAQAAAABAAQAAAADAAQAAAABAAQAAAAEAAQAAAABAAQAAAAFAAQAAAABAAQAAAAIAAQAAAABAAQAAAAJAAQAAAABAAQAAAACAAQAAAABAAQAAAAAAAQAAAABAAQAAAABAAUAAAABAAYAAAACAAUAAAABAAYAAAADAAUAAAABAAYAAAAEAAUAAAABAAYAAAAFAAUAAAABAAYAAAA=")
 
+[node name="move_room_up" parent="entities" index="0"]
+move_sound_names = Array[String]([])
+
+[node name="move_room_down" parent="entities" index="1"]
+move_sound_names = Array[String]([])
+
+[node name="move_room_left" parent="entities" index="2"]
+move_sound_names = Array[String]([])
+
+[node name="move_room_right" parent="entities" index="3"]
+move_sound_names = Array[String]([])
+
 [node name="GhostEnemy" parent="entities" index="4" instance=ExtResource("2_lwpdw")]
 position = Vector2(16, 128)
 move_cooldown = 0.0
@@ -53,12 +65,15 @@ interact_text = "Sign3"
 
 [node name="LadderHazard" parent="entities" index="12" instance=ExtResource("9_jk35e")]
 position = Vector2(88, 40)
+move_sound_names = Array[String]([])
 
 [node name="LadderHazard2" parent="entities" index="13" instance=ExtResource("9_jk35e")]
 position = Vector2(120, 40)
+move_sound_names = Array[String]([])
 
 [node name="LadderHazard3" parent="entities" index="14" instance=ExtResource("9_jk35e")]
 position = Vector2(136, 56)
+move_sound_names = Array[String]([])
 
 [node name="test_door_spawn" type="Marker2D" parent="misc" index="0"]
 position = Vector2(72, 88)

@@ -152,6 +152,7 @@ signal drawn_card_added(card:Card)
 
 ## Draw a card from Player deck and add to drawn_cards
 func draw_card(update_drawn_card_list:bool=true):
+	Sound.play("draw_card", true)
 	if drawn_cards.size() == 4:
 		Err.err("Attempted to draw card, but drawn_cards was already at max size 4")
 		return

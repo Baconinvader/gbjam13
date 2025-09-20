@@ -57,13 +57,15 @@ func play(sound_name:String, once_per_frame:bool=false):
 	sounds_played_this_tick.append(sound_name)
 		
 	
+## Currently playing music track name, if any
+var current_music_name:String = ""
 
 func play_music(music_name:String, vol:float=-5.0):
 	var node:AudioStreamPlayer = get_or_load_sound_node(music_name, "music", $music)
 	if not node:
 		return
 		
-	
+	current_music_name = music_name
 	music_player_node.volume_linear = vol * g.master_vol * g.music_vol
 	if music_player_node.playing:
 		music_player_node.stop()
@@ -74,6 +76,7 @@ func play_music(music_name:String, vol:float=-5.0):
 	music_player_node.play()
 	
 func stop_music():
+	current_music_name = ""
 	music_player_node.stop()
 	
 func _physics_process(_delta: float) -> void:

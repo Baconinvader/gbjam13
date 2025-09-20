@@ -23,6 +23,7 @@ func as_res(text) -> DialogueResource:
 
 ## Set the global text box text
 func set_text(text):
+	Sound.play("talk")
 	var text_resource = as_res(text)
 	g.text_box.start(text_resource, "")
 	
@@ -69,6 +70,7 @@ func give_money(amount:float) -> String:
 	g.player.change_money(amount)
 	var text:String = "Got %s%d. You now have %s%d." % [g.CUR,amount, g.CUR,g.player.money]
 	queue_text(text)
+	Sound.play("coin")
 	return text
 	
 ## Give the Player a certain amount of exp and level them up if required

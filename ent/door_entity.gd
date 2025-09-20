@@ -8,7 +8,10 @@ class_name  Door
 @export var room_spawn_marker_name:String
 
 ## Number of keys needed to unlock the door
-@export var lock_count:int = 1
+@export var lock_count:int = 1:
+	set(val):
+		lock_count = val
+		if not lock_count: Sound.play("door_unlock")
 var locked:bool:
 	get: return bool(lock_count)
 
@@ -35,7 +38,7 @@ func update_player_action():
 		
 ## Open this door and travel through
 func open():
-	
+	Sound.play("door_open")
 	var travel_room:Room = room.level.room_dict[room_name]
 	
 	room.level.room = travel_room

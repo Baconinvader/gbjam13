@@ -9,5 +9,6 @@ win_experience = 22.0
 win_experience_variance = -1.0
 win_money = 5.0
 win_money_variance = 0.0
+music_name = "battle1"
 combatant_name = "Enemy"
 max_health = 8.0

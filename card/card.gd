@@ -103,6 +103,7 @@ func can_use() -> bool:
 	
 ## Called to begin the use of this card
 func start_use():
+	Sound.play("use_card")
 	use_started.emit(self)
 	g.player_combatant.change_luck(-use_cost)
 	do_use()

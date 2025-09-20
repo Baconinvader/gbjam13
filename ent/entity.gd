@@ -746,6 +746,10 @@ func _on_entity_tile_changed(old_tile: Vector2i) -> void:
 	last_tile_pos = current_tile_pos
 	try_update_animation()
 	
+	if move_sound_names:
+		var chosen_sound_name:String = move_sound_names.pick_random()
+		Sound.play(chosen_sound_name)
+	
 func _to_string() -> String:
 	if not is_instance_valid(self):
 		return "-INV-"

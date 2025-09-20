@@ -112,6 +112,8 @@ signal died(combatant:Combatant)
 func change_health(amount:float):
 	info_updated.emit()
 	health += amount
+	if amount > 0.0:
+		Sound.play("heal", true)
 	health = clampf(health, 0.0, max_health)
 
 ## Amount of damage this Combatant would take from a given resource
@@ -123,6 +125,10 @@ func calc_damage(amount:float, cause:Object=null):
 func do_damage(amount:float, cause:Object=null):
 	amount = calc_damage(amount, cause)
 	change_health(-amount)
+	if g.battle_manager:
+		Sound.play("damage_battle")
+	else:
+		Sound.play("damage")
 	
 func start_turn():
 	# Sanity check

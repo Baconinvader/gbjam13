@@ -70,6 +70,7 @@ func check_can_interact() -> bool:
 	
 func interact():
 	super()
+	Sound.play("pickup")
 	match category:
 		PickupCategory.CARD:
 			Dlg.give_card(pickup_card)

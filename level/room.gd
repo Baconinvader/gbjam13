@@ -10,6 +10,9 @@ var room_name:String = ""
 ## If set, overrides room_name which is typically set via Scene
 @export var room_name_override:String = ""
 
+## If set, music to play when Room entered
+@export var music_name:String = "ambient1"
+
 ## Set by Level
 var level:Level = null
 
@@ -82,11 +85,19 @@ signal moved_to(from_dir:Vector2i)
 
 var enabled:bool:set=_set_enabled
 func _set_enabled(val:bool):
+	var old_val:bool = enabled
 	enabled = val
 	if enabled:
 		process_mode = Node.PROCESS_MODE_INHERIT
 		visible = true
 		position = Vector2.ZERO
+		
+		if not old_val:
+			if music_name:
+				if Sound.current_music_name != music_name:
+					Sound.play_music(music_name)
+			else:
+				Sound.stop_music()
 	else:
 		process_mode = Node.PROCESS_MODE_DISABLED
 		visible = false
