@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://blk0tpkp8cwco"]
+
+[ext_resource type="PackedScene" uid="uid://dwjjnwif5grwh" path="res://battle/combatant/enemy_combatant.tscn" id="1_5ivgl"]
+
+[node name="EnemyFlesherCombatant" instance=ExtResource("1_5ivgl")]
+luck_test_chance = 1.0
+combatant_name = "Flesher"
+max_health = 1.0

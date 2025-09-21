@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dhadn4js6q2bm"]
+
+[ext_resource type="PackedScene" uid="uid://eqkqcxpqmj0a" path="res://ent/creature/enemy/enemy.tscn" id="1_stecb"]
+
+[node name="BeezlebugEnemy" instance=ExtResource("1_stecb")]
+only_chase_on_see = false
+
+[node name="act_timer" parent="." index="4"]
+autostart = true
