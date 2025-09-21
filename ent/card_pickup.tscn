@@ -4,7 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://6wlbsvke48s7" path="res://res/gfx/card/card_world_frames.tres" id="3_rwl36"]
 
 [node name="CardPickup" instance=ExtResource("1_i67dk")]
-pickup_name = "strike_damage_card"
+pickup_name = "med_damage_card"
 
 [node name="static_sprite" parent="." index="0"]
 texture = null

@@ -71,7 +71,7 @@ var last_max_val:float = -1.0
 @export var val_text_offset:Vector2 = Vector2(0,8.0):
 	set(val):
 		val_text_offset = val
-		update_bar()
+		update_bar(true)
 
 ## Ticks between updates
 @export var max_update_ticks:int = 1
@@ -82,12 +82,12 @@ func _ready():
 		if global_node:
 			update_global_node.call_deferred()
 	else:
-		update_bar()
+		update_bar(true)
 		
 func update_global_node():
 	global_node = global_node
 	if obj:
-		update_bar()
+		update_bar(true)
 
 func _physics_process(_delta: float) -> void:
 	if update_ticks:
@@ -97,21 +97,19 @@ func _physics_process(_delta: float) -> void:
 		update_bar()
 
 ## Called every max_update_ticks+1
-func update_bar():
+func update_bar(force:bool=false):
 	if not obj:
 		return
 		
 	var val:float = obj.get(prop_name)
 	var max_val:float = obj.get(max_prop_name) if max_prop_name else max_val_override
-	if val != last_val or max_val != last_max_val:
+	if val != last_val or max_val != last_max_val or force:
 		last_val = val
 		last_max_val = max_val
 		queue_redraw()
 		
 		if (show_val or show_max_val):
-			if max_prop_name == "max_luck":
-				pass
-				
+
 			%val_text.visible = true
 			%val_text.position = val_text_offset
 			var val_text:String

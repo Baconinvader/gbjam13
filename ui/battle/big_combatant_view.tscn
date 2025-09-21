@@ -1,0 +1,46 @@
+[gd_scene load_steps=2 format=3 uid="uid://bbt38gjkmnj2j"]
+
+[ext_resource type="PackedScene" uid="uid://cty6np226i8pg" path="res://ui/battle/combatant_view.tscn" id="1_yh4a3"]
+
+[node name="BigCombatantView" instance=ExtResource("1_yh4a3")]
+custom_minimum_size = Vector2(104, 64)
+offset_right = 104.0
+offset_bottom = 64.0
+
+[node name="icon" parent="." index="1"]
+clip_contents = true
+offset_right = 104.0
+offset_bottom = 64.0
+
+[node name="name" parent="." index="2"]
+offset_left = 16.0
+offset_top = 55.0
+offset_right = 101.0
+offset_bottom = 63.0
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 0
+horizontal_alignment = 2
+autowrap_mode = 1
+
+[node name="status_effects" parent="." index="3"]
+z_index = 9
+
+[node name="name_bg" type="PanelContainer" parent="." index="4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="health_bar" parent="." index="5"]
+offset_left = 74.0
+offset_top = 4.0
+offset_right = 154.0
+offset_bottom = 20.0
+show_bar = false
+block_start_offset = Vector2(1.45519e-11, 1.45519e-11)
+val_text_offset = Vector2(1.45519e-11, 8)

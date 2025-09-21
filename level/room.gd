@@ -178,6 +178,7 @@ func _get_tile_rect() -> Rect2i:
 ## TODO replace this/Enity.tile_pos with since /g.TS?
 func tile_pos(pos:Vector2) -> Vector2i:
 	# Done since this can occur before ready
+	
 	var tp:Vector2i = $tiles/tiles.local_to_map(pos)
 	return tp
 	
@@ -257,35 +258,44 @@ func set_tile(pos:Vector2i, coords:Vector2i, layer_override:TileProps.TileType=T
 		#	pos+Vector2i(0,1),
 		#	pos+Vector2i(1,1),
 		#]
-		tile_map_layer.set_cells_terrain_connect([pos], 0, terrain.terrain_id)
+		
+		if layer_override == TileProps.TileType.EDGE:
+			tile_map_layer.set_cells_terrain_connect([pos], 0, terrain.terrain_id)
 		
 		#for surrounding_pos:Vector2i in surrounding_tiles:
 		#	var atlas_coords:Vector2i = tile_map_layer.get_cell_atlas_coords(surrounding_pos)
 	else:
-		set_tile_atlas_coords(pos, coords, layer_override)
+		pass
+		#set_tile_atlas_coords(pos, coords, layer_override)
 		
 	if layer_override == TileProps.TileType.WALL:
+		var is_solid:bool = false
+		var data:TileData = null
 		if coords != Vector2i(-1,-1):
 			# Check if wall solid, if so, delete floor
 			# Bit of a hack
-			var is_solid:bool = false
 			
-			var data:TileData = g.default_atlas_source.get_tile_data(coords, 0)
+			
+			data = g.default_atlas_source.get_tile_data(coords, 0)
 			if data.get_collision_polygons_count(0) > 0:
 				is_solid = true
-			else:
-				var tile_props:TileProps = data.get_custom_data("props")
-				if (tile_props and tile_props.solid):
-					is_solid = true
+				
+			
+			#else:
+			#	var tile_props:TileProps = data.get_custom_data("props")
+			#	if (tile_props and tile_props.solid):
+			#		is_solid = true
+			
+			
 			if is_solid:
-				set_tile_atlas_coords(pos, Vector2i(-1,-1), TileProps.TileType.FLOOR)
+				set_tile_atlas_coords(pos, Vector2i(-1,-1), TileProps.TileType.AIR)
 		
-	if modify_edges:
-		var new_atlas_coords:Vector2i = tile_map_layer.get_cell_atlas_coords(pos)
-		if layer_override == TileProps.TileType.WALL:
+		if modify_edges:
+
+			var new_atlas_coords:Vector2i = tile_map_layer.get_cell_atlas_coords(pos)
 
 			var edge_atlas_coords:Vector2i
-			if new_atlas_coords != g.empty_atlas_coords:
+			if new_atlas_coords != g.empty_atlas_coords and data and data.terrain != -1:
 				edge_atlas_coords = g.empty_atlas_coords
 			else:
 				edge_atlas_coords = g.terrain_info_dict["terrain_edge"].default_coords
@@ -325,6 +335,10 @@ func reset_health(tile_map:TileMapLayer):
 ## Add an Entity to the correct layer on the Room
 ## If do_set_tile_pos set, Entity tile pos is set to set_pos
 func add_entity(entity:Entity, do_set_tile_pos:bool=false, set_pos:Vector2i=Vector2i.ZERO):
+	if entity is Creature:
+		entity.doing_movement = false
+		entity.ending_movement = false
+	
 	var old_emit_tile_changed_on_room_set:bool
 	if do_set_tile_pos:
 		old_emit_tile_changed_on_room_set = entity.emit_tile_changed_on_room_set
@@ -720,7 +734,7 @@ func _on_moved_to(from_dir:Vector2i):
 			new_player_pos = Vector2i(2,2)
 
 	add_entity(g.player, bool(new_player_pos != Vector2i(-1,-1)), new_player_pos)
-		
+	
 ## Change room to one of the connected rooms
 func move_to_connection(dir:Vector2i):
 	if dir != Vector2i.ZERO and not dir in connections:
@@ -743,22 +757,23 @@ func _on_move_room_right_triggered(_trigger: Trigger, _triggerer: Entity, _first
 
 
 func _draw() -> void:
-	var draw_cons = {
-		Vector2i.UP:[Vector2i(0,0), Vector2i(tiles_width-1,1) ],
-		Vector2i.DOWN:[Vector2i(0,tiles_height-2), Vector2i(tiles_width-1,1) ],
+	return
+	#var draw_cons = {
+	#	Vector2i.UP:[Vector2i(0,0), Vector2i(tiles_width-1,1) ],
+	#	Vector2i.DOWN:[Vector2i(0,tiles_height-2), Vector2i(tiles_width-1,1) ],
 		
-		Vector2i.LEFT:[Vector2i(0,0), Vector2i(1,tiles_height-1) ],
-		Vector2i.RIGHT:[Vector2i(tiles_width-2,0), Vector2i(1,tiles_height-1) ]
-	}
+	#	Vector2i.LEFT:[Vector2i(0,0), Vector2i(1,tiles_height-1) ],
+	#	Vector2i.RIGHT:[Vector2i(tiles_width-2,0), Vector2i(1,tiles_height-1) ]
+	#}
 	
-	for con:Vector2i in draw_cons:
-		if not con in connections:
-			continue
+	#for con:Vector2i in draw_cons:
+	#	if not con in connections:
+	#		continue
 		
-		var p1_t:Vector2i = draw_cons[con][0]
-		var p2_t:Vector2i = draw_cons[con][1]
-		var p1:Vector2 = pos_from_tile(p1_t, false)
-		var p2:Vector2 = p2_t*g.TS_I
+	#	var p1_t:Vector2i = draw_cons[con][0]
+	#	var p2_t:Vector2i = draw_cons[con][1]
+	#	var p1:Vector2 = pos_from_tile(p1_t, false)
+	#	var p2:Vector2 = p2_t*g.TS_I
 		
-		draw_rect(Rect2(p1, p2), DEBUG_CONNECTION_COLOUR)
+	#	draw_rect(Rect2(p1, p2), DEBUG_CONNECTION_COLOUR)
 		

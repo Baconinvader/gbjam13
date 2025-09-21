@@ -461,6 +461,7 @@ func _physics_process(_delta: float) -> void:
 	# TODO optimise
 	if room:
 		if last_tile_pos != tile_pos:
+			var cur_tp = tile_pos
 			_on_entity_tile_changed(last_tile_pos)
 	#if last_tile_pos != Vector2i(position * g.I_TS):# current_tile_pos:
 	#	if room:

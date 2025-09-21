@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dnqvkrqoh70o0"]
 
-[ext_resource type="PackedScene" uid="uid://c4p01fbs67f8a" path="res://card/status_effect_card.tscn" id="1_288sj"]
+[ext_resource type="PackedScene" uid="uid://c4p01fbs67f8a" path="res://card/base/status_effect_card.tscn" id="1_288sj"]
 
 [node name="SereneCard" instance=ExtResource("1_288sj")]
 status_effect_name = "serene"

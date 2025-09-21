@@ -77,6 +77,8 @@ func _set_connections(val:Dictionary[Vector2i,RoomSetup]):
 	if Engine.is_editor_hint() or is_node_ready():
 		update_info()
 		
+@export var max_dist:float = 116
+		
 ## Level this RoomSetup is currently part of
 var level:Level:get=_get_level
 func _get_level() -> Level:
@@ -116,14 +118,14 @@ func update_auto_connections(setup_rooms:Array[RoomSetup]):
 				continue
 			if sign(room_setup.pos_i-check_pos) == dir:
 				var dist = Vector2i(room_setup.pos_i - check_pos).length()
-				if dist < closest_room_dist:
+				if dist <= max_dist and dist < closest_room_dist:
 					closest_room_dist = dist
 					closest_room = room_setup
 		
 		#connections[dir] = closest_room
 		new_connections[dir] = closest_room
 	connections = new_connections.duplicate()
-	
+		
 var room_instance:Room = null
 
 const ROOM_BASE_PATH:String = "res://level/room/"

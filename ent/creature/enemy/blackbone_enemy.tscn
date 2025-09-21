@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://eqkqcxpqmj0a" path="res://ent/creature/enemy/enemy.tscn" id="1_cm83x"]
 
 [node name="BlackboneEnemy" instance=ExtResource("1_cm83x")]
+do_chase_target = false
 only_chase_on_see = false
 
 [node name="act_timer" parent="." index="4"]

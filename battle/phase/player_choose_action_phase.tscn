@@ -5,4 +5,4 @@
 
 [node name="PlayerChooseActionPhase" instance=ExtResource("1_1lmb6")]
 script = ExtResource("2_1lmb6")
-base_started_text = "A-draw"
+base_started_text = "A - Draw Cards\\nB - Recover Luck"

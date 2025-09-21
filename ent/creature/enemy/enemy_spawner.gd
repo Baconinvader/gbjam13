@@ -3,7 +3,7 @@ extends Entity
 class_name EnemySpawner
 
 ## If set, show debug information
-const DEBUG:bool = true
+const DEBUG:bool = false
 const DEBUG_TILE_COLOUR:Color = Color(0.0, 1.0, 0.0, 0.6)
 
 ## Number of times to pick a tile to try and spawn into
@@ -130,6 +130,8 @@ func spawn(enemy_name:String) -> bool:
 	room.add_entity(new_enemy, true, chosen_tp)
 	enemies.append(new_enemy)
 	new_enemy.tree_exiting.connect( _on_enemy_tree_exiting.bind(new_enemy) )
+	Effect.make_effect("diamond_effect", room.pos_from_tile(chosen_tp), null)
+	Sound.play("damage")
 	return true
 
 func _on_enemy_tree_exiting(enemy:Enemy):

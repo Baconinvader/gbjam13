@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=4 uid="uid://cswvo1mk5f31a"]
+
+[ext_resource type="PackedScene" uid="uid://jq1mc08wye1t" path="res://level/room/r_woods.tscn" id="1_vlf88"]
+[ext_resource type="PackedScene" uid="uid://bmk4csmh5kqhr" path="res://ent/creature/enemy/skeleton_enemy.tscn" id="2_niu5h"]
+[ext_resource type="PackedScene" uid="uid://dy1tixtj0sabp" path="res://ent/key_pickup.tscn" id="3_al6wi"]
+[ext_resource type="Texture2D" uid="uid://bxgl7aad1re33" path="res://res/gfx/items/key_purple.tres" id="4_al6wi"]
+
+[node name="RoomWoods" instance=ExtResource("1_vlf88")]
+
+[node name="tiles" parent="tiles" index="1"]
+tile_map_data = PackedByteArray("AAAJAAAAAAAOAAYAAAAJAAgAAAAMAAgAAAAJAAcAAAAMAAcAAAAJAAYAAAAMAAcAAAAJAAIAAAAOAAcAAAAJAAEAAAAMAAcAAAAAAAgAAAAKAAgAAAABAAgAAAALAAYAAAACAAgAAAALAAYAAAADAAgAAAALAAYAAAAGAAgAAAAJAAEAAAAHAAgAAAANAAYAAAAIAAgAAAALAAYAAAAAAAIAAAAMAAcAAAAAAAYAAAAMAAcAAAAAAAcAAAAMAAcAAAAHAAYAAAAOAAQAAAAAAAEAAAAMAAcAAAAAAAAAAAAKAAYAAAABAAAAAAANAAcAAAADAAIAAAAOAAQAAAAGAAYAAAAJAAEAAAAGAAcAAAAJAAEAAAAAAAMAAAAMAAcAAAAAAAQAAAAMAAcAAAAAAAUAAAAMAAcAAAAEAAgAAAALAAYAAAAFAAgAAAANAAcAAAAJAAMAAAAJAAEAAAAJAAQAAAAOAAYAAAAJAAUAAAAMAAcAAAACAAUAAAAOAAQAAAAFAAIAAAAOAAQAAAAEAAUAAAAOAAQAAAAGAAMAAAAJAAEAAAAHAAMAAAAJAAEAAAAIAAMAAAAJAAEAAAAGAAUAAAAJAAEAAAA=")
+
+[node name="tiles_air" parent="tiles" index="2"]
+tile_map_data = PackedByteArray()
+
+[node name="skeleton" parent="entities" index="4" instance=ExtResource("2_niu5h")]
+position = Vector2(120, 72)
+do_chase_target = false
+
+[node name="key_purple" parent="entities" index="5" instance=ExtResource("3_al6wi")]
+position = Vector2(136, 88)
+static_sprite_override = ExtResource("4_al6wi")
+
+[node name="ghost_spawner" parent="entities" index="6"]
+max_enemies = 0

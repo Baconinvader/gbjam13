@@ -84,8 +84,8 @@ func setup_combatants(enemies:Array[Combatant]):
 		%battle_manager.add_combatant(enemy)
 	
 ## Get one of the numbered combatant views
-func get_combatant_view(index:int) -> CombatantView:
-	var view:CombatantView = %combatant_views.get_node("%s" % index)
+func get_combatant_view(index:int, big:bool) -> CombatantView:
+	var view:CombatantView = %combatant_views.get_node("%s%s" % ["big_" if big else "", index] )
 	return view
 	
 func start(deferred:bool=false):
@@ -108,7 +108,12 @@ func draw_new_cards():
 	
 	for i in 4:
 		draw_card(false)
-	
+		
+	var can_use_count:int = 0
+	for card in drawn_cards:
+		if card.can_use():
+			can_use_count += 1
+			
 	%drawn_card_list.current_dirs = %drawn_card_list.DIRS.duplicate()
 	%drawn_card_list.card_list = drawn_cards
 	new_cards_drawn.emit()
@@ -229,9 +234,26 @@ func update_enemy_combatant_view():
 			new_combatant_to_show = combatant
 			break
 			
-	var view:CombatantView = get_combatant_view(0)
-	if view.combatant != new_combatant_to_show:
-		view.combatant = new_combatant_to_show
+	if not new_combatant_to_show:
+		var view:CombatantView = get_combatant_view(0, false)
+		view.combatant = null
+		view.visible = false
+		var big_view:CombatantView = get_combatant_view(0, true)
+		big_view.combatant = null
+		big_view.visible = false
+	else:
+		var combatant_icon_size:Vector2i = new_combatant_to_show.icon.get_size()
+		var big_icon:bool = false
+		if combatant_icon_size.x > 32 or combatant_icon_size.y > 32:
+			big_icon = true
+		
+		var view:CombatantView = get_combatant_view(0, big_icon)
+		view.visible = true
+		if view.combatant != new_combatant_to_show:
+			view.combatant = new_combatant_to_show
+			
+		var unused_view:CombatantView = get_combatant_view(0, not big_icon)
+		unused_view.visible = false
 	
 ## Set current informational text
 func set_text(text:String):

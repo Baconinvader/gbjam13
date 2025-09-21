@@ -109,6 +109,7 @@ func start(data:Dictionary[String,Variant]={}):
 	for maybe_prop_name:String in start_data.keys():
 		if maybe_prop_name in self:
 			set(maybe_prop_name, start_data[maybe_prop_name])
+			pass
 			
 	if not combatant:
 		combatant = g.battle_manager.current
@@ -127,8 +128,6 @@ func start(data:Dictionary[String,Variant]={}):
 		card = g.battle_screen.turn_card
 	combatant.current_phase = self
 			
-	print("starting phase ",self)
-		
 			
 	if phase_time >= 0.0:
 		if is_zero_approx(phase_time):
@@ -149,8 +148,6 @@ func end(pass_data:Dictionary[String,Variant]={}):
 	if is_ended:
 		Err.warn("Attempted to end TurnPhase %s, but it was already ended" % self)
 		return
-		
-	print("ending phase ",self)
 		
 	is_ended = true
 	# Copy over start data

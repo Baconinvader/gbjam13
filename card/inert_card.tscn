@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://b0hvpqeq2544d"]
 
-[ext_resource type="PackedScene" uid="uid://c4p01fbs67f8a" path="res://card/status_effect_card.tscn" id="1_340o3"]
+[ext_resource type="PackedScene" uid="uid://c4p01fbs67f8a" path="res://card/base/status_effect_card.tscn" id="1_340o3"]
 
 [node name="InertCard" instance=ExtResource("1_340o3")]
 status_effect_name = "inert"

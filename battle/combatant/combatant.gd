@@ -76,7 +76,6 @@ func _get_accuracy() -> float:
 var old_owner:Node = null
 func _ready() -> void:
 	icon_override = icon_override
-	print(combatant_name,": ",icon.resource_path if icon else "null")
 	if old_owner:
 		Err.warn("Combatant %s already had old_owner: %s" % [self, old_owner])
 	old_owner = get_parent()
@@ -142,6 +141,12 @@ func start_turn():
 	for status_effect:StatusEffect in status_effects:
 		status_effect.update_turns()
 		
+	if g.battle_manager.first_turn:
+		var start_text:String = "%s blocks the way.\\n(%d HP)" % [g.battle_manager.current_opponent_name, g.battle_manager.current_opponent.max_health]
+		add_named_turn_phase("text_phase", {
+			"lines":[start_text]
+		})
+		
 	if health:
 		if randf() <= accuracy:
 			do_turn_phases()
@@ -169,7 +174,6 @@ func _on_battle_manager_combatant_removed(combatant:Combatant):
 func do_turn_phases():
 	if not turn_phases:
 		# No phases, exit immediately
-		print("no phases for %s" % self)
 		turn_ended.emit(self)
 	
 ## Add a new TurnPhase

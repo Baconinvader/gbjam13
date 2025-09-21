@@ -3,10 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://eqkqcxpqmj0a" path="res://ent/creature/enemy/enemy.tscn" id="1_8rdld"]
 
 [node name="SkeletonEnemy" instance=ExtResource("1_8rdld")]
+do_chase_target = false
 only_chase_on_see = false
 
 [node name="act_timer" parent="." index="4"]
 autostart = true
-
-[node name="nav" parent="." index="5"]
-debug_enabled = true

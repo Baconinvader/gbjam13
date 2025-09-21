@@ -5,6 +5,7 @@ class_name BattleManager
 var combatants:Array[Combatant] = []
 
 var battle_over:bool = false
+var first_turn:bool = true
 
 ## Get all combatants of a certain side
 func get_combatants_of_side(side:String) -> Array[Combatant]:
@@ -162,9 +163,9 @@ func start_next_turn():
 	if not current:
 		current_index = 0
 	else:
+		first_turn = false
 		current_index = (_current_index + 1) % combatants.size()
 		
-	print("TURN STARTED FOR ",current," - ",current_index)
 	current.turn_ended.connect(_on_current_turn_ended, CONNECT_ONE_SHOT)
 	current.start_turn()
 	

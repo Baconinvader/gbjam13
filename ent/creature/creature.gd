@@ -139,11 +139,13 @@ func _physics_process(delta: float) -> void:
 	elif ending_movement:
 		vel = (facing_dir*move_speed_tiles)*g.TS
 	
+	var original_pos:Vector2 = position
 	var res:KinematicCollision2D = move_and_collide(vel*delta)
-	
-
 	if res:
-		_on_collision_res(res)
+		if res.get_collider() is TileMapLayer and res.get_collider() != room.tiles:
+			set_deferred("position", original_pos)
+		else:
+			_on_collision_res(res)
 
 ## Called whenever Creature collision occurs.
 ## Not called by signal
@@ -178,7 +180,6 @@ func snap_to_nearest_tile():
 			min_i = i
 			
 	tile_marker_pos = adj_tiles[min_i]
-
 	#match facing_dir_i:
 	#	Vector2i.DOWN, Vector2i.RIGHT:
 	#		tile_pos = tile_pos

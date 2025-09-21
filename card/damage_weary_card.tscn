@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cefaih6puqhn7"]
+
+[ext_resource type="PackedScene" uid="uid://crkxucn2evugl" path="res://card/base/damage_heal_effect_card.tscn" id="1_75sqi"]
+
+[node name="DamageWearyCard" instance=ExtResource("1_75sqi")]
+damage = 2.0

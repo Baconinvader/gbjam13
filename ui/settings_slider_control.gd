@@ -51,7 +51,6 @@ func _input(ev: InputEvent) -> void:
 		
 		var old_val:float = g.get(global_prop_name)
 		if old_val != new_val:
-			print(global_prop_name,": ",old_val," -> ",new_val)
 			g.set(global_prop_name, new_val)
 			val_changed.emit(self, old_val)
 			Sound.play("dialog_character_reveal")

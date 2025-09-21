@@ -28,7 +28,7 @@ func start(data:Dictionary[String,Variant]={}):
 		end()
 		return
 		
-	g.battle_screen.set_text("Trying to apply effect:\\n%s\\nto\\n%s" % [status_effect_node.pretty_name, target.combatant_name] )
+	g.battle_screen.set_text("Tried to apply effect:\\n%s\\nto\\n%s" % [status_effect_node.pretty_name, target.combatant_name] )
 		
 func _on_waiting_for_confirmation_ended(_phase: TurnPhase) -> void:
 	if confirmations == 1:
@@ -43,7 +43,7 @@ func _on_waiting_for_confirmation_ended(_phase: TurnPhase) -> void:
 				text = "%s failed to gain effect:\\n%s" % [target.combatant_name, status_effect_node.pretty_name]
 				
 		else:
-			text = "Missed!"
+			text = "But it failed!"
 		
 		g.battle_screen.set_text(text)
 		waiting_for_confirmation = true

@@ -263,10 +263,11 @@ func do_action():
 		no_see_chase_actions += 1
 		
 	update_chasing_target()
+	var done_action:bool = false
 	if chasing_target:
 		update_target_position()
 		
-		var done_action:bool = false
+		
 		done_action = do_attack_behaviour()
 		if done_action:
 			return
@@ -274,6 +275,13 @@ func do_action():
 		
 		do_chase_behaviour()
 		
+	else:
+		
+		done_action = do_attack_behaviour()
+		if done_action:
+			return
+		
+	
 	
 	
 
@@ -288,7 +296,12 @@ func do_chase_behaviour() -> bool:
 ## If next to target, start battle
 ## Use to maintain/override attack behaviour in children
 func do_attack_behaviour() -> bool:
+	
 	var target_diff:Vector2i = target.moving_tile_pos - tile_pos
+	
+	if not do_chase_target:
+		facing_dir_i = sign(target_diff)
+	
 	if target_diff.length() <= 1:
 		return start_battle()
 	return false

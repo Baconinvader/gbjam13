@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://crkxucn2evugl"]
+
+[ext_resource type="PackedScene" uid="uid://c4p01fbs67f8a" path="res://card/base/status_effect_card.tscn" id="1_35hcx"]
+[ext_resource type="Script" uid="uid://r7f6dho7aem2" path="res://card/base/damage_heal_effect_card.gd" id="2_86rg6"]
+
+[node name="DamageHealEffectCard" instance=ExtResource("1_35hcx")]
+script = ExtResource("2_86rg6")
+damage = 0.0
+heal_amount = 0.0
+self_heal = false
+opponent_heal = false
+self_damage = false
+opponent_damage = false
+status_effect_name = "weary"
+apply_chance = 0.5
+card_name = "Damage Weary Card"

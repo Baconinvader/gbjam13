@@ -91,16 +91,13 @@ func update_highlight_info():
 		# Ensure we always see the highlighted card
 		if first_draw_index > _highlighted_index:
 			first_draw_index = _highlighted_index
-			
-			print(first_draw_index, " (",get_shown_card_count(first_draw_index),"), ",_highlighted_index)
+
 		else:
 			var shown_cards:int = get_shown_card_count(first_draw_index, true)
 			var last_draw_index:int = (first_draw_index + shown_cards) - 1
 			if last_draw_index < _highlighted_index:
 				first_draw_index = (_highlighted_index - shown_cards) + 1
-				
-			print(first_draw_index, "- (",shown_cards,", ",last_draw_index,"), ",_highlighted_index)
-		
+
 		#if first_draw_index > 0:
 		#	%arrow_scroll_left.visible = true
 		#else:
@@ -263,8 +260,7 @@ func get_shown_card_count(first_i:int, full:bool=false) -> int:
 		elif i-1 == _highlighted_index:# and i-1 != first_i:
 			card_pos -= card_highlight_offset
 			
-		print("\t",i," ",card_pos," ",view.card.suit_card_name)
-			
+
 		if (not full and card_pos.x  > list_node.size.x) or \
 		 (full and card_pos.x+view.size.x > list_node.size.x):
 			break

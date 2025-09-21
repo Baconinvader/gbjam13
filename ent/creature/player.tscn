@@ -9,6 +9,7 @@
 
 [node name="Player" instance=ExtResource("1_y71ti")]
 script = ExtResource("2_h2so8")
+starting_money = 0.0
 move_speed_tiles = 6.0
 show_drop_shadow = true
 move_sound_names = Array[String](["footstep_1", "footstep_2", "footstep_3", "footstep_4"])
@@ -21,13 +22,13 @@ unique_name_in_owner = true
 process_mode = 3
 deck_name = "Current Deck"
 max_cards = 20
-start_card_names = Array[String](["strike_damage_card", "strike_damage_card", "feeble_card", "inert_card", "peppy_card", "serene_card", "weary_card", "fresh_card", "small_heal_card", "med_heal_card"])
+start_card_names = Array[String](["heal_sickly_card", "heal_sickly_card", "heal_sickly_card", "heal_sickly_card", "heal_sickly_card", "heal_sickly_card", "heal_sickly_card", "heal_sickly_card", "heal_sickly_card"])
 
 [node name="total_deck" parent="." index="5" instance=ExtResource("4_oxhjj")]
 unique_name_in_owner = true
 process_mode = 3
 deck_name = "Full Deck"
-start_card_names = Array[String](["strike_damage_card", "strike_damage_card", "feeble_card", "inert_card", "peppy_card", "serene_card", "weary_card", "fresh_card", "small_heal_card", "med_heal_card"])
+start_card_names = Array[String](["small_damage_card", "small_damage_card", "feeble_card", "inert_card", "peppy_card", "serene_card", "weary_card", "fresh_card", "small_heal_card", "med_heal_card"])
 
 [node name="combatant" parent="." index="6" instance=ExtResource("5_3h16s")]
 unique_name_in_owner = true

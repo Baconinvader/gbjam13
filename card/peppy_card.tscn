@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://ckpdbkx41gm5y"]
 
-[ext_resource type="PackedScene" uid="uid://c4p01fbs67f8a" path="res://card/status_effect_card.tscn" id="1_71fnv"]
+[ext_resource type="PackedScene" uid="uid://c4p01fbs67f8a" path="res://card/base/status_effect_card.tscn" id="1_71fnv"]
 
 [node name="PeppyCard" instance=ExtResource("1_71fnv")]
 status_effect_name = "peppy"

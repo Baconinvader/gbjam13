@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://cqq4d1wnvf711"]
 
-[ext_resource type="PackedScene" uid="uid://b03q01sq0mc6t" path="res://card/damage_card.tscn" id="1_6refc"]
+[ext_resource type="PackedScene" uid="uid://b03q01sq0mc6t" path="res://card/base/damage_card.tscn" id="1_6refc"]
 
 [node name="TestDamageCard3" instance=ExtResource("1_6refc")]
 damage = 3.0

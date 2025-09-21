@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dufib6183s4vy"]
+
+[ext_resource type="PackedScene" uid="uid://bintgg7yrc40k" path="res://card/base/heal_card.tscn" id="1_tkh6x"]
+
+[node name="BigHealCard" instance=ExtResource("1_tkh6x")]
+heal_amount = 10.0
+description = "Heal 10 HP"
+base_use_cost = 4

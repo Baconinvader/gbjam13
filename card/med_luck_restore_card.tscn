@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://ekhyy8db0bum"]
+
+[ext_resource type="PackedScene" uid="uid://dmjbfavjfgar5" path="res://card/base/luck_restore_card.tscn" id="1_7bux5"]
+
+[node name="MedLuckRestoreCard" instance=ExtResource("1_7bux5")]
+restore_amount = 5.0
+card_name = "Med Luck Restore Card"
+description = "Restore 5 Luck
+"

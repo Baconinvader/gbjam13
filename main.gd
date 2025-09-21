@@ -25,6 +25,8 @@ func _ready():
 	g.default_edge_terrain = add_terrain("terrain_edge", "edge_props")
 	g.default_path_terrain = add_terrain("terrain_path", "path_props")
 	g.default_wall_terrain = add_terrain("terrain_wall", "wall_props")
+	add_terrain("terrain_wall_2", "wall_props")
+	add_terrain("terrain_path_2", "wall_props")
 	
 	get_window().size = Vector2i(g.WW * g.START_WINDOW_SCALE, g.WH * g.START_WINDOW_SCALE)
 
@@ -44,7 +46,6 @@ func _ready():
 	for i in 4:
 		var col:Color = g.get_palette_colour(i)
 		var vec4:Vector4 = Vector4(col.r, col.g, col.b, col.a)
-		print(vec4)
 		mat.set_shader_parameter("out_colour%d" % (i+1), vec4)
 	#text_box.start(load("res://dlg/dlg_test.dialogue"), "start")
 	

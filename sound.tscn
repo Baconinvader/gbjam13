@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://b6oedfxkhkiti" path="res://sound.gd" id="1_qep72"]
 [ext_resource type="AudioStream" uid="uid://kf6j8rt03oir" path="res://res/sound/music/ambient1.mp3" id="2_7ywqe"]
 [ext_resource type="AudioStream" uid="uid://dbl16rq3xynj5" path="res://res/sound/music/ambient2.mp3" id="3_tdv2v"]
-[ext_resource type="AudioStream" uid="uid://okdv4ku6tgul" path="res://res/sound/music/battle1.wav" id="4_aoqq5"]
-[ext_resource type="AudioStream" uid="uid://cg3hluiaq20nf" path="res://res/sound/music/battle2.wav" id="5_glhti"]
+[ext_resource type="AudioStream" uid="uid://d2ggfw11ibxpn" path="res://res/sound/music/battle1.mp3" id="4_aoqq5"]
+[ext_resource type="AudioStream" uid="uid://bcbsh74bkhthr" path="res://res/sound/music/battle2.mp3" id="5_glhti"]
 
 [node name="Sound" type="Node"]
 script = ExtResource("1_qep72")

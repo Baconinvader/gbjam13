@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=4 uid="uid://cxwdwxs54tess"]
+
+[ext_resource type="PackedScene" uid="uid://dyt7c6ymdceoa" path="res://level/room/r_cemetary.tscn" id="1_l5gei"]
+[ext_resource type="PackedScene" uid="uid://lr23wf2vh1a3" path="res://ent/creature/enemy/blackbone_enemy.tscn" id="2_2wc2y"]
+[ext_resource type="PackedScene" uid="uid://dy1tixtj0sabp" path="res://ent/key_pickup.tscn" id="2_l5ln7"]
+[ext_resource type="Texture2D" uid="uid://bxgl7aad1re33" path="res://res/gfx/items/key_purple.tres" id="3_q8jci"]
+
+[node name="RoomCemetary" instance=ExtResource("1_l5gei")]
+
+[node name="tiles" parent="tiles" index="1"]
+tile_map_data = PackedByteArray("AAADAAgAAAADAAcAAAADAAYAAAAAAAgAAAACAAgAAAABAAYAAAABAAgAAAABAAYAAAAAAAgAAAAAAAgAAAAAAAcAAAACAAcAAAAAAAYAAAACAAcAAAAJAAgAAAACAAgAAAAJAAcAAAACAAcAAAAJAAYAAAACAAcAAAAIAAgAAAABAAYAAAAIAAYAAAAEAAoAAAAHAAgAAAABAAYAAAAHAAYAAAAEAAoAAAAGAAgAAAADAAYAAAAGAAYAAAACAAgAAAAJAAIAAAACAAcAAAAJAAEAAAACAAcAAAAJAAAAAAACAAYAAAAIAAIAAAAEAAoAAAAIAAAAAAABAAYAAAAHAAIAAAAEAAoAAAAHAAAAAAABAAYAAAAGAAIAAAACAAcAAAAGAAEAAAACAAcAAAAGAAAAAAAEAAQAAAADAAIAAAACAAcAAAADAAEAAAACAAcAAAADAAAAAAAEAAQAAAACAAIAAAAEAAoAAAACAAAAAAABAAYAAAABAAIAAAAEAAoAAAABAAAAAAABAAYAAAAAAAIAAAACAAcAAAAAAAEAAAACAAcAAAAAAAAAAAAAAAYAAAAAAAMAAAAEAAQAAAABAAMAAAABAAYAAAACAAMAAAABAAYAAAADAAMAAAACAAgAAAAAAAUAAAACAAcAAAADAAUAAAAEAAYAAAAGAAMAAAAAAAgAAAAHAAMAAAABAAYAAAAIAAMAAAABAAYAAAAJAAMAAAAEAAQAAAAGAAUAAAAAAAYAAAAJAAUAAAAEAAQAAAAIAAUAAAABAAYAAAAHAAUAAAABAAYAAAAAAAQAAAACAAcAAAAJAAQAAAACAAcAAAAFAAYAAAABAAYAAAAEAAYAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAFAAMAAAAEAAoAAAAFAAEAAAAEAAoAAAAFAAUAAAAEAAoAAAA=")
+
+[node name="tiles_air" parent="tiles" index="2"]
+tile_map_data = PackedByteArray()
+
+[node name="key" parent="entities" index="5" instance=ExtResource("2_l5ln7")]
+position = Vector2(72, 40)
+static_sprite_override = ExtResource("3_q8jci")
+
+[node name="blackbone" parent="entities" index="6" instance=ExtResource("2_2wc2y")]
+position = Vector2(72, 54)

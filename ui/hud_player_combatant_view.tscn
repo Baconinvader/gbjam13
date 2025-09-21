@@ -12,7 +12,6 @@ visible = true
 
 [node name="icon" parent="." index="1"]
 visible = false
-stretch_mode = 3
 
 [node name="name" parent="." index="2"]
 visible = false

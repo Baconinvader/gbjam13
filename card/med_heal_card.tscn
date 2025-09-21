@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://c0pjowntoudvo"]
 
-[ext_resource type="PackedScene" uid="uid://bintgg7yrc40k" path="res://card/heal_card.tscn" id="1_nuf43"]
+[ext_resource type="PackedScene" uid="uid://bintgg7yrc40k" path="res://card/base/heal_card.tscn" id="1_nuf43"]
 
 [node name="MedHealCard" instance=ExtResource("1_nuf43")]
 heal_amount = 5.0

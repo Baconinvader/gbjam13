@@ -6,28 +6,28 @@ class_name StatusEffectCard
 @export var status_effect_name:String:set=_set_status_effect_name
 func _set_status_effect_name(val:String):
 	status_effect_name = val
-	update_description()
+	description = update_description()
 
 ## Level of StatusEffect to apply
 @export var status_effect_level:int = 1:set=_set_status_effect_level
 func _set_status_effect_level(val:int):
 	status_effect_level = val
-	update_description()
+	description = update_description()
 
 ## Chance of successfully applying StatusEffect
 @export_range(0.0, 1.0, 0.05) var apply_chance:float = 1.0:set=_set_apply_chance
 func _set_apply_chance(val:float):
 	apply_chance = val
-	update_description()
+	description = update_description()
 
 ## Whether to target opponent or user
 @export var target_self:bool = false:set=_set_target_self
 func _set_target_self(val:bool):
 	target_self = val
-	update_description()
+	description = update_description()
 
 ## Update description based on status effect info
-func update_description():
+func update_description() -> String:
 	var s:String = ""
 	var give_s:String
 	if is_equal_approx(apply_chance, 1.0):
@@ -54,7 +54,13 @@ func update_description():
 		target_s = "to target"
 	
 	s = "%s \"%s\" Effect%s %s" % [give_s, status_effect_name.capitalize(), lvl_s, target_s]
-	description = s
+
+	return s
+
+func _ready() -> void:
+	description = update_description()
+	super()
+	
 
 func do_use():
 	user.add_named_turn_phase("status_effect_phase", {

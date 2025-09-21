@@ -55,6 +55,8 @@ func _input(ev: InputEvent) -> void:
 	elif ev.is_action_pressed("b"):
 		if save_exists:
 			g.level.queue_save = Save.load_from_file(save_name, false)
+			while g.current_screen:
+				g.current_screen.free()
 			Sound.play("button_select")
 		else:
 			Sound.play("fail")

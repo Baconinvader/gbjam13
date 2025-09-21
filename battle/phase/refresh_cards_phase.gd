@@ -6,6 +6,8 @@ class_name RefreshCardsPhase
 @export var damage_cost:float = 1.0
 @export var luck_cost:float = 2.0
 
+
+
 func start(data:Dictionary[String,Variant]={}):
 	super(data)
 	

@@ -57,6 +57,10 @@ func switch_selected_deck_view():
 			
 
 func _on_deck_card_selected(card: Card) -> void:
+	if %deck.deck.cards <= 4:
+		Sound.play("fail")
+		return
+		
 	var card_i:int = %deck.deck.cards.find(card)
 	
 	var res = %deck.deck.move_card(card, %total_deck.deck)

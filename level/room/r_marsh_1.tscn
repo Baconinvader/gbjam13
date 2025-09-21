@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bb8pcdljeadlh"]
+
+[ext_resource type="PackedScene" uid="uid://d1xm6w7fobak2" path="res://level/room/r_marsh.tscn" id="1_mmgy8"]
+
+[node name="RoomWoods" instance=ExtResource("1_mmgy8")]
+
+[node name="tiles_air" parent="tiles" index="2"]
+tile_map_data = PackedByteArray()

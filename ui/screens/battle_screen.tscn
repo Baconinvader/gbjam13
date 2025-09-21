@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://c0wthngsgpq5w"]
+[gd_scene load_steps=12 format=3 uid="uid://c0wthngsgpq5w"]
 
 [ext_resource type="PackedScene" uid="uid://cs325ktusplbh" path="res://ui/screens/screen.tscn" id="1_dg66r"]
 [ext_resource type="Script" uid="uid://ic51li4l5nut" path="res://ui/screens/battle_screen.gd" id="2_3u2nh"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://kryp4pb312ld" path="res://ui/battle/battle_text_box.tscn" id="6_55v3w"]
 [ext_resource type="PackedScene" uid="uid://cty6np226i8pg" path="res://ui/battle/combatant_view.tscn" id="6_be5k8"]
 [ext_resource type="PackedScene" uid="uid://87hmwhj67jqm" path="res://ui/battle/player_combatant_view.tscn" id="6_kbaqv"]
+[ext_resource type="PackedScene" uid="uid://bbt38gjkmnj2j" path="res://ui/battle/big_combatant_view.tscn" id="9_vrn2o"]
 [ext_resource type="PackedScene" uid="uid://csn07jgy34ovm" path="res://ui/bar.tscn" id="10_ssbp7"]
 
 [node name="BattleScreen" instance=ExtResource("1_dg66r")]
@@ -66,7 +67,13 @@ offset_left = -15.0
 offset_top = -1.0
 offset_right = 65.0
 
-[node name="player" parent="combatant_views" index="1" instance=ExtResource("6_kbaqv")]
+[node name="big_0" parent="combatant_views" index="1" instance=ExtResource("9_vrn2o")]
+offset_left = -37.0
+offset_top = -3.0
+offset_right = 67.0
+offset_bottom = 61.0
+
+[node name="player" parent="combatant_views" index="2" instance=ExtResource("6_kbaqv")]
 offset_left = -17.0
 offset_top = 53.0
 offset_right = 47.0
