@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://d30pa1u5ehcwd"]
+[gd_scene load_steps=4 format=3 uid="uid://d30pa1u5ehcwd"]
 
 [ext_resource type="PackedScene" uid="uid://btey7htlpr3tv" path="res://battle/status/status_effect.tscn" id="1_xrtw3"]
 [ext_resource type="Script" uid="uid://ctt8iqx8lu67" path="res://battle/status/feeble_status_effect.gd" id="2_xrtw3"]
+[ext_resource type="Texture2D" uid="uid://678hshiri6ya" path="res://res/gfx/status_effects/feeble_icon.tres" id="3_trh4x"]
 
 [node name="FeebleStatusEffect" instance=ExtResource("1_xrtw3")]
 script = ExtResource("2_xrtw3")
@@ -10,3 +11,4 @@ status_effect_name = "Feeble"
 description = "Lowers Defence"
 max_turns = 4
 max_level = 2
+icon_tex = ExtResource("3_trh4x")

@@ -9,10 +9,12 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8lp73"]
 
 [node name="MainTextBox" instance=ExtResource("1_dkg5h")]
+layer = 101
 script = ExtResource("2_8lp73")
 bg_speaker = ExtResource("4_eax3s")
 bg_no_speaker = ExtResource("4_eax3s")
 bg_player_speaker = ExtResource("5_7s5cs")
+always_handle_input = true
 
 [node name="background" type="TextureRect" parent="Balloon" index="0"]
 unique_name_in_owner = true

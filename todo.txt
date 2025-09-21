@@ -15,7 +15,15 @@ items?
 keybinds
 tutorial
 more enemies
+mp3 loop
 
 meow sfx
 interact
 interact_popup
+encounter
+highlight
+enemy footstep
+ticking clock
+gamble win
+gamble fail
+spooky laugh

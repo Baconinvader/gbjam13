@@ -16,8 +16,9 @@ func apply_dialogue_line() -> void:
 	var character_name:String = dialogue_line.character
 	if character_name == g.player_name:
 		%background.texture = bg_player_speaker
-		%text_container.set("size", Vector2(80,64) )
-		%text_container.set("position", Vector2(80,84))
+		var offset:int = 110
+		%text_container.set("size", Vector2(offset,64) )
+		%text_container.set("position", Vector2(160-offset,84))
 		
 		%speaker_bg.visible = true
 	else:

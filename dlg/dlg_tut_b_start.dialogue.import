@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://b8kjvk63ydfkk"
+path="res://.godot/imported/dlg_tut_b_start.dialogue-a8d3ced8b50b0e04298f51909d02f6c4.tres"
+
+[deps]
+
+source_file="res://dlg/dlg_tut_b_start.dialogue"
+dest_files=["res://.godot/imported/dlg_tut_b_start.dialogue-a8d3ced8b50b0e04298f51909d02f6c4.tres"]
+
+[params]
+
+defaults=true

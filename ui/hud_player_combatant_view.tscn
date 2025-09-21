@@ -3,6 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://87hmwhj67jqm" path="res://ui/battle/player_combatant_view.tscn" id="1_x0i18"]
 
 [node name="PlayerCombatantView" instance=ExtResource("1_x0i18")]
+offset_bottom = 48.0
+
+[node name="background" parent="." index="0"]
+visible = true
 
 [node name="icon" parent="." index="1"]
 visible = false
@@ -17,9 +21,17 @@ offset_right = 80.0
 offset_bottom = 0.0
 show_bar = false
 
+[node name="status_effects" parent="." index="4"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 80.0
+offset_bottom = 48.0
+
 [node name="health_bar" parent="." index="5"]
 offset_left = 40.0
 offset_top = 0.0
 offset_right = 40.0
 offset_bottom = 0.0
 show_bar = false
+block_start_offset = Vector2(22, 1.45519e-11)
+val_text_offset = Vector2(0, 8)

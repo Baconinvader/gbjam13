@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://8qpp2ig02mby"]
+[gd_scene load_steps=4 format=3 uid="uid://8qpp2ig02mby"]
 
 [ext_resource type="PackedScene" uid="uid://btey7htlpr3tv" path="res://battle/status/status_effect.tscn" id="1_ga4s0"]
 [ext_resource type="Script" uid="uid://bqsgvd2uj5xg5" path="res://battle/status/fresh_status_effect.gd" id="2_ga4s0"]
+[ext_resource type="Texture2D" uid="uid://dn4i2roa8loq3" path="res://res/gfx/status_effects/freshen_icon.tres" id="3_rve63"]
 
 [node name="FreshStatusEffect" instance=ExtResource("1_ga4s0")]
 script = ExtResource("2_ga4s0")
@@ -9,3 +10,4 @@ status_effect_name = "Fresh"
 description = "Health over time"
 max_turns = 4
 max_level = 1
+icon_tex = ExtResource("3_rve63")

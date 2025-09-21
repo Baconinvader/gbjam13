@@ -5,6 +5,7 @@
 [node name="HealthBar" instance=ExtResource("1_l0u2o")]
 prop_name = "health"
 max_prop_name = "max_health"
+val_per_block = 2.5
 block_size = Vector2(3, 8)
 block_start_offset = Vector2(22, 1.45519e-11)
 block_sep = 2.0

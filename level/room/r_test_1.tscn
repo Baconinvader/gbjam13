@@ -67,7 +67,6 @@ position = Vector2(136, 56)
 
 [node name="DialogueTrigger" parent="entities" index="15" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("10_a6xoc")]
 position = Vector2(24, 16)
-debug_tile_colour = Color(0, 1, 0, 0.74902)
 trigger_col_shape = NodePath("col2")
 solid = true
 interact_text = "Player: WTF

@@ -4,6 +4,9 @@ class_name EnemyCombatant
 
 const ENEMY_CONTESTANT_BASE_PATH:String = "res://battle/enemy/"
 
+## Chance of Combatant starting luck test phase
+@export_range(0,1,0.1) var luck_test_chance:float = 0.2
+
 ## Experience gained on winning
 @export_range(0,20,1.0) var win_experience:float = 22
 @export_range(0,5,1.0) var win_experience_variance:float = 0.0
@@ -17,8 +20,11 @@ const ENEMY_CONTESTANT_BASE_PATH:String = "res://battle/enemy/"
 
 func do_turn_phases():
 	if g.battle_screen.turn_card and g.battle_screen.drawn_cards:
-		#add_named_turn_phase("luck_test_phase")
-		add_named_turn_phase("damage_phase", {"damage":damage})
+		var r:float = randf()
+		if r <= luck_test_chance:
+			add_named_turn_phase("luck_test_phase")
+		else:
+			add_named_turn_phase("damage_phase", {"damage":damage})
 	else:
 		add_named_turn_phase("damage_phase", {"damage":damage})
 	super()

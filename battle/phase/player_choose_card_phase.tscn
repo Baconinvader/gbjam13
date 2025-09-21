@@ -5,8 +5,11 @@
 
 [node name="PlayerChooseCardPhase" instance=ExtResource("1_u3m3b")]
 script = ExtResource("2_rhjdh")
+allow_card_select = true
 base_started_text = "A-Choose Card
 B-Back
 "
 has_target = false
 target_self = true
+
+[connection signal="waiting_for_confirmation_ended" from="." to="." method="_on_waiting_for_confirmation_ended"]

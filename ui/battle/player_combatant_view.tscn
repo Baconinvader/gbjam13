@@ -15,10 +15,18 @@ text = "player"
 
 [node name="luck_bar" parent="." index="3" instance=ExtResource("3_7d2ly")]
 unique_name_in_owner = true
-offset_top = 24.0
-offset_bottom = 24.0
+offset_top = 20.0
+offset_bottom = 20.0
+block_start_offset = Vector2(54, 1.45519e-11)
 show_val = true
 show_max_val = true
+val_text_offset = Vector2(26, 1.45519e-11)
+max_update_ticks = 0
+
+[node name="status_effects" parent="." index="4"]
+offset_top = -16.0
+offset_bottom = 32.0
+horizontal = true
 
 [node name="health_bar" parent="." index="5"]
 offset_top = 8.0

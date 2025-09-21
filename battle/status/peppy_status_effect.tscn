@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://bem2xmjvwg5k5"]
+[gd_scene load_steps=4 format=3 uid="uid://bem2xmjvwg5k5"]
 
 [ext_resource type="PackedScene" uid="uid://btey7htlpr3tv" path="res://battle/status/status_effect.tscn" id="1_flusy"]
 [ext_resource type="Script" uid="uid://bjo86nhlffh5s" path="res://battle/status/peppy_status_effect.gd" id="2_flusy"]
+[ext_resource type="Texture2D" uid="uid://2rmr76qnb2r0" path="res://res/gfx/status_effects/peppy_icon.tres" id="3_i3obr"]
 
 [node name="PeppyStatusEffect" instance=ExtResource("1_flusy")]
 script = ExtResource("2_flusy")
@@ -10,3 +11,4 @@ status_effect_name = "Peppy"
 description = "Increases attack"
 max_turns = 4
 max_level = 2
+icon_tex = ExtResource("3_i3obr")

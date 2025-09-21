@@ -14,6 +14,12 @@ func _get_phase_name() -> String:
 		var s:String = script.get_global_name()
 		return s
 
+@export var allow_card_select:bool = false:set=_set_allow_card_select
+func _set_allow_card_select(val:bool):
+	allow_card_select = val
+	if is_started and not is_ended:
+		g.battle_screen.drawn_card_list_node.allow_selection = allow_card_select
+
 ## Text to show when TurnPhase started
 ## For dynamic text override get_started_text()
 @export_multiline var base_started_text:String = ""

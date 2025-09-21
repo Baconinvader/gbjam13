@@ -67,4 +67,4 @@ func _draw() -> void:
 	if draw_allow_selection:
 		if allow_selection:
 			var p:Vector2 = list_node.get_rect().get_center()
-			draw_circle(p, 8.0, Color(1.0, 0.0, 0.0, 0.75), false, 2.0)
+			draw_circle(p, 8.0, g.get_palette_colour(G.PaletteColour.DARK_PURPLE) , false, 2.0)

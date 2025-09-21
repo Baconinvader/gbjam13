@@ -1,0 +1,6 @@
+~ start
+{{g.cat_name}}: Bravo!
+{{g.cat_name}}: Seems you've staved off your demise for a little longer.
+{{g.player_name}}: Uhh... yeah, I suppose so.
+{{g.cat_name}}: Keep up the good work. I'll be seeing you!
+=> END

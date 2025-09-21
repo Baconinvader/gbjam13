@@ -12,6 +12,10 @@ func _get_more_text_to_show() -> bool:
 	if not text_box.dialogue_line: return false
 	if not text_box.dialogue_line.next_id: return false
 	
+	var last_line:Dictionary = text_box.resource.lines[text_box.dialogue_line.next_id]
+	if last_line["type"] == "goto" and last_line["next_id"] == "end":
+		return false
+	
 	return true
 
 ## Whether or not we are currentl in the luck minigame
@@ -23,6 +27,8 @@ var drawn_cards:Array[Card] = []
 
 ## Card the player is using this turn
 var turn_card:Card = null:set=_set_turn_card
+## Last valid turn card
+var last_turn_card:Card
 func _set_turn_card(val:Card):
 	if turn_card:
 		turn_card.use_cancelled.disconnect(_on_turn_card_use_cancelled)
@@ -31,6 +37,7 @@ func _set_turn_card(val:Card):
 	turn_card = val
 	
 	if turn_card:
+		last_turn_card = turn_card
 		turn_card.use_cancelled.connect(_on_turn_card_use_cancelled, CONNECT_ONE_SHOT)
 		turn_card.use_ended.connect(_on_turn_card_use_ended, CONNECT_ONE_SHOT)
 		
@@ -58,6 +65,8 @@ func _ready():
 	%luck_game_base.visible = false
 	
 	%luck_game_card_list.global_position = %drawn_card_list.global_position
+	
+	Dlg.queue_tut_text("b_start", load("res://dlg/dlg_tut_b_start.dialogue"))
 	
 var current_combatant:Combatant:get=_get_current_combatant
 func _get_current_combatant() -> Combatant:
@@ -163,7 +172,7 @@ func draw_card(update_drawn_card_list:bool=true):
 	make_effect("card_up_effect", get_effect_marker_pos("from_deck"))
 
 func _on_battle_manager_ended(winning_side: String) -> void:
-	print(winning_side)
+	Dlg.queue_tut_text("b_win", load("res://dlg/dlg_tut_b_win.dialogue"))
 	queue_free()
 
 func _on_battle_manager_current_set() -> void:
@@ -171,6 +180,10 @@ func _on_battle_manager_current_set() -> void:
 		turn_card = null
 	
 func _on_drawn_card_list_card_selected(card: Card) -> void:
+	var cur_phase:TurnPhase = g.battle_manager.current_phase
+	if not cur_phase.allow_card_select:
+		return
+		
 	if not card.can_use():
 		return
 		
@@ -246,6 +259,7 @@ func _on_battle_manager_current_phase_started(phase: TurnPhase) -> void:
 	if phase_text: set_text(phase_text)
 	phase.waiting_for_confirmation_started.connect(_on_phase_waiting_for_confirmation_started)
 	phase.waiting_for_confirmation_ended.connect(_on_phase_waiting_for_confirmation_ended)
+	%drawn_card_list.allow_selection = phase.allow_card_select
 
 func _on_battle_manager_current_phase_ended(phase: TurnPhase) -> void:
 	var phase_text:String = phase.get_ended_text()
@@ -259,16 +273,14 @@ func _on_phase_waiting_for_confirmation_ended(phase:TurnPhase):
 	%text_box.progress.visible = false
 	
 signal luck_game_started()
-signal luck_game_ended(success:bool)
+signal luck_game_ended(success:bool, chosen_card:Card)
 	
 func start_luck_game(game_time:float):
 	if not turn_card:
 		Err.err("Attempted to start luck game, but there was no turn_card")
 		return
 	
-	
-	
-	set_text("Select a card with\\nLuck Cost > %d" % turn_card.use_cost)
+	set_text("Select a card with\\nLuck Cost > %d" % last_turn_card.use_cost)
 	%drawn_card_list.visible = false
 	%luck_game_base.visible = true
 	
@@ -294,12 +306,16 @@ func _on_luck_game_card_list_card_selected(card: Card) -> void:
 func _on_luck_game_card_list_highlighted_card_set(card: Card) -> void:
 	# So we don't override immediately
 	if not in_luck_game: return
-		
-	if not card.suit_card_name:
-		pass
-	set_text("%s\\nLCK %d %s LCK %d" % [card.suit_card_name, card.use_cost,
-	">" if card.use_cost >= turn_card.use_cost else "<",
-	turn_card.use_cost])
+	if not card: return
+	
+	var valid:bool = card.use_cost >= last_turn_card.use_cost
+	var text:String = "%s\\nLCK %d %s LCK %d" % [card.suit_card_name, card.use_cost,
+	">" if valid else "<",
+	last_turn_card.use_cost]
+	if valid:
+		text += "\\n%s" % "VALID CARD"
+	
+	set_text(text)
 
 
 ## Called via selection or timeout
@@ -309,10 +325,10 @@ func end_luck_game(chosen_card:Card):
 	%luck_game_base.visible = false
 	
 	var success:bool
-	if chosen_card.use_cost >= turn_card.use_cost:
+	if chosen_card and chosen_card.use_cost >= last_turn_card.use_cost:
 		success = true
 	else:
 		success = false
 		
-	luck_game_ended.emit(success)
+	luck_game_ended.emit(success, chosen_card)
 		

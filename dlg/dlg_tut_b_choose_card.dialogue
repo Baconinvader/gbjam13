@@ -1,0 +1,17 @@
+~ start
+{{g.cat_name}}: Now, select a card using the directional pad...
+{{g.cat_name}}: then press A to use it.
+{{g.cat_name}}: Alternatively, you may press B to redraw a new selection of cards.
+{{g.cat_name}}: But keep in mind that running out of cards will impart a cost...
+{{g.cat_name}}: Speaking of cost, bear in mind that using a card will require expending some of your LUCK
+{{g.cat_name}}: A resource that you are already in short supply of, from what I can see.
+{{g.player_name}}: What happens if I run out of LUCK?
+{{g.cat_name}}: At any point, your opponent may choose to "Test your luck", so to speak.
+{{g.cat_name}}: If your luck is too low, your chances of failing such a test increase.
+{{g.cat_name}}: Failure will result in you needing to perform certain actions to regain luck,
+{{g.cat_name}}: or risk further punishment.
+{{g.player_name}}: That sounds pretty bad...
+{{g.cat_name}}: Alas, sometimes these kinds of things are inevitable,
+{{g.cat_name}}: especially if you wish to wield the power of these cards.
+{{g.cat_name}}: ...But do try not to push your luck too often.
+=> END

@@ -49,6 +49,14 @@ func queue_text(text):
 		text_queue.append( as_res(text) )
 	else:
 		set_text( as_res(text) )
+		
+## Setup text but only if the tutorial is occuring and a flag hasn't been set
+func queue_tut_text(flag_key:String, text):
+	if not g.show_tutorial:
+		return
+	if not flag_key or g.gs_flag(flag_key):
+		return
+	queue_text(text)
 	
 ## Starts dialogue with THE FELINE
 func talk_to_cat(convo_name:String):

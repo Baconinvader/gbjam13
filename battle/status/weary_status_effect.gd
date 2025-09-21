@@ -10,4 +10,4 @@ func update_turns():
 
 func modify_accuracy(base:float) -> float: 
 	var pause_chance:float = pause_chance_mult*level
-	return super(base)*pause_chance
+	return super(base)*(1.0-pause_chance)

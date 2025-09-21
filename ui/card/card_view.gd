@@ -3,6 +3,8 @@ extends Control
 class_name CardView
 
 @export var highlight_colour_index:G.PaletteColour = G.PaletteColour.PURPLE
+@export var deny_colour_index:G.PaletteColour = G.PaletteColour.PURPLE
+
 
 ## Actual card to show
 @export var card:Card:set=_set_card
@@ -56,3 +58,17 @@ func _draw() -> void:
 		var r:Rect2 = get_rect()
 		r.position = Vector2.ZERO
 		draw_rect(r, g.get_palette_colour(highlight_colour_index), false, 2)
+
+	if card:
+		var can_interact:bool = true
+		# Bit of a hack
+		if g.battle_screen:
+			if not card.can_use():
+				can_interact = false
+		if not can_interact:
+			draw_deny()
+
+func draw_deny():
+	draw_line(Vector2.ZERO, size, g.get_palette_colour(deny_colour_index), 4, false)
+	
+		

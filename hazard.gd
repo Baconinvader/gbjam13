@@ -10,6 +10,13 @@ class_name Hazard
 ## If set, Hazard will be destroyed when it first is applied to player
 @export var destroy_on_apply:bool = true
 
+## If set, override normal static sprite tex
+@export var static_sprite_override:Texture2D = null:set=_set_static_sprite_override
+func _set_static_sprite_override(val:Texture2D):
+	static_sprite_override = val
+	if static_sprite_override and get_node_or_null("static_sprite"):
+		%static_sprite.texture = static_sprite_override
+
 func _ready() -> void:
 	super()
 	_on_player_ready.call_deferred()

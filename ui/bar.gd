@@ -22,14 +22,25 @@ func _set_global_node(val:String):
 
 ## If not set, bar itself will be hidden
 @export var show_bar:bool = true
-@export var val_per_block:float = 1.0
+@export var val_per_block:float = 1.0:
+	set(val):
+		val_per_block = val
+		update_bar()
 
 ## Size of each block
 @export var block_size:Vector2 = Vector2(4.0,8.0)
 ## Position to start drawing blocks from
-@export var block_start_offset:Vector2 = Vector2.ZERO
+@export var block_start_offset:Vector2 = Vector2.ZERO:
+	set(val):
+		block_start_offset = val
+		update_bar()
+		
 ## Gap between each block
-@export var block_sep:float = 1.0
+@export var block_sep:float = 1.0:
+	set(val):
+		block_sep = val
+		update_bar()
+		
 @export var show_empty_blocks:bool = true
 
 @export var block_palette_colour:G.PaletteColour = G.PaletteColour.ORANGE
@@ -57,18 +68,26 @@ var last_max_val:float = -1.0
 ## If set, display last max val
 @export var show_max_val:bool = false
 ## Where to display val/max_val text
-@export var val_text_offset:Vector2 = Vector2(0,8.0)
+@export var val_text_offset:Vector2 = Vector2(0,8.0):
+	set(val):
+		val_text_offset = val
+		update_bar()
 
 ## Ticks between updates
 @export var max_update_ticks:int = 1
 var update_ticks:int = 0
 
 func _ready():
-	if global_node and not obj:
-		update_global_node.call_deferred()
+	if not obj:
+		if global_node:
+			update_global_node.call_deferred()
+	else:
+		update_bar()
 		
 func update_global_node():
 	global_node = global_node
+	if obj:
+		update_bar()
 
 func _physics_process(_delta: float) -> void:
 	if update_ticks:
@@ -90,6 +109,9 @@ func update_bar():
 		queue_redraw()
 		
 		if (show_val or show_max_val):
+			if max_prop_name == "max_luck":
+				pass
+				
 			%val_text.visible = true
 			%val_text.position = val_text_offset
 			var val_text:String

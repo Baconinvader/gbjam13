@@ -95,7 +95,7 @@ func update_info():
 		
 		%turns_left.visible = false
 	else:
-		%level.text = "lvl %s" % status_effect_level
+		%level.text = "x%s" % status_effect_level
 		%icon.texture = first_status_effect.icon_tex
 		
 		%level.visible = true

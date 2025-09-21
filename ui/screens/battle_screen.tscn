@@ -40,8 +40,8 @@ allow_selection = false
 
 [node name="text_box" parent="." index="5" instance=ExtResource("6_55v3w")]
 unique_name_in_owner = true
-offset = Vector2(52, 0)
-transform = Transform2D(1, 0, 0, 1, 52, 0)
+offset = Vector2(52, -1)
+transform = Transform2D(1, 0, 0, 1, 52, -1)
 hide_on_no_line = false
 can_have_focus = false
 
@@ -71,7 +71,6 @@ offset_bottom = 99.0
 offset_left = -15.0
 offset_top = -1.0
 offset_right = 65.0
-offset_bottom = 47.0
 
 [node name="luck_game_base" type="Control" parent="." index="8"]
 unique_name_in_owner = true
@@ -96,16 +95,18 @@ offset_bottom = 0.0319977
 
 [node name="luck_game_timer_bar" parent="luck_game_base" index="1" node_paths=PackedStringArray("obj") instance=ExtResource("10_ssbp7")]
 unique_name_in_owner = true
-offset_left = 76.0
-offset_top = 76.0
-offset_right = 76.0
-offset_bottom = 76.0
+offset_left = 64.0
+offset_top = 86.0
+offset_right = 64.0
+offset_bottom = 86.0
 obj = NodePath("../luck_game_timer")
 prop_name = "time_left"
 max_prop_name = "wait_time"
-val_per_block = 0.25
-block_start_offset = Vector2(32, 0)
-text = "time"
+val_per_block = 0.4
+block_start_offset = Vector2(56, 1.45519e-11)
+text = "TIME:"
+show_val = true
+val_text_offset = Vector2(34, 1.45519e-11)
 
 [node name="luck_game_timer" type="Timer" parent="luck_game_base" index="2"]
 unique_name_in_owner = true

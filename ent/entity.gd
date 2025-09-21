@@ -407,7 +407,7 @@ func _enter_tree() -> void:
 	
 	
 func _exit_tree() -> void:
-	if room:
+	if room and tile_pos != Vector2i(-1,-1):
 		var ptd:PerTileData = per_tile_data
 		if ptd:
 			ptd.remove_entity(self)

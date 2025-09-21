@@ -10,14 +10,15 @@ custom_minimum_size = Vector2(64, 48)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 80.0
-offset_bottom = 48.0
+offset_bottom = 49.0
 script = ExtResource("1_n3nl7")
 metadata/_edit_horizontal_guides_ = [4.0]
 
 [node name="background" type="PanelContainer" parent="."]
-layout_mode = 2
-offset_right = 80.0
-offset_bottom = 48.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -44,8 +45,11 @@ layout_mode = 2
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_right = 80.0
-offset_bottom = 48.0
+offset_left = -6.0
+offset_top = 5.0
+offset_right = 74.0
+offset_bottom = 53.0
+horizontal = false
 
 [node name="health_bar" parent="." instance=ExtResource("3_v43ps")]
 unique_name_in_owner = true
@@ -53,5 +57,7 @@ layout_mode = 2
 offset_top = 40.0
 offset_right = 80.0
 offset_bottom = 56.0
+block_start_offset = Vector2(48, 1.45519e-11)
 show_val = true
 show_max_val = true
+val_text_offset = Vector2(20, 1.45519e-11)

@@ -10,20 +10,23 @@ anchors_preset = -1
 anchor_top = 0.667
 anchor_right = 0.0
 anchor_bottom = 0.667
-offset_top = -0.0480042
+offset_top = -0.0479965
 offset_right = 104.0
 offset_bottom = 47.952
 
-[node name="MarginContainer" parent="Balloon" index="0"]
+[node name="text_container" parent="Balloon" index="1"]
 anchors_preset = 15
 anchor_top = 0.0
+anchor_right = 1.0
 offset_top = 0.0
+offset_right = 0.0
+grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DialogueLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" index="1"]
+[node name="DialogueLabel" parent="Balloon/text_container/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" index="0"]
 theme_override_font_sizes/normal_font_size = 5
 
-[node name="ResponsesMenu" parent="Balloon" index="1"]
+[node name="ResponsesMenu" parent="Balloon" index="2"]
 offset_left = -36.0
 offset_top = 4.0
 offset_right = 124.0

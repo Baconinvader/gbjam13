@@ -23,7 +23,10 @@ func _set_combatant(val:Combatant):
 	
 
 ## The list node status effect to add view to. Don't change after _ready called
-@export var status_effect_views_node_path:NodePath = "status_effect_views"
+var status_effect_views_node_path:NodePath = "status_effect_views"
+## Whether or not to show effect views in a hbox or vbox
+@export var horizontal:bool = true
+
 @onready var status_effect_views_node:BoxContainer = get_node(status_effect_views_node_path)
 	
 @export var status_effect_view_scene:PackedScene = preload("res://ui/battle/status_effects/status_effect_view.tscn")
@@ -45,7 +48,12 @@ func get_view_nodes() -> Array[StatusEffectView]:
 	return views
 	
 func update_info():
-	
+	if horizontal:
+		status_effect_views_node_path = NodePath("hor_status_effect_views")
+	else:
+		status_effect_views_node_path = NodePath("vert_status_effect_views")
+	status_effect_views_node = get_node(status_effect_views_node_path)
+		
 	var existing_views := get_view_nodes()
 	
 	# Clear if no combatant

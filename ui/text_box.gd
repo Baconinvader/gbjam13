@@ -15,6 +15,9 @@ class_name TextBox
 ## Whether or not this TextBox can grab focus
 @export var can_have_focus:bool = true
 
+## If set, only thing that can handle input (when visible)
+@export var always_handle_input:bool = false
+
 ## If not set, progress arrow will always be hidden
 @export var can_show_progress:bool = true
 
@@ -170,6 +173,9 @@ func apply_dialogue_line() -> void:
 		await dialogue_label.finished_typing
 
 	# Wait for input
+	if not is_instance_valid(dialogue_line):
+		return
+		
 	if dialogue_line.responses.size() > 0:
 		balloon.focus_mode = Control.FOCUS_NONE
 		responses_menu.show()
@@ -205,11 +211,18 @@ func _on_mutated(_mutation: Dictionary) -> void:
 		mutation_cooldown.start(0.1)
 
 func _input(event: InputEvent) -> void:
+	if always_handle_input and visible and resource and dialogue_line:
+		_on_balloon_gui_input(event)
+		get_viewport().set_input_as_handled()
+		return
+		
 	if not can_have_focus:
 		_on_balloon_gui_input(event)
 		
 	if event is InputEventMouseButton:
 		get_viewport().set_input_as_handled()
+		
+	
 
 func _on_balloon_gui_input(event: InputEvent) -> void:
 	# See if we need to skip typing of the dialogue
@@ -222,6 +235,8 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 			return
 
 	if not is_waiting_for_input: return
+	if not is_instance_valid(dialogue_line):
+		return
 	if dialogue_line.responses.size() > 0: return
 
 	# When there are no response options the balloon itself is the clickable thing

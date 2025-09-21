@@ -1,0 +1,7 @@
+~ start
+{{g.cat_name}}: Ah, the battle begins!
+{{g.player_name}}: What is that thing?
+{{g.cat_name}}: Fret not, my accomplice!
+{{g.cat_name}}: Remember, I have already provided you with the means to defend yourself.
+{{g.cat_name}}: Press A to draw from your deck.
+=> END

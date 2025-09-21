@@ -1,0 +1,10 @@
+~ start
+{{g.player_name}}: What's happening now!?
+{{g.cat_name}}: Seems you've pushed your luck too far, I'm afraid.
+{{g.player_name}}: What was I supposed to do? Is this going to hurt?
+{{g.cat_name}}: Don't worry, think of it as an opportunity to regain LUCK!
+{{g.cat_name}}: Just choose a card from your hand with a higher LUCK cost than the one you just used,
+{{g.cat_name}}: within the time limit.
+{{g.player_name}}: And what if I mess up?
+{{g.cat_name}}: We'll cross that bridge when we come to it.
+=> END

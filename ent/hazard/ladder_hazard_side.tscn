@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://c1wjtctqg4hy6"]
+
+[ext_resource type="PackedScene" uid="uid://b5dlsrghvi4d7" path="res://ent/hazard/ladder_hazard.tscn" id="1_hpvhn"]
+[ext_resource type="Texture2D" uid="uid://hpvsqew3btfo" path="res://res/gfx/ent/hazard/ladder_side_purple.tres" id="2_qsete"]
+
+[node name="LadderHazardSide" instance=ExtResource("1_hpvhn")]
+
+[node name="static_sprite" parent="." index="0"]
+texture = ExtResource("2_qsete")

@@ -1,15 +1,14 @@
 [gd_scene load_steps=3 format=3 uid="uid://dt77vt11bp3wb"]
 
 [ext_resource type="Script" uid="uid://ncpr43fyasuh" path="res://ui/battle/status_effects/status_effect_view.gd" id="1_d7j1t"]
-[ext_resource type="Texture2D" uid="uid://bas7p0ymmv5eb" path="res://res/gfx/status_effects/default_icon.tres" id="2_hgyeg"]
+[ext_resource type="Texture2D" uid="uid://cwsu2x1vuhpgp" path="res://res/gfx/status_effects/weary_icon.tres" id="2_hgyeg"]
 
 [node name="StatusEffectView" type="Control"]
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(24, 10)
 layout_mode = 3
+anchors_preset = 0
 offset_right = 24.0
-offset_bottom = 24.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_bottom = 10.0
 script = ExtResource("1_d7j1t")
 
 [node name="icon" type="TextureRect" parent="."]
@@ -21,6 +20,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_hgyeg")
+stretch_mode = 3
 
 [node name="level" type="Label" parent="."]
 unique_name_in_owner = true
@@ -31,9 +31,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 4.0
-offset_top = -12.0
-offset_right = 12.0
-offset_bottom = -4.0
+offset_top = -4.0
+offset_right = 13.0
+offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "x1"
@@ -47,9 +47,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -12.0
-offset_top = 4.0
+offset_top = -4.0
 offset_right = 12.0
-offset_bottom = 12.0
+offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "3"

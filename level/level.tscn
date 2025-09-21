@@ -5,7 +5,7 @@
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1_7lnir")
-start_room_name = "s1"
+start_room_name = "s2"
 
 [node name="setup" type="Node2D" parent="."]
 
@@ -13,9 +13,14 @@ start_room_name = "s1"
 unique_name_in_owner = true
 
 [node name="s1" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
-position = Vector2(112, 240)
+position = Vector2(88, 216)
 room_name = "s1"
 room_scene_name = "r_start_1"
+
+[node name="s2" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+position = Vector2(88, 152)
+room_name = "s2"
+room_scene_name = "r_start_2"
 
 [node name="rt1" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
 position = Vector2(192, 0)

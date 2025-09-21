@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://sa81bcjcdgoi"]
+
+[ext_resource type="Texture2D" uid="uid://c2bc6muuv6hpu" path="res://res/gfx/ss_cards.png" id="1_2andn"]
+
+[resource]
+atlas = ExtResource("1_2andn")
+region = Rect2(240, 368, 16, 16)

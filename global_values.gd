@@ -32,6 +32,13 @@ var main:Main = null
 
 ## General game state flags
 var flags:Dictionary[String,Variant] = {}
+## Get the flag value and then set it to true
+func gs_flag(key:String):
+	var val = flags.get(key, false)
+	flags[key] = true
+	return val
+
+var show_tutorial:bool = true
 
 var text_box:TextBox:
 	get:

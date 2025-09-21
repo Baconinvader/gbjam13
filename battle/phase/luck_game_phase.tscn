@@ -6,4 +6,6 @@
 [node name="LuckGamePhase" instance=ExtResource("1_ryid3")]
 script = ExtResource("2_ryid3")
 base_started_text = "The game begins..."
-end_on_first_confirmation = true
+waiting_for_confirmation = true
+
+[connection signal="waiting_for_confirmation_ended" from="." to="." method="_on_waiting_for_confirmation_ended"]

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c6cvpxm1hcvak"
+path="res://.godot/imported/dlg_tut_b_luck_game.dialogue-ca4dc094fd3f479103600b78f9dd1618.tres"
+
+[deps]
+
+source_file="res://dlg/dlg_tut_b_luck_game.dialogue"
+dest_files=["res://.godot/imported/dlg_tut_b_luck_game.dialogue-ca4dc094fd3f479103600b78f9dd1618.tres"]
+
+[params]
+
+defaults=true

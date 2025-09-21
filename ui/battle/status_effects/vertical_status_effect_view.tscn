@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://jk2o6yvuadjl"]
+
+[ext_resource type="PackedScene" uid="uid://dt77vt11bp3wb" path="res://ui/battle/status_effects/status_effect_view.tscn" id="1_fma80"]
+
+[node name="VerticalStatusEffectView" instance=ExtResource("1_fma80")]
+custom_minimum_size = Vector2(10, 22)
+offset_right = 10.0
+offset_bottom = 22.0
+
+[node name="level" parent="." index="1"]
+offset_left = -4.0
+offset_top = -10.0
+offset_right = 5.0
+offset_bottom = -2.0
+
+[node name="turns_left" parent="." index="2"]
+offset_left = -4.0
+offset_top = 2.0
+offset_right = 3.0
+offset_bottom = 10.0
