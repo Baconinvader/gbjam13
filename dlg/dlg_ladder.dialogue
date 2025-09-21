@@ -1,0 +1,5 @@
+~ start
+{{g.player_name}}: Ack!
+{{g.player_name}}: I suppose I should make sure not to walk
+{{g.player_name}}: under ladders, if I can avoid it.
+=> END

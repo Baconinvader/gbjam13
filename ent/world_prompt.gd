@@ -4,7 +4,7 @@ extends Node2D
 class_name WorldPrompt
 
 ## When fading/unfading/showing/hiding, speed to change alpha
-const ALPHA_CHANGE_SPEED:float = 0.5
+#const ALPHA_CHANGE_SPEED:float = 0.5
 
 
 var oscillate_tween:Tween
@@ -136,15 +136,15 @@ func _physics_process(delta: float) -> void:
 			has_been_shown_solid = true
 			
 		# Shift towards target alpha
-		var change:float = ALPHA_CHANGE_SPEED*delta
-		if not is_zero_approx(target_alpha - modulate.a):
-			if target_alpha - modulate.a > 0.0:
-				modulate.a = minf(modulate.a+change, target_alpha)
-			else:
-				modulate.a = maxf(modulate.a-change, target_alpha)
+		#var change:float = ALPHA_CHANGE_SPEED*delta
+		#if not is_zero_approx(target_alpha - modulate.a):
+		#	if target_alpha - modulate.a > 0.0:
+		#		modulate.a = minf(modulate.a+change, target_alpha)
+		#	else:
+		#		modulate.a = maxf(modulate.a-change, target_alpha)
 				
-			if delete_on_hidden and has_been_shown_solid and is_equal_approx(modulate.a, 0.0):
-				queue_free()
+		#	if delete_on_hidden and has_been_shown_solid and is_equal_approx(modulate.a, 0.0):
+		#		queue_free()
 	
 func update_info():
 	if not Engine.is_editor_hint() and not is_node_ready():

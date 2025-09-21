@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bgp08bkyrbxf6"
+path="res://.godot/imported/dlg_get_key.dialogue-ed99396afb69cfae61c9a213e6f92aaa.tres"
+
+[deps]
+
+source_file="res://dlg/dlg_get_key.dialogue"
+dest_files=["res://.godot/imported/dlg_get_key.dialogue-ed99396afb69cfae61c9a213e6f92aaa.tres"]
+
+[params]
+
+defaults=true

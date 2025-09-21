@@ -22,6 +22,16 @@ position = Vector2(88, 152)
 room_name = "s2"
 room_scene_name = "r_start_2"
 
+[node name="c1" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+position = Vector2(88, 96)
+room_name = "c1"
+room_scene_name = "r_crypt_1"
+
+[node name="c2" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+position = Vector2(88, 24)
+room_name = "c2"
+room_scene_name = "r_crypt_2"
+
 [node name="rt1" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
 position = Vector2(192, 0)
 room_name = "r_test1"

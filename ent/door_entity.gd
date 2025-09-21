@@ -31,11 +31,12 @@ func interact():
 func update_player_action():
 	# Calls check_can_interact
 	super()
-	if can_interact and locked:
-		%locks_base.visible = true
-	else:
-		%locks_base.visible = false
-	
+	if is_node_ready():
+		if locked:
+			%locks_base.visible = true
+		else:
+			%locks_base.visible = false
+		
 		
 ## Open this door and travel through
 func open():

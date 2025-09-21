@@ -10,6 +10,12 @@ var save_info:SaveInfoData
 		save_name = val
 		if is_node_ready(): update_info()
 		
+## If not set, only loading is allowed
+@export var can_save:bool = true:
+	set(val):
+		can_save = val
+		if is_node_ready(): update_info()
+		
 var save_exists:bool:
 	get:
 		return ResourceLoader.exists(Save.get_save_path(save_name))
@@ -17,6 +23,12 @@ var save_exists:bool:
 func _ready() -> void:
 	super()
 		
+func can_highlight() -> bool:
+	if not super(): return false
+	if not can_save and not save_exists:
+		return false
+	return true
+	
 func update_info():
 	super()
 	if save_exists:
@@ -31,7 +43,7 @@ func _input(ev: InputEvent) -> void:
 	if not highlighted:
 		return
 		
-	if ev.is_action_pressed("a"):
+	if ev.is_action_pressed("a") and can_save:
 		Save.save_to_file(save_name)
 		
 		update_info()
@@ -39,9 +51,11 @@ func _input(ev: InputEvent) -> void:
 		t.tween_interval(1.0)
 		t.tween_callback(update_info)
 		
-		Sound.play("button_highlight")
+		Sound.play("button_select")
 	elif ev.is_action_pressed("b"):
 		if save_exists:
 			g.level.queue_save = Save.load_from_file(save_name, false)
 			Sound.play("button_select")
+		else:
+			Sound.play("fail")
 		

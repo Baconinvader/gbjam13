@@ -61,16 +61,16 @@ offset_top = 3.0
 offset_right = 93.0
 offset_bottom = 3.0
 
-[node name="player" parent="combatant_views" index="0" instance=ExtResource("6_kbaqv")]
-offset_left = -17.0
-offset_top = 51.0
-offset_right = 47.0
-offset_bottom = 99.0
-
-[node name="0" parent="combatant_views" index="1" instance=ExtResource("6_be5k8")]
+[node name="0" parent="combatant_views" index="0" instance=ExtResource("6_be5k8")]
 offset_left = -15.0
 offset_top = -1.0
 offset_right = 65.0
+
+[node name="player" parent="combatant_views" index="1" instance=ExtResource("6_kbaqv")]
+offset_left = -17.0
+offset_top = 53.0
+offset_right = 47.0
+offset_bottom = 101.0
 
 [node name="luck_game_base" type="Control" parent="." index="8"]
 unique_name_in_owner = true

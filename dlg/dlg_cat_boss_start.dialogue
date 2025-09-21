@@ -1,0 +1,16 @@
+~ start
+{{g.cat_name}}: I'm afraid you have been deceived.
+{{g.player_name}}: !
+{{g.cat_name}}: I was the one who brought you here in the first place.
+{{g.cat_name}}: I sensed your aptitude for misfortune and decided to utilise it for myself.
+{{g.player_name}}: I don't understand?
+{{g.player_name}}: How do you benefit from this?
+{{g.cat_name}}: The energies of fortune you have strengthened through your journey,
+{{g.cat_name}}: have now been imbued into the deck of cards I originally provided.
+{{g.cat_name}}: I will be taking it back now.
+{{g.cat_name}}: All I need to do now, is sever your connection to your accrued power,
+{{g.cat_name}}: and then I can satiate myself on the collected cosmic bounty for another few years.
+{{g.player_name}}: ...
+{{g.cat_name}}: Regrettably, this is not a process which you will survive.
+{{g.cat_name}}: Prepare yourself.
+=> END

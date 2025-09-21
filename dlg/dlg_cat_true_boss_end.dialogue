@@ -1,0 +1,13 @@
+~ start
+{{g.cat_name}}: ...Well, it appears your tenacity remains more dogged than I had initially hoped.
+{{g.player_name}}: I suppose your plan worked a little too well.
+{{g.cat_name}}: Indeed, I may underestimated your resiliance.
+{{g.player_name}}: I'm getting out of here.
+{{g.player_name}}: Don't try and stop me again.
+{{g.cat_name}}: ...
+{{g.cat_name}}: Fine, I take my leave for now.
+{{g.cat_name}}: But I know your misfortune will lead us to cross paths once again.
+{{g.player_name}}: ...My misfortune?
+{{g.player_name}}: ...Or yours?
+{{g.cat_name}}: ...
+=> END

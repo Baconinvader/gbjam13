@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://djuaxgfwg7o80"]
 
 [ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_qivq4"]
-[ext_resource type="Script" uid="uid://cufldwea16kjn" path="res://res/gfx/ent/pickup.gd" id="2_2y7ny"]
+[ext_resource type="Script" uid="uid://cufldwea16kjn" path="res://ent/pickup.gd" id="2_2y7ny"]
 [ext_resource type="Texture2D" uid="uid://c4xvu2h1avvfr" path="res://res/gfx/ent/test_ent_num3.tres" id="3_a3qyv"]
 
 [node name="Pickup" instance=ExtResource("1_qivq4")]
@@ -9,6 +9,7 @@ script = ExtResource("2_2y7ny")
 category = 1
 pickup_name = ""
 static_sprite_override = null
+remove_unused_sprite = false
 solid = false
 interactable = true
 

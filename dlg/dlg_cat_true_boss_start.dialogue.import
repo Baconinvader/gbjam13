@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://delypii1exq4r"
+path="res://.godot/imported/dlg_cat_true_boss_start.dialogue-69eaf8d65d106d40bd1139ce67afd983.tres"
+
+[deps]
+
+source_file="res://dlg/dlg_cat_true_boss_start.dialogue"
+dest_files=["res://.godot/imported/dlg_cat_true_boss_start.dialogue-69eaf8d65d106d40bd1139ce67afd983.tres"]
+
+[params]
+
+defaults=true

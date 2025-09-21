@@ -55,7 +55,7 @@ func _input(ev: InputEvent) -> void:
 		
 func _on_battle_started():
 	super()
-	luck = max_luck
+	#luck = max_luck
 	g.player.deck.shuffle_available()
 	Sound.play("shuffle", true)
 	

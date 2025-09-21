@@ -11,7 +11,11 @@ func _get_player_name() -> String:
 	return player.combatant.combatant_name if player else "[Player]"
 	
 ### Cat info
-var last_cat_convo:String = ""
+var last_cat_convo:String:
+	get:
+		return g.flags.get("last_cat_convo","")
+	set(val):
+		g.flags["last_cat_convo"] = val
 var cat_name:String:
 	get:
 		return "Cat"
@@ -31,14 +35,14 @@ var camera:Camera2D = null
 var main:Main = null
 
 ## General game state flags
-var flags:Dictionary[String,Variant] = {}
+var flags:Dictionary[String,Variant] = {"got_deck":true}
 ## Get the flag value and then set it to true
 func gs_flag(key:String):
 	var val = flags.get(key, false)
 	flags[key] = true
 	return val
 
-var show_tutorial:bool = true
+var show_tutorial:bool = false
 
 var text_box:TextBox:
 	get:

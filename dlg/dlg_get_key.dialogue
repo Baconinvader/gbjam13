@@ -1,0 +1,8 @@
+~ start
+{{g.cat_name}}: Why, it looks like you've found one of the keys!
+{{g.cat_name}}: Impressive work.
+{{g.player_name}}: Where do you keep appearing from?!
+{{g.cat_name}}: You know, I was just about to ask you the same question.
+{{g.cat_name}}: Perhaps it's simply your good fortune.
+{{g.cat_name}}: Anyway, continue to collect those if you want to get out of here.
+=> END

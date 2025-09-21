@@ -13,20 +13,24 @@ func _ready() -> void:
 		
 func _on_player_ready():
 	%combatant.combatant = g.player.combatant
-	g.player.money_changed.connect( show_for )
+	g.player.money_changed.connect( _on_player_money_changed )
 	g.player_combatant.info_updated.connect( show_for )
+		
+func _on_player_money_changed(_amount):
+	show_for()
 		
 ## Show HUD for a given amount of time
 func show_for(time:float=default_show_time):
-	if show_tween and show_tween.is_running():
+	if show_tween and show_tween.is_valid():
 		end_show()
-		show_tween.kill()
 		
 	visible = true
-	show_tween = create_tween()
+	show_tween = create_tween()# get_tree().create_tween().bind_node(g.main)
 	show_tween.tween_interval(time)
 	show_tween.tween_callback(end_show)
 	
+	
 func end_show():
 	visible = false
-		
+	show_tween.kill()
+	show_tween = null

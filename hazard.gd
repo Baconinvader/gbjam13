@@ -22,7 +22,16 @@ func _ready() -> void:
 	_on_player_ready.call_deferred()
 	
 func _on_player_ready():
-	g.player.tile_changed.connect(_on_player_tile_changed)
+	_on_player_added_to_room(null)
+	g.player.added_to_room.connect(_on_player_added_to_room)
+	
+func _on_player_added_to_room(_old_room:Room):
+	if g.player.room == room:
+		if not g.player.tile_changed.is_connected(_on_player_tile_changed):
+			g.player.tile_changed.connect(_on_player_tile_changed)
+	else:
+		if g.player.tile_changed.is_connected(_on_player_tile_changed):
+			g.player.tile_changed.disconnect(_on_player_tile_changed)
 
 func _on_player_tile_changed(_old_tile:Vector2i):
 	if g.player.tile_pos == tile_pos:
@@ -31,6 +40,8 @@ func _on_player_tile_changed(_old_tile:Vector2i):
 ## Actually apply the effects of this Hazard.
 ## Override as required
 func apply():
+	Sound.play("damage")
+	Effect.make_effect("damage_effect", position, null)
 	if not is_zero_approx(damage):
 		g.player_combatant.do_damage(damage, self)
 	if not is_zero_approx(luck_decrease):

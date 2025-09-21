@@ -53,13 +53,29 @@ func _on_settings_val_changed(_control:SettingsControl, _old_val):
 	pass
 
 func _input(ev: InputEvent) -> void:
+	
 	if highlight_next_action and ev.is_action_pressed(highlight_next_action):
-		if highlighted_index == -1:
-			highlighted_index = 0
+		var cs:Array[SettingsControl] = settings
+		var new_i:int = (highlighted_index + 1) % settings.size()
+		while new_i < cs.size() and not cs[new_i].can_highlight():
+			new_i += 1
+		if new_i < cs.size():
+			highlighted_index = new_i
 		else:
-			highlighted_index = (highlighted_index + 1) % settings.size()
+			highlighted_index = -1
+		
 	elif highlight_prev_action and ev.is_action_pressed(highlight_prev_action):
+		var cs:Array[SettingsControl] = settings
+		var new_i:int
 		if highlighted_index == -1 or highlighted_index == 0:
-			highlighted_index = settings.size()-1
+			new_i = cs.size() -1
+		else :
+			new_i = highlighted_index - 1
+			
+		while new_i >= 0 and not cs[new_i].can_highlight():
+			new_i -= 1
+			
+		if new_i >= 0:
+			highlighted_index = new_i
 		else:
-			highlighted_index = (highlighted_index - 1) % settings.size()
+			highlighted_index = -1

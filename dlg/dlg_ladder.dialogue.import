@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://b0n0h2egji5nf"
+path="res://.godot/imported/dlg_ladder.dialogue-106961bf753751cd5edf751c77ae9943.tres"
+
+[deps]
+
+source_file="res://dlg/dlg_ladder.dialogue"
+dest_files=["res://.godot/imported/dlg_ladder.dialogue-106961bf753751cd5edf751c77ae9943.tres"]
+
+[params]
+
+defaults=true

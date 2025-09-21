@@ -68,23 +68,27 @@ signal cat_convo_ended(convo_name:String)
 func give_card(card:Card) -> String:
 	var current_named_cards:Array = g.player.total_deck.cards_dict.get(card.suit_card_name, [])
 	var old_card_count:int = current_named_cards.size()
-	var card_inc_text:String = "(%d -> %d)" % [old_card_count, old_card_count+1] 
+	var card_inc_text:String = "( %d -> %d )" % [old_card_count, old_card_count+1] 
 	
 	var text:String = "Got %s. %s" % [card.suit_card_name, card_inc_text]
 	
 	queue_text(text)
 	g.player.total_deck.try_add_card(card)
+	if not g.gs_flag("got_card"): Dlg.queue_text(load("res://dlg/dlg_get_card.dialogue"))
 	return text
 	
 ## Givers the player the specified Item and tells them
 func give_item(item:Item) -> String:
 	var old_item_count:int = g.player.inventory.amount_from_name(item.item_name)
-	var item_inc_text:String = "(%d -> %d)" % [old_item_count, old_item_count+item.amount] 
+	var item_inc_text:String = "( %d -> %d )" % [old_item_count, old_item_count+item.amount] 
 	
 	var text:String = "Got %s. %s" % [item.item_name, item_inc_text]
 	
 	queue_text(text)
 	g.player.inventory.try_add_item(item)
+	
+	if item.item_name == "Key":
+		if not g.gs_flag("got_key"): Dlg.queue_text(load("res://dlg/dlg_get_key.dialogue"))
 	return text
 	
 ## Give the Player a certain amount of money

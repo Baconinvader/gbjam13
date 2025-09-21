@@ -28,7 +28,7 @@ layout_mode = 2
 offset_right = 80.0
 offset_bottom = 48.0
 texture = ExtResource("3_16mmd")
-stretch_mode = 3
+stretch_mode = 2
 
 [node name="name" type="Label" parent="."]
 unique_name_in_owner = true

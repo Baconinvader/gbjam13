@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddes1vnntbloa"]
+
+[ext_resource type="PackedScene" uid="uid://tscevswuljbq" path="res://ui/settings_list.tscn" id="1_yedi1"]
+
+[node name="GameoverSettingsList" instance=ExtResource("1_yedi1")]
+
+[node name="master_vol" parent="list" index="0"]
+visible = false
+
+[node name="sfx_vol" parent="list" index="1"]
+visible = false
+
+[node name="music_vol" parent="list" index="2"]
+visible = false

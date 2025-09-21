@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cokddjq88h17b"
+path="res://.godot/imported/dlg_get_card.dialogue-1a20ffa2873698a481aad417918c91cb.tres"
+
+[deps]
+
+source_file="res://dlg/dlg_get_card.dialogue"
+dest_files=["res://.godot/imported/dlg_get_card.dialogue-1a20ffa2873698a481aad417918c91cb.tres"]
+
+[params]
+
+defaults=true

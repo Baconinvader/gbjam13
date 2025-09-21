@@ -16,6 +16,7 @@ keybinds
 tutorial
 more enemies
 mp3 loop
+flags reset
 
 meow sfx
 interact

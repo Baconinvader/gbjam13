@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckwvalmle5ava"]
+
+[ext_resource type="PackedScene" uid="uid://djuaxgfwg7o80" path="res://ent/pickup.tscn" id="1_i67dk"]
+[ext_resource type="SpriteFrames" uid="uid://6wlbsvke48s7" path="res://res/gfx/card/card_world_frames.tres" id="3_rwl36"]
+
+[node name="CardPickup" instance=ExtResource("1_i67dk")]
+pickup_name = "strike_damage_card"
+
+[node name="static_sprite" parent="." index="0"]
+texture = null
+
+[node name="sprite" parent="." index="1"]
+sprite_frames = ExtResource("3_rwl36")
+frame_progress = 0.672934

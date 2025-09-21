@@ -204,7 +204,7 @@ func add_item(item:Item, delete_only_if_fully_added:bool=false):
 		contents_changed.emit(item, item.amount)
 		
 	# TODO make this smaller
-	Effect.make_text_effect("+%dx %s" % [item.amount, item.pretty_name], G.PaletteColour.PURPLE, Vector2.ZERO, g.player, Vector2(0,-12), 0.5*item.amount )
+	#Effect.make_text_effect("+%dx %s" % [item.amount, item.pretty_name], G.PaletteColour.PURPLE, Vector2.ZERO, g.player, Vector2(0,-12), 0.5*item.amount )
 	
 ## Add an item to this inventory, if possible
 ## Returns whether or not addition was successful

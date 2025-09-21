@@ -9,4 +9,4 @@ global_node = "player"
 prop_name = "money"
 show_bar = false
 show_val = true
-val_text_offset = Vector2(6, 0)
+val_text_offset = Vector2(12, 1.45519e-11)

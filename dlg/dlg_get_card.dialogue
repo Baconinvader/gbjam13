@@ -1,0 +1,7 @@
+~ start
+{{g.cat_name}}: Ah, a card to add to your deck!
+{{g.cat_name}}: Were you so inclined, of course.
+{{g.player_name}}: Looks nice...
+{{g.cat_name}}: Remember, you can press START to access and modify your deck.
+{{g.cat_name}}: As you get more powerful, you'll be able to have more cards in your deck simultaneously
+=> END

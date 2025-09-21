@@ -7,6 +7,7 @@
 custom_minimum_size = Vector2(48, 18)
 script = ExtResource("2_smsmh")
 save_name = ""
+can_save = true
 description = "Save/Load Game
 A - Save To File
 B - Load From File"

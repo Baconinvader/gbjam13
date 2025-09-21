@@ -1,0 +1,11 @@
+~ start
+{{g.cat_name}}: Ah, and the final piece pops into place.
+{{g.player_name}}: I got all the keys,
+{{g.player_name}}: unlocking the door went just as you said.
+{{g.cat_name}}: Evidently. We're both here, after all.
+{{g.player_name}}: Thanks for your help.
+{{g.player_name}}: I'm going to leave now.
+{{g.cat_name}}: I'm afraid not.
+{{g.player_name}}: ?
+{{g.cat_name}}: This is the part in which the scenario deviates somewhat from my original communication.
+=> END

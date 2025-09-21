@@ -204,6 +204,7 @@ func _input(ev: InputEvent) -> void:
 	if ev.is_action_pressed(trigger_action):
 		for triggerer:Entity in triggerers:
 			do_trigger(triggerer)
+			get_viewport().set_input_as_handled()
 		
 func _draw() -> void:
 	if not DEBUG:

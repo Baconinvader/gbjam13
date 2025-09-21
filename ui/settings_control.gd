@@ -24,6 +24,12 @@ signal val_changed(control:SettingsControl, old_val)
 func _ready() -> void:
 	update_info()
 
+## Whether or not highlighting can occur
+func can_highlight() -> bool:
+	if not visible:
+		return false
+	return true
+
 func update_info():
 	%name.text = setting_name
 

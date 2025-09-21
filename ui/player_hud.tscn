@@ -23,6 +23,11 @@ grow_vertical = 2
 
 [node name="combatant" parent="." instance=ExtResource("2_n0n2g")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 32)
 
 [node name="money" parent="." instance=ExtResource("3_7pawb")]
 unique_name_in_owner = true
+offset_left = 4.0
+offset_top = 8.0
+offset_right = 4.0
+offset_bottom = 8.0

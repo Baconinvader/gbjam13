@@ -1,0 +1,6 @@
+~ start
+{{g.player_name}}: Well...
+{{g.player_name}}: that was certainly intense.
+{{g.player_name}}: but at least I can get out of here now.
+{{g.player_name}}: ...
+=> END

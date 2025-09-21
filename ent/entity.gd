@@ -486,10 +486,10 @@ func check_can_interact() -> bool:
 	if not g.player in interact_trigger.triggerers:
 		return false
 		
-	var diff = tile_pos - g.player.tile_pos
+	var diff:Vector2i = tile_pos - g.player.tile_pos
 	var diff_sign:Vector2i = sign(diff)
 
-	if diff_sign != g.player.facing_dir_i:
+	if absi(diff.x) + absi(diff.y) == 1 and diff_sign != g.player.facing_dir_i:
 		return false
 		
 	return true

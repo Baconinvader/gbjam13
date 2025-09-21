@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://byl5krq0ceuc8"]
+
+[ext_resource type="PackedScene" uid="uid://djuaxgfwg7o80" path="res://ent/pickup.tscn" id="1_dhan8"]
+[ext_resource type="Texture2D" uid="uid://d3eguekedh7c7" path="res://res/gfx/items/coin.tres" id="2_ln5xj"]
+
+[node name="MoneyPickup" instance=ExtResource("1_dhan8")]
+category = 3
+pickup_name = "20"
+
+[node name="static_sprite" parent="." index="0"]
+texture = ExtResource("2_ln5xj")

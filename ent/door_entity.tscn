@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://cvb1xd2bsuyk1"]
+[gd_scene load_steps=5 format=3 uid="uid://cvb1xd2bsuyk1"]
 
 [ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_lksad"]
 [ext_resource type="Script" uid="uid://drqphogjmcxgm" path="res://ent/door_entity.gd" id="2_tiscv"]
 [ext_resource type="Texture2D" uid="uid://bf77k2c48rq5u" path="res://res/gfx/ent/door/lock_orange.tres" id="3_iw615"]
+[ext_resource type="Texture2D" uid="uid://coldclriu6qk1" path="res://res/gfx/ent/door/door_orange.tres" id="3_tdg0b"]
 
 [node name="DoorEntity" instance=ExtResource("1_lksad")]
 script = ExtResource("2_tiscv")
@@ -11,6 +12,9 @@ room_spawn_marker_name = ""
 lock_count = 1
 key_item_name = "Key"
 interactable = true
+
+[node name="static_sprite" parent="." index="0"]
+texture = ExtResource("3_tdg0b")
 
 [node name="locks_base" type="Node2D" parent="." index="4"]
 unique_name_in_owner = true

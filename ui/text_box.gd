@@ -26,8 +26,9 @@ var resource: DialogueResource:
 	set(val):
 		var old_val:DialogueResource = resource
 		resource = val
-		if old_val and not resource and dialogue_line:
-			dialogue_ended.emit(old_val)
+		if old_val and not resource:
+			if dialogue_line:
+				dialogue_ended.emit(old_val)
 
 ## Temporary game states
 var temporary_game_states: Array = []
@@ -48,25 +49,25 @@ var dialogue_line: DialogueLine:get=_get_dialogue_line,set=_set_dialogue_line
 func _get_dialogue_line() -> DialogueLine:
 	return dialogue_line
 func _set_dialogue_line(value:DialogueLine):
-		if value:
-			if hide_on_no_line:
-				visible = true
-			dialogue_line = value
-			## So we can have newlines
-			dialogue_line.text = dialogue_line.text.replace("\\n","\n")
-			apply_dialogue_line()
-		else:
-			
-			if hide_on_no_line:
-				# The dialogue has finished so hide the balloon
-				visible = false
-				#queue_free()
-			
-			resource = null
-			dialogue_line = null # TODO Remove this?
-			#dialogue_ended.emit(resource)
-	
+	if value:
+		if hide_on_no_line:
+			visible = true
+		dialogue_line = value
+		## So we can have newlines
+		dialogue_line.text = dialogue_line.text.replace("\\n","\n")
+		apply_dialogue_line()
+	else:
 		
+		if hide_on_no_line:
+			# The dialogue has finished so hide the balloon
+			visible = false
+			#queue_free()
+		
+		resource = null
+		dialogue_line = null # TODO Remove this?
+		#dialogue_ended.emit(resource)
+
+	
 
 		
 signal dialogue_started(res:DialogueResource)
@@ -168,12 +169,18 @@ func apply_dialogue_line() -> void:
 	will_hide_balloon = false
 
 	dialogue_label.show()
+	
+	var txt:String = dialogue_line.text
+	var next_id:String = dialogue_line.next_id
+
 	if not dialogue_line.text.is_empty():
 		dialogue_label.type_out()
 		await dialogue_label.finished_typing
 
 	# Wait for input
 	if not is_instance_valid(dialogue_line):
+		# Can't figure out why this happens...
+		next(next_id)
 		return
 		
 	if dialogue_line.responses.size() > 0:

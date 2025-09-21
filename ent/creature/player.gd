@@ -13,7 +13,8 @@ class_name Player
 @onready var inventory:Inventory = %inventory
 
 ## Total money player has
-var money:float = 100.0
+@export var starting_money = 0.0
+var money:float = 0.0
 func change_money(amount:float):
 	money += amount
 	money_changed.emit(amount)
@@ -91,6 +92,7 @@ func _on_reset():
 	# Reset level
 	combatant.player_levels_dict[1].set_as_current()
 	inventory.clear()
+	money = starting_money
 	
 #func get_save_custom_data() -> Dictionary:
 #	var dat:Dictionary = super()

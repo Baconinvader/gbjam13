@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/ambient2.mp3-b49080a4d5a4c6b8dbe44d178175dfe1
 
 [params]
 
-loop=false
-loop_offset=0
-bpm=0
+loop=true
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

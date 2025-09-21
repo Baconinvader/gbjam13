@@ -76,7 +76,7 @@ func _get_accuracy() -> float:
 var old_owner:Node = null
 func _ready() -> void:
 	icon_override = icon_override
-	print(combatant_name,": ",icon)
+	print(combatant_name,": ",icon.resource_path if icon else "null")
 	if old_owner:
 		Err.warn("Combatant %s already had old_owner: %s" % [self, old_owner])
 	old_owner = get_parent()
@@ -373,6 +373,7 @@ func remove_named_status_effects(status_effect_name:String) -> bool:
 
 func reset():
 	health = max_health
+	status_effects.clear()
 	clear_turn_phases()
 
 signal turn_started(combatant:Combatant)

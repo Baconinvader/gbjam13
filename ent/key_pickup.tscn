@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://dy1tixtj0sabp"]
+
+[ext_resource type="PackedScene" uid="uid://djuaxgfwg7o80" path="res://ent/pickup.tscn" id="1_ly5yf"]
+[ext_resource type="Texture2D" uid="uid://ni7xcc0ys23t" path="res://res/gfx/items/key_orange.tres" id="2_ly5yf"]
+
+[node name="KeyPickup" instance=ExtResource("1_ly5yf")]
+category = 2
+pickup_name = "key"
+
+[node name="static_sprite" parent="." index="0"]
+texture = ExtResource("2_ly5yf")

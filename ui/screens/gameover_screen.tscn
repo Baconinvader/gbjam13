@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://bjkb720uuikb4"]
+[gd_scene load_steps=4 format=3 uid="uid://bjkb720uuikb4"]
 
 [ext_resource type="PackedScene" uid="uid://cs325ktusplbh" path="res://ui/screens/screen.tscn" id="1_yehas"]
 [ext_resource type="Script" uid="uid://ccbfodbmih8vn" path="res://ui/screens/gameover_screen.gd" id="2_yehas"]
+[ext_resource type="PackedScene" uid="uid://ddes1vnntbloa" path="res://ui/gameover_settings_list.tscn" id="3_yehas"]
 
 [node name="GameoverScreen" instance=ExtResource("1_yehas")]
 script = ExtResource("2_yehas")
@@ -13,17 +14,24 @@ visible = true
 [node name="gameover_text" type="Label" parent="." index="3"]
 layout_mode = 0
 offset_right = 160.0
-offset_bottom = 144.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 10
 text = "Game Over"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="button_prompt" type="Label" parent="." index="4"]
+[node name="gameover_settings" parent="." index="4" instance=ExtResource("3_yehas")]
+offset_left = 32.0
+offset_top = 56.0
+offset_right = 136.0
+offset_bottom = 105.0
+
+[node name="button_prompt" type="Label" parent="." index="5"]
 layout_mode = 0
 offset_top = 96.0
 offset_right = 160.0
 offset_bottom = 144.0
-text = "PRESS START
-"
+text = "Load a Save, or press
+START to reset."
 horizontal_alignment = 1
 vertical_alignment = 1

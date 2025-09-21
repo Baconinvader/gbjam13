@@ -375,7 +375,7 @@ func make_change_effect(diff:int):
 
 	var effect_pos:Vector2 = $amount.position
 	effect_pos += Vector2(16,24)
-	Effect.make_text_effect(effect_text, G.PaletteColour.PURPLE, effect_pos, self)
+	#Effect.make_text_effect(effect_text, G.PaletteColour.PURPLE, effect_pos, self)
 	
 func _physics_process(delta: float) -> void:
 	if doing_use_flash or doing_equip_flash:

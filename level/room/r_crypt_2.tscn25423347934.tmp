@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=4 uid="uid://cvln3tq6gpjyp"]
+
+[ext_resource type="PackedScene" uid="uid://c4xcq8a5fqeur" path="res://level/room.tscn" id="1_65qsp"]
+[ext_resource type="Script" uid="uid://dv35p7m154h66" path="res://level/room/r_crypt_2.gd" id="2_7r2ca"]
+[ext_resource type="PackedScene" uid="uid://cvb1xd2bsuyk1" path="res://ent/door_entity.tscn" id="2_gl6kw"]
+[ext_resource type="PackedScene" uid="uid://cpg174j6tmis7" path="res://ent/trigger.tscn" id="4_odpl5"]
+[ext_resource type="PackedScene" uid="uid://utfa5pqki074" path="res://ent/creature/cat.tscn" id="5_73x5d"]
+[ext_resource type="PackedScene" uid="uid://bw0isp18ujsmn" path="res://ent/blocker_entity.tscn" id="6_odpl5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5mq6"]
+size = Vector2(64, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_odpl5"]
+size = Vector2(64, 16)
+
+[node name="Room" instance=ExtResource("1_65qsp")]
+script = ExtResource("2_7r2ca")
+
+[node name="tiles_floor" parent="tiles" index="0"]
+tile_map_data = PackedByteArray("AAAAAAAAAAAFAAwAAAABAAEAAAAFAAwAAAABAAIAAAAFAAwAAAACAAIAAAAFAAwAAAACAAMAAAAFAAwAAAAJAAgAAAAFAAwAAAAJAAcAAAAFAAwAAAAJAAYAAAAFAAwAAAAJAAUAAAAFAAwAAAAJAAQAAAAFAAwAAAAJAAMAAAAFAAwAAAAJAAIAAAAFAAwAAAAJAAEAAAAFAAwAAAAJAAAAAAAFAAwAAAAIAAgAAAAFAAwAAAAIAAcAAAAFAAwAAAAIAAYAAAAFAAwAAAAIAAUAAAAFAAwAAAAIAAQAAAAFAAwAAAAIAAMAAAAFAAwAAAAIAAIAAAAFAAwAAAAIAAEAAAAFAAwAAAAIAAAAAAAFAAwAAAAHAAgAAAAFAAwAAAAHAAcAAAAFAAwAAAAHAAYAAAAFAAwAAAAHAAUAAAAFAAwAAAAHAAQAAAAFAAwAAAAHAAMAAAAFAAwAAAAHAAIAAAAFAAwAAAAHAAEAAAAFAAwAAAAHAAAAAAAFAAwAAAAGAAgAAAAFAAwAAAAGAAcAAAAFAAwAAAAGAAYAAAAFAAwAAAAGAAUAAAAFAAwAAAAGAAQAAAAFAAwAAAAGAAMAAAAFAAwAAAAGAAIAAAAFAAwAAAAGAAEAAAAFAAwAAAAGAAAAAAAFAAwAAAAFAAgAAAAFAAwAAAAFAAcAAAAFAAwAAAAFAAYAAAAFAAwAAAAFAAUAAAAFAAwAAAAFAAQAAAAFAAwAAAAFAAMAAAAFAAwAAAAFAAIAAAAFAAwAAAAFAAEAAAAFAAwAAAAFAAAAAAAFAAwAAAAEAAgAAAAFAAwAAAAEAAcAAAAFAAwAAAAEAAYAAAAFAAwAAAAEAAUAAAAFAAwAAAAEAAQAAAAFAAwAAAAEAAMAAAAFAAwAAAAEAAIAAAAFAAwAAAAEAAEAAAAFAAwAAAAEAAAAAAAFAAwAAAADAAgAAAAFAAwAAAADAAcAAAAFAAwAAAADAAYAAAAFAAwAAAADAAUAAAAFAAwAAAADAAQAAAAFAAwAAAADAAMAAAAFAAwAAAADAAIAAAAFAAwAAAADAAEAAAAFAAwAAAADAAAAAAAFAAwAAAACAAgAAAAFAAwAAAACAAcAAAAFAAwAAAACAAYAAAAFAAwAAAACAAUAAAAFAAwAAAACAAQAAAAFAAwAAAACAAEAAAAFAAwAAAACAAAAAAAFAAwAAAABAAgAAAAFAAwAAAABAAcAAAAFAAwAAAABAAYAAAAFAAwAAAABAAUAAAAFAAwAAAABAAQAAAAFAAwAAAABAAMAAAAFAAwAAAABAAAAAAAFAAwAAAAAAAgAAAAFAAwAAAAAAAcAAAAFAAwAAAAAAAYAAAAFAAwAAAAAAAUAAAAFAAwAAAAAAAQAAAAFAAwAAAAAAAMAAAAFAAwAAAAAAAIAAAAFAAwAAAAAAAEAAAAFAAwAAAA=")
+
+[node name="tiles" parent="tiles" index="1"]
+tile_map_data = PackedByteArray("AAAJAAAAAAABAAQAAAAIAAAAAAABAAQAAAAHAAAAAAABAAQAAAACAAAAAAABAAQAAAAJAAgAAAABAAQAAAAJAAcAAAABAAQAAAAJAAYAAAABAAQAAAAJAAUAAAABAAQAAAAJAAIAAAABAAQAAAAJAAEAAAABAAQAAAAAAAgAAAABAAQAAAABAAgAAAABAAQAAAACAAgAAAABAAQAAAADAAgAAAABAAQAAAAGAAgAAAABAAQAAAAHAAgAAAABAAQAAAAIAAgAAAABAAQAAAAAAAIAAAABAAQAAAAAAAUAAAABAAQAAAAAAAYAAAABAAQAAAAAAAcAAAABAAQAAAAHAAIAAAABAAQAAAAHAAMAAAABAAQAAAAHAAUAAAABAAQAAAAHAAYAAAABAAQAAAAIAAUAAAABAAQAAAAHAAQAAAABAAQAAAACAAcAAAABAAQAAAAHAAcAAAABAAQAAAAIAAcAAAABAAQAAAABAAcAAAABAAQAAAABAAYAAAABAAQAAAAIAAYAAAABAAQAAAACAAYAAAABAAQAAAACAAIAAAABAAQAAAABAAIAAAABAAQAAAAAAAEAAAABAAQAAAAAAAAAAAABAAQAAAABAAAAAAABAAQAAAACAAEAAAABAAQAAAABAAEAAAABAAQAAAAHAAEAAAABAAQAAAAIAAIAAAABAAQAAAAIAAEAAAABAAQAAAAAAAMAAAABAAQAAAABAAMAAAABAAQAAAACAAMAAAABAAQAAAACAAQAAAABAAQAAAACAAUAAAABAAQAAAABAAUAAAABAAQAAAABAAQAAAABAAQAAAAAAAQAAAABAAQAAAAIAAMAAAABAAQAAAAJAAMAAAABAAQAAAAJAAQAAAABAAQAAAAIAAQAAAABAAQAAAAEAAgAAAABAAQAAAA=")
+
+[node name="DoorEntity" parent="entities" index="4" instance=ExtResource("2_gl6kw")]
+position = Vector2(88, 136)
+room_name = "c1"
+room_spawn_marker_name = "door_marker"
+lock_count = 0
+
+[node name="boss_trigger" parent="entities" index="5" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("4_odpl5")]
+trigger_col_shape = NodePath("shape")
+trigger_type = 0
+
+[node name="shape" type="CollisionShape2D" parent="entities/boss_trigger" index="4"]
+position = Vector2(80, 72)
+shape = SubResource("RectangleShape2D_n5mq6")
+
+[node name="win_trigger" parent="entities" index="6" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("4_odpl5")]
+trigger_col_shape = NodePath("shape")
+trigger_type = 0
+
+[node name="shape" type="CollisionShape2D" parent="entities/win_trigger" index="4"]
+position = Vector2(80, 8)
+shape = SubResource("RectangleShape2D_odpl5")
+
+[node name="cat" parent="entities" index="7" instance=ExtResource("5_73x5d")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(88, 8)
+
+[node name="boss_blocker" parent="entities" index="8" instance=ExtResource("6_odpl5")]
+unique_name_in_owner = true
+position = Vector2(80, 64)
+
+[node name="player_spawn_marker" parent="misc" index="0"]
+position = Vector2(72, 104)
+
+[node name="door_marker" type="Marker2D" parent="misc" index="1"]
+unique_name_in_owner = true
+position = Vector2(88, 118)
+
+[node name="cat_spawn_marker" type="Marker2D" parent="misc" index="2"]
+unique_name_in_owner = true
+position = Vector2(88, 118)
+
+[node name="cat_move_marker" type="Marker2D" parent="misc" index="3"]
+unique_name_in_owner = true
+position = Vector2(88, 88)
+
+[node name="dbg" parent="." index="5"]
+visible = false
+
+[connection signal="triggered" from="entities/boss_trigger" to="." method="_on_boss_trigger_triggered"]
+[connection signal="triggered" from="entities/win_trigger" to="." method="_on_win_trigger_triggered"]

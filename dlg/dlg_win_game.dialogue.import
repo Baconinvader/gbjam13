@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://b2w5cn2rnsnwb"
+path="res://.godot/imported/dlg_win_game.dialogue-29f89d3361ba3e1c077ab455a11ccdbf.tres"
+
+[deps]
+
+source_file="res://dlg/dlg_win_game.dialogue"
+dest_files=["res://.godot/imported/dlg_win_game.dialogue-29f89d3361ba3e1c077ab455a11ccdbf.tres"]
+
+[params]
+
+defaults=true
