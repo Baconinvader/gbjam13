@@ -1,37 +1,78 @@
 ~ start
 if g.flags.get("done_intro", false):
-	=> after_intro
+	=> done_intro
 else
 	=> intro
 
 ~ intro
 do g.flags["done_intro"] = true
-{{g.player_name}}: I wouldn't know
-Cat: hello there
-Cat: Why do they call it "oven" when you "of in" in the cold food out hot eat the food?
-Cat: ...
-- Help
+{{g.cat_name}}: Ah! A traveller!
+{{g.cat_name}}: It's not often I encounter something with sentience down in this place
+{{g.cat_name}}: I can't imagine you are here by choice?
+{{g.player_name}}: ...
+{{g.cat_name}}: What's wrong, cat got your tongue?
+- [Tutorial]
 	=> tutorial
-- Leave
+- [Skip Tutorial]
 	=> skip_tutorial
 	
 => END
 
 ~ tutorial
-Player: Not sure I understand.
-Cat: Take this deck of cards.
-Player: Oh.
-=> finish
+{{g.cat_name}}: Ah, you've been struck down by a terrible misfortune, haven't you?
+{{g.player_name}}: It happens.
+{{g.cat_name}}: Indeed! I can feel the unpropitious energies swirling around you as we speak
+{{g.cat_name}}: What a horrible night to have a curse. Haha.
+{{g.player_name}}: A curse?
+{{g.cat_name}}: Just a turn of phrase, though whether your circumstanstances are predestined,
+{{g.cat_name}}: or purely happenstance, is doubtless of minimal comfort to you.
+{{g.player_name}}: I've certainly had better nights.
+{{g.cat_name}}: Indeed! Still, your tenacity inspires me. I have a soft spot for the unfortunate.
+{{g.cat_name}}: Here, take this deck of cards.
+Got Deck of Cards.
+do g.flags["got_deck"] = true
+{{g.cat_name}}: It will offer you limited protection against the more rowdy creatures of this domain.
+{{g.player_name}}: Thanks... I think?
+{{g.cat_name}}: When engaged in combat with such adversaries, the cards you draw will allow you to inflict injury and distress
+{{g.cat_name}}: upon your opponent. Or alternatively, bless yourself with preternatural support and recovery.
+{{g.player_name}}: So the cards will help me to fight things?
+{{g.cat_name}}: That's the spirit. Though you'll only be able to wield so many at once. Press START and navigate to the top-most option,
+{{g.cat_name}}: to modify your current arrangement of cards. Pressing SELECT will typically return you from any screen you are in,
+{{g.cat_name}}: back to the present moment.
+{{g.cat_name}}: With time and practice, I'm sure your energies will... attune with the deck. Giving you greater strength.
+{{g.player_name}}: Fight monsters to grow stronger?
+{{g.cat_name}}: Now you're thinking like one of us.
+{{g.cat_name}}: You'll be able to find more cards scattered around the environment, and in the care of various merchants who may be willing to trade.
+{{g.player_name}}: Thanks. But I think what I really want is to leave.
+{{g.cat_name}}: Of course! But I'm afraid leaving will be a rather proactive affair on your part.
+=> after_intro
 
 ~ skip_tutorial
-Player: I think I understand.
-Cat: Then clearly we are both wasting time with our little charades.
-=> finish
+{{g.cat_name}}: Then clearly we are both wasting time with our little charades.
+{{g.cat_name}}: Here.
+Got Deck of Cards.
+do g.flags["got_deck"] = true
+{{g.cat_name}}: You know what needs to be done.
+=> after_intro
 
 ~ after_intro
-Cat: Still here, are we?
-Cat: I'm afraid the denizens of the night have far more patience
-Than you.
+{{g.cat_name}}: The exit is blocked by some doors that remain locked and innaccessible to me.
+{{g.cat_name}}: And to you, of course.
+{{g.cat_name}}: The keys are within the remains of some of the inhabitants of this land.
+{{g.cat_name}}: Seek them out and you may be able to gain possession of them yourself.
+{{g.cat_name}}: Be warned though, this is a land where the dead are not so willing
+{{g.cat_name}}: to deprive themselves of their possessions.
+=> finish
+
+~ done_intro
+{{g.cat_name}}: Still here, are we?
+{{g.cat_name}}: I'm afraid the denizens of the night have far more patience than you.
+{{g.cat_name}}: Stalling won't do you much good, I'm afraid.
+{{g.player_name}}: ...
+{{g.cat_name}}: Remember, press START if you want to modify your arrangement of cards.
+{{g.cat_name}}: Though you may need to collect some more first.
+{{g.cat_name}}: Typically, I find them scattered around in the most unusual places.
+=> finish
 
 ~ finish
 => END

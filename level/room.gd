@@ -60,8 +60,12 @@ func _set_rng_seed(val:int):
 var rng:RandomNumberGenerator = null
 
 var player_spawn_pos:Vector2:
-	get: return %player_spawn_marker.position if %player_spawn_marker else Vector2(3,3)*g.TS
-
+	get:
+		var marker:Marker2D = get_node_or_null("%player_spawn_marker")
+		if not marker:
+			return Vector2(3,3)*g.TS
+		else:
+			return marker.position
 ## Get all Entity objects in room
 var entities:Array[Entity]:get=_get_entities
 func _get_entities() -> Array[Entity]:

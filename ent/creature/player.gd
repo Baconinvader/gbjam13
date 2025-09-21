@@ -57,6 +57,9 @@ func do_player_action_updates():
 		room_ent.update_player_action()
 		
 func _input(ev: InputEvent) -> void:
+	if not room or g.text_box.dialogue_line:
+		return
+	
 	if ev.is_action_pressed("start"):
 		var pause_screen:PauseScreen = Screen.create_from_name("pause_screen")
 		pause_screen.start()
@@ -84,6 +87,7 @@ func finish_die():
 func _on_reset():
 	# Reset level
 	combatant.player_levels_dict[1].set_as_current()
+	inventory.clear()
 	
 #func get_save_custom_data() -> Dictionary:
 #	var dat:Dictionary = super()

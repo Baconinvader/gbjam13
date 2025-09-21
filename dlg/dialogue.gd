@@ -28,13 +28,18 @@ class GameState:
 func set_text(text):
 	Sound.play("talk")
 	var text_resource = as_res(text)
+	
 	g.text_box.start(text_resource, "", [GameState.new()])
 	
 	# Since g.text_box not set on _ready
 	if not g.text_box.dialogue_ended.is_connected(_on_text_box_dialogue_ended):
 		g.text_box.dialogue_ended.connect(_on_text_box_dialogue_ended)
 	
-func _on_text_box_dialogue_ended(_res:DialogueResource):
+func _on_text_box_dialogue_ended(res:DialogueResource):
+	if res:
+		if "dlg_cat_" in res.resource_path:
+			cat_convo_ended.emit(g.last_cat_convo)
+		
 	if text_queue:
 		set_text(text_queue.pop_front())
 	
@@ -47,7 +52,9 @@ func queue_text(text):
 	
 ## Starts dialogue with THE FELINE
 func talk_to_cat(convo_name:String):
+	g.last_cat_convo = convo_name
 	queue_text(load("res://dlg/dlg_cat_%s.dialogue" % convo_name))
+signal cat_convo_ended(convo_name:String)
 	
 ## Gives the player the specified Card and tells them
 func give_card(card:Card) -> String:

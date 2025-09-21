@@ -123,6 +123,7 @@ layout_mode = 2
 focus_mode = 0
 theme = ExtResource("2_hh5wg")
 text = "Response Example"
+autowrap_mode = 2
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
 [connection signal="spoke" from="Balloon/text_container/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/DialogueLabel" to="." method="_on_dialogue_label_spoke"]

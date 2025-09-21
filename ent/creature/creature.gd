@@ -152,6 +152,10 @@ func _on_collision_res(res:KinematicCollision2D):
 		snap_to_nearest_tile()
 	ending_movement = false
 		
+func check_can_interact() -> bool:
+	if not super(): return false
+	if doing_movement or ending_movement: return false
+	return true
 	
 func _on_entity_tile_changed(old_tile: Vector2i) -> void:
 	super(old_tile)
@@ -180,3 +184,7 @@ func snap_to_nearest_tile():
 	#		tile_pos = tile_pos
 	#	_:
 	#		tile_pos = old_tile_pos
+	
+func interact():
+	super()
+	facing_tile_pos = g.player.current_tile_pos

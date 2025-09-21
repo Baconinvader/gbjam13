@@ -67,6 +67,7 @@ position = Vector2(136, 56)
 
 [node name="DialogueTrigger" parent="entities" index="15" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("10_a6xoc")]
 position = Vector2(24, 16)
+debug_tile_colour = Color(0, 1, 0, 0.74902)
 trigger_col_shape = NodePath("col2")
 solid = true
 interact_text = "Player: WTF
@@ -75,6 +76,7 @@ This is some cool dialogue
 	1
 - Nah
 	2"
+move_sound_names = Array[String](["world/Footstep_1"])
 
 [node name="col2" type="CollisionShape2D" parent="entities/DialogueTrigger" index="4"]
 position = Vector2(19, 0)
@@ -82,6 +84,7 @@ shape = SubResource("RectangleShape2D_m7848")
 
 [node name="Cat" parent="entities" index="16" instance=ExtResource("10_dup66")]
 position = Vector2(24, 72)
+move_sound_names = Array[String](["world/Footstep_1"])
 
 [node name="test_door_spawn" type="Marker2D" parent="misc" index="0"]
 position = Vector2(72, 88)

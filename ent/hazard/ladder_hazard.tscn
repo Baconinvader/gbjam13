@@ -6,7 +6,6 @@
 [node name="LadderHazard" instance=ExtResource("1_886o6")]
 damage = 1.45519e-11
 luck_decrease = 3.0
-move_sound_names = Array[String]([])
 
 [node name="static_sprite" parent="." index="0"]
 texture = ExtResource("2_6nodh")

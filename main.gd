@@ -74,7 +74,10 @@ func take_player():
 	
 func update_player():
 	create_or_update_level()
+	
+	g.player.emit_tile_changed_on_room_set = false
 	g.room.add_entity(g.player)
+	g.player.emit_tile_changed_on_room_set = true
 	
 	g.player.position = g.room.player_spawn_pos
 	g.player.tile_pos = g.player.tile_pos

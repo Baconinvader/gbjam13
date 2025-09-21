@@ -11,7 +11,6 @@ size = Vector2(32, 32)
 script = ExtResource("2_3gsc0")
 trigger_col_shape = NodePath("shape")
 trigger_type = 3
-move_sound_names = Array[String]([])
 do_save = false
 
 [node name="shape" type="CollisionShape2D" parent="." index="3"]

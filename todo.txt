@@ -5,14 +5,17 @@ remove prof
 
 
 room.start fix
-card effects
+enemy vibrate fix
+
+card/damage effects
+win gfx
 environment
 more cards
 items?
-saving
-settings
-player death/reset (inc. inventory reset)
+keybinds
 tutorial
 more enemies
 
-meow
+meow sfx
+interact
+interact_popup

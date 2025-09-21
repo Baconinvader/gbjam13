@@ -9,6 +9,12 @@ func _get_player_combatant() -> PlayerCombatant:
 var player_name:String:get=_get_player_name
 func _get_player_name() -> String:
 	return player.combatant.combatant_name if player else "[Player]"
+	
+### Cat info
+var last_cat_convo:String = ""
+var cat_name:String:
+	get:
+		return "Cat"
 
 ## Global currency symbol
 const CUR:String = "$"

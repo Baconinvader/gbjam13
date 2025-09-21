@@ -24,7 +24,7 @@ var resource: DialogueResource:
 		var old_val:DialogueResource = resource
 		resource = val
 		if old_val and not resource and dialogue_line:
-			dialogue_ended.emit(null)
+			dialogue_ended.emit(old_val)
 
 ## Temporary game states
 var temporary_game_states: Array = []

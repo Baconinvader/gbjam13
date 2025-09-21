@@ -42,9 +42,7 @@ unique_name_in_owner = true
 [node name="move_room_up" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
 unique_name_in_owner = true
 position = Vector2(80, -16)
-debug_tile_colour = Color(1, 0, 0, 0.75)
 trigger_col_shape = NodePath("shape")
-move_sound_names = Array[String]([])
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_up"]
 shape = SubResource("RectangleShape2D_av7jm")
@@ -52,9 +50,7 @@ shape = SubResource("RectangleShape2D_av7jm")
 [node name="move_room_down" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
 unique_name_in_owner = true
 position = Vector2(80, 160)
-debug_tile_colour = Color(1, 0, 0, 0.75)
 trigger_col_shape = NodePath("shape")
-move_sound_names = Array[String]([])
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_down"]
 shape = SubResource("RectangleShape2D_mm7qs")
@@ -62,9 +58,7 @@ shape = SubResource("RectangleShape2D_mm7qs")
 [node name="move_room_left" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
 unique_name_in_owner = true
 position = Vector2(-16, 72)
-debug_tile_colour = Color(1, 0, 0, 0.75)
 trigger_col_shape = NodePath("shape")
-move_sound_names = Array[String]([])
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_left"]
 shape = SubResource("RectangleShape2D_d4eye")
@@ -72,9 +66,7 @@ shape = SubResource("RectangleShape2D_d4eye")
 [node name="move_room_right" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
 unique_name_in_owner = true
 position = Vector2(176, 72)
-debug_tile_colour = Color(1, 0, 0, 0.75)
 trigger_col_shape = NodePath("shape")
-move_sound_names = Array[String]([])
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_right"]
 shape = SubResource("RectangleShape2D_ddl07")
