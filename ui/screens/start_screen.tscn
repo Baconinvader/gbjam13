@@ -1,8 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://bu3hn47t5bulr"]
+[gd_scene load_steps=6 format=3 uid="uid://bu3hn47t5bulr"]
 
 [ext_resource type="PackedScene" uid="uid://cs325ktusplbh" path="res://ui/screens/screen.tscn" id="1_0gvs3"]
 [ext_resource type="Script" uid="uid://cklrqqou3060v" path="res://ui/screens/start_screen.gd" id="2_jtwnf"]
 [ext_resource type="Texture2D" uid="uid://6ir48tsl66ww" path="res://res/gfx/ui/start_screen_bg.tres" id="3_jfnbo"]
+[ext_resource type="Texture2D" uid="uid://dduro1ip88hti" path="res://res/gfx/ui/actions/action_icon_start.tres" id="4_jfnbo"]
+[ext_resource type="PackedScene" uid="uid://3ja6cuf6kne7" path="res://ui/start_settings_list.tscn" id="4_ln2g4"]
 
 [node name="StartScreen" instance=ExtResource("1_0gvs3")]
 script = ExtResource("2_jtwnf")
@@ -19,14 +21,32 @@ visible = false
 
 [node name="button_prompt" type="Label" parent="." index="3"]
 layout_mode = 0
-offset_top = 96.0
+offset_top = 77.0
 offset_right = 160.0
-offset_bottom = 144.0
+offset_bottom = 92.0
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_constants/shadow_outline_size = 1
-theme_override_font_sizes/font_size = 8
-text = "PRESS START
+theme_override_font_sizes/font_size = 5
+text = "d-pad -Select, A - load
 "
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="files" parent="." index="4" instance=ExtResource("4_ln2g4")]
+offset_left = 8.0
+offset_top = 88.0
+offset_right = 152.0
+offset_bottom = 153.0
+
+[node name="start_prompt" type="TextureRect" parent="." index="5"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.1
+anchor_bottom = 0.111
+offset_bottom = 0.0159988
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_jfnbo")
+stretch_mode = 2

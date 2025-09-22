@@ -25,7 +25,6 @@ remove_unused_sprite = true
 
 [node name="flesher" parent="entities" index="7" instance=ExtResource("3_s64lg")]
 position = Vector2(40, 104)
-battle_cooldown = 5.0
 
 [node name="shop_basic" parent="entities" index="8" instance=ExtResource("4_s64lg")]
 position = Vector2(104, 56)

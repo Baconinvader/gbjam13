@@ -4,5 +4,6 @@
 
 [node name="EnemyZombieCombatant" instance=ExtResource("1_pm6d7")]
 luck_test_chance = 1.0
+music_name = "battle3"
 combatant_name = "Zombie"
 max_health = 1.0

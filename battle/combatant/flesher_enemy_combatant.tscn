@@ -4,5 +4,6 @@
 
 [node name="EnemyFlesherCombatant" instance=ExtResource("1_5ivgl")]
 luck_test_chance = 1.0
+music_name = "battle3"
 combatant_name = "Flesher"
 max_health = 1.0

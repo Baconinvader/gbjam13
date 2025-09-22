@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://3ja6cuf6kne7"]
+
+[ext_resource type="PackedScene" uid="uid://tscevswuljbq" path="res://ui/settings_list.tscn" id="1_0ppsf"]
+[ext_resource type="Script" uid="uid://boh08761ubn3i" path="res://ui/gameover_settings_list.gd" id="2_v4hft"]
+[ext_resource type="PackedScene" uid="uid://clkxjwn6880ds" path="res://ui/new_game_settings_control.tscn" id="3_v4hft"]
+
+[node name="StartSettingsList" instance=ExtResource("1_0ppsf")]
+offset_right = 144.0
+script = ExtResource("2_v4hft")
+highlight_next_action = null
+highlight_prev_action = null
+
+[node name="master_vol" parent="list" index="0"]
+visible = false
+
+[node name="sfx_vol" parent="list" index="1"]
+visible = false
+
+[node name="music_vol" parent="list" index="2"]
+visible = false
+
+[node name="new_game" parent="list" index="3" instance=ExtResource("3_v4hft")]
+custom_minimum_size = Vector2(96, 6)
+layout_mode = 2
+
+[node name="save_slot1" parent="list" index="4"]
+custom_minimum_size = Vector2(32, 12)
+can_save = false
+setting_name = "Load Slot 1"
+
+[node name="save_slot2" parent="list" index="5"]
+custom_minimum_size = Vector2(32, 12)
+can_save = false
+setting_name = "Load Slot 2"
+
+[node name="save_slot3" parent="list" index="6"]
+custom_minimum_size = Vector2(32, 12)
+can_save = false
+setting_name = "Load Slot 3"

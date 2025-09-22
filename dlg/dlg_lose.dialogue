@@ -1,6 +1,4 @@
 ~ start
 You lost...
-It's the end.
-done.
 do g.player.finish_die()
 => END

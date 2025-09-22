@@ -12,7 +12,6 @@ tile_map_data = PackedByteArray("AAAJAAAAAAAOAAYAAAAIAAAAAAALAAoAAAAHAAAAAAALAAo
 
 [node name="skeleton" parent="entities" index="4" instance=ExtResource("2_niu5h")]
 position = Vector2(120, 72)
-battle_cooldown = 5.0
 
 [node name="key_purple" parent="entities" index="5" instance=ExtResource("3_al6wi")]
 position = Vector2(136, 88)

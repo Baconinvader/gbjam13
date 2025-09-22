@@ -90,6 +90,7 @@ func _set_enabled(val:bool):
 ## Set by screens, dialogue, etc
 var process_locks:int = 0:set=_set_process_locks
 func _set_process_locks(val:int):
+	
 	if val < 0:
 		Err.err("Unexpected value for Level %s process_locks: %d" % [self, val])
 		process_locks = 0
@@ -99,11 +100,15 @@ func _set_process_locks(val:int):
 		enabled = false
 	else:
 		enabled = true
+	print("p locks: ",process_locks)
+	if process_locks > 1:
+		pass
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 		
+	if g.current_screen: process_locks = 1
 	setup()
 
 		
@@ -147,6 +152,9 @@ func setup():
 	g.screen_added.connect(_on_screen_added)
 	g.screen_removed.connect(_on_screen_removed)
 	
+	#DialogueManager.dialogue_started.connect(_on_text_box_dialogue_started)
+	#DialogueManager.dialogue_ended.connect(_on_text_box_dialogue_ended)
+	
 	g.text_box.dialogue_started.connect(_on_text_box_dialogue_started)
 	g.text_box.dialogue_ended.connect(_on_text_box_dialogue_ended)
 	
@@ -189,14 +197,20 @@ func _on_current_screen_set(_old_screen:Screen):
 	pass
 func _on_screen_added(_screen:Screen):
 	process_locks += 1
+	print("SCREEN ADD")
 func _on_screen_removed(_screen:Screen):
 	process_locks -= 1
+	print("SCREEN REM")
 		
 func _on_text_box_dialogue_started(_res:DialogueResource):
+	if g.battle_manager: return
 	process_locks += 1
+	print("DLG STARTED", _res.resource_path)
 	
 func _on_text_box_dialogue_ended(_res:DialogueResource):
+	if g.battle_manager: return
 	process_locks -= 1
+	print("DLG ENDED", _res.resource_path)
 	
 func _to_string() -> String:
 	var s:String = "-INV_LVL-"

@@ -25,8 +25,8 @@ func _ready() -> void:
 		
 func can_highlight() -> bool:
 	if not super(): return false
-	if not can_save and not save_exists:
-		return false
+	#if not can_save and not save_exists:
+	#	return false
 	return true
 	
 func update_info():
@@ -43,7 +43,7 @@ func _input(ev: InputEvent) -> void:
 	if not highlighted:
 		return
 		
-	if ev.is_action_pressed("a") and can_save:
+	if ev.is_action_pressed("b") and can_save:
 		Save.save_to_file(save_name)
 		
 		update_info()
@@ -52,12 +52,17 @@ func _input(ev: InputEvent) -> void:
 		t.tween_callback(update_info)
 		
 		Sound.play("button_select")
-	elif ev.is_action_pressed("b"):
+	elif ev.is_action_pressed("a"):
 		if save_exists:
-			g.level.queue_save = Save.load_from_file(save_name, false)
-			while g.current_screen:
-				g.current_screen.free()
+			if g.level:
+				g.level.queue_save = Save.load_from_file(save_name, false)
+			else:
+				Save.load_from_file(save_name, true)
 			Sound.play("button_select")
 		else:
-			Sound.play("fail")
+			g.reset.emit()
+			g.save_loaded.emit(null)
+			#Save.save_to_file(save_name)
+			Sound.play("button_select")
+			
 		

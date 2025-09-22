@@ -1,8 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://ddes1vnntbloa"]
+[gd_scene load_steps=4 format=3 uid="uid://ddes1vnntbloa"]
 
 [ext_resource type="PackedScene" uid="uid://tscevswuljbq" path="res://ui/settings_list.tscn" id="1_yedi1"]
+[ext_resource type="Script" uid="uid://boh08761ubn3i" path="res://ui/gameover_settings_list.gd" id="2_2gpel"]
+[ext_resource type="PackedScene" uid="uid://clkxjwn6880ds" path="res://ui/new_game_settings_control.tscn" id="3_00xkb"]
 
 [node name="GameoverSettingsList" instance=ExtResource("1_yedi1")]
+script = ExtResource("2_2gpel")
+highlight_next_action = null
+highlight_prev_action = null
 
 [node name="master_vol" parent="list" index="0"]
 visible = false
@@ -12,3 +17,18 @@ visible = false
 
 [node name="music_vol" parent="list" index="2"]
 visible = false
+
+[node name="new_game" parent="list" index="3" instance=ExtResource("3_00xkb")]
+layout_mode = 2
+
+[node name="save_slot1" parent="list" index="4"]
+can_save = false
+setting_name = "Load Slot 1"
+
+[node name="save_slot2" parent="list" index="5"]
+can_save = false
+setting_name = "Load Slot 2"
+
+[node name="save_slot3" parent="list" index="6"]
+can_save = false
+setting_name = "Load Slot 3"

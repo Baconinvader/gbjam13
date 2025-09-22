@@ -15,11 +15,9 @@ tile_map_data = PackedByteArray()
 
 [node name="beezlebug" parent="entities" index="5" instance=ExtResource("2_ckm7i")]
 position = Vector2(24, 88)
-battle_cooldown = 5.0
 
 [node name="beezlebug2" parent="entities" index="6" instance=ExtResource("2_ckm7i")]
 position = Vector2(120, 88)
-battle_cooldown = 5.0
 
 [node name="money_20v" parent="entities" index="7" instance=ExtResource("3_ivufs")]
 position = Vector2(24, 120)

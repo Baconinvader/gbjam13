@@ -25,10 +25,11 @@ class_name TextBox
 var resource: DialogueResource:
 	set(val):
 		var old_val:DialogueResource = resource
+		#print("setting dlg res: ",val.resource_path if val else "---"," [",old_val.resource_path if old_val else "---", "]")
 		resource = val
 		if old_val and not resource:
-			if dialogue_line:
-				dialogue_ended.emit(old_val)
+			#if dialogue_line:
+			dialogue_ended.emit(old_val)
 
 ## Temporary game states
 var temporary_game_states: Array = []
@@ -56,6 +57,8 @@ var dialogue_line: DialogueLine:get=_get_dialogue_line,set=_set_dialogue_line
 func _get_dialogue_line() -> DialogueLine:
 	return dialogue_line
 func _set_dialogue_line(value:DialogueLine):
+	#print("setting dlg line: ",value.text if value else "---", "[",resource.resource_path if resource else "---","]")
+		
 	if value:
 		if hide_on_no_line:
 			visible = true
@@ -206,8 +209,9 @@ func apply_dialogue_line() -> void:
 
 ## Go to the next line
 func next(next_id: String) -> void:
-	if not is_instance_valid(resource):
-		return
+	#print("next ",next_id,": ",dialogue_line.text if dialogue_line else "---")
+	#if not is_instance_valid(resource):
+	#	print("no Res")
 	self.dialogue_line = await resource.get_next_dialogue_line(next_id, temporary_game_states)
 
 
@@ -248,6 +252,7 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 		if skip_button_was_pressed:
 			get_viewport().set_input_as_handled()
 			dialogue_label.skip_typing()
+			#print("skip")
 			return
 
 	if not is_waiting_for_input: return
@@ -264,6 +269,7 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 	if next_action and event.is_action_pressed(next_action):
 		if get_viewport().gui_get_focus_owner() == balloon or not can_have_focus:
 			next(dialogue_line.next_id)
+			
 
 
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:

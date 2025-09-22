@@ -5,6 +5,7 @@
 [node name="EnemySkeletonCombatant" instance=ExtResource("1_afmq3")]
 win_experience = 20.0
 win_money = 10.0
+music_name = "battle1"
 combatant_name = "Skeleton"
 max_health = 10.0
 base_damage = 2.0

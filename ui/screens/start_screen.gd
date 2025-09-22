@@ -2,10 +2,13 @@ extends Screen
 
 class_name StartScreen
 
-func _input(ev: InputEvent) -> void:
-	super(ev)
-	if current and ev.is_action_pressed("start"):
+func _on_save_loaded(dat:SaveData):
+	super(dat)
+	if current:
 		Sound.play("button_select")
-		g.reset.emit()
 		queue_free()
 		get_viewport().set_input_as_handled()
+		#g.reset.emit()
+
+	
+		

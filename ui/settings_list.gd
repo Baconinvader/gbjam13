@@ -37,8 +37,15 @@ func _set_highlighted_index(val:int):
 	update_highlight_info(old_highlighted_index)
 	
 func update_highlight_info(old_index:int):
-	if old_index != -1: settings[old_index].highlighted = false
-	settings[_highlighted_index].highlighted = true
+	if old_index != -1:settings[old_index].highlighted = false
+	
+	
+	if _highlighted_index != -1:
+		settings[_highlighted_index].highlighted = true
+	else:
+		for sc:SettingsControl in settings:
+			sc.highlighted = false
+		
 	highlighted_index_set.emit(old_index)
 	if highlighted_index != old_index:
 		Sound.play("dialog_character_reveal")
@@ -52,30 +59,36 @@ func _ready() -> void:
 func _on_settings_val_changed(_control:SettingsControl, _old_val):
 	pass
 
+func highlight_next():
+	var cs:Array[SettingsControl] = settings
+	var new_i:int = (highlighted_index + 1) % settings.size()
+	while new_i < cs.size() and not cs[new_i].can_highlight():
+		new_i += 1
+	if new_i < cs.size() and cs[new_i].can_highlight():
+		highlighted_index = new_i
+	else:
+		highlighted_index = -1
+
+func highlight_prev():
+	var cs:Array[SettingsControl] = settings
+	var new_i:int
+	if highlighted_index == -1 or highlighted_index == 0:
+		new_i = cs.size() -1
+	else :
+		new_i = highlighted_index - 1
+		
+	while new_i >= 0 and not cs[new_i].can_highlight():
+		new_i -= 1
+		
+	if new_i >= 0 and cs[new_i].can_highlight():
+		highlighted_index = new_i
+	else:
+		highlighted_index = -1
+
 func _input(ev: InputEvent) -> void:
 	
 	if highlight_next_action and ev.is_action_pressed(highlight_next_action):
-		var cs:Array[SettingsControl] = settings
-		var new_i:int = (highlighted_index + 1) % settings.size()
-		while new_i < cs.size() and not cs[new_i].can_highlight():
-			new_i += 1
-		if new_i < cs.size():
-			highlighted_index = new_i
-		else:
-			highlighted_index = -1
+		highlight_next()
 		
 	elif highlight_prev_action and ev.is_action_pressed(highlight_prev_action):
-		var cs:Array[SettingsControl] = settings
-		var new_i:int
-		if highlighted_index == -1 or highlighted_index == 0:
-			new_i = cs.size() -1
-		else :
-			new_i = highlighted_index - 1
-			
-		while new_i >= 0 and not cs[new_i].can_highlight():
-			new_i -= 1
-			
-		if new_i >= 0:
-			highlighted_index = new_i
-		else:
-			highlighted_index = -1
+		highlight_prev()

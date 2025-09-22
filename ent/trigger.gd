@@ -202,9 +202,12 @@ func _input(ev: InputEvent) -> void:
 		return
 		
 	if ev.is_action_pressed(trigger_action):
-		for triggerer:Entity in triggerers:
-			do_trigger(triggerer)
-			get_viewport().set_input_as_handled()
+		do_trigger_action()
+		
+func do_trigger_action():
+	for triggerer:Entity in triggerers:
+		do_trigger(triggerer)
+		
 		
 func _draw() -> void:
 	if not DEBUG:

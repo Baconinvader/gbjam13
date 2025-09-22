@@ -16,7 +16,7 @@ func as_res(text) -> DialogueResource:
 	var text_resource:DialogueResource
 	if text is String:
 		# Convert to resource
-		text_resource = DialogueManager.create_resource_from_text("~ start\n%s" % text)
+		text_resource = DialogueManager.create_resource_from_text("~ st\n%s" % text)
 	else:
 		text_resource = text
 	return text_resource
@@ -26,6 +26,7 @@ class GameState:
 
 ## Set the global text box text
 func set_text(text):
+	#print("setting: ",text)
 	Sound.play("talk")
 	var text_resource = as_res(text)
 	
@@ -36,23 +37,26 @@ func set_text(text):
 		g.text_box.dialogue_ended.connect(_on_text_box_dialogue_ended)
 	
 func _on_text_box_dialogue_ended(res:DialogueResource):
-	var tb = g.main.text_box
+	
 	
 	waiting_for_end = res
-	if not g.main.text_box.is_waiting_for_input:
-		_on_finished_waiting_for_input(res)
-	else:
-		DialogueManager.dialogue_ended.connect(_on_finished_waiting_for_input, CONNECT_ONE_SHOT)
-		var panic_tween:Tween = create_tween()
-		panic_tween.tween_interval(2.0)
-		panic_tween.tween_callback(_on_panic_tween_ended)
+	_on_finished_waiting_for_input(res)
+	#if not g.main.text_box.is_waiting_for_input:
+	#	_on_finished_waiting_for_input(res)
+	#else:
+	#	DialogueManager.dialogue_ended.connect(_on_finished_waiting_for_input, CONNECT_ONE_SHOT)
+	#	var panic_tween:Tween = create_tween()
+	#	panic_tween.tween_interval(2.0)
+	#	panic_tween.tween_callback(_on_panic_tween_ended)
 	
 var waiting_for_end:DialogueResource = null
 func _on_panic_tween_ended():
 	if waiting_for_end:
-		_on_finished_waiting_for_input(waiting_for_end)
+		var tb = g.main.text_box
+		#_on_finished_waiting_for_input(waiting_for_end)
 	
 func _on_finished_waiting_for_input(res:DialogueResource):
+	#print("finished ",res," ",res.resource_path if res else "---")
 	waiting_for_end = null
 	if res:
 		if "dlg_cat_" in res.resource_path:

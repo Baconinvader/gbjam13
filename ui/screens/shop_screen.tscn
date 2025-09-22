@@ -25,6 +25,8 @@ offset_left = 80.0
 offset_top = 40.0
 offset_right = 144.0
 offset_bottom = 104.0
+grow_horizontal = 1
+grow_vertical = 1
 card_offset = Vector2(32, 24)
 
 [node name="card_info" parent="." index="4" instance=ExtResource("5_2vnls")]

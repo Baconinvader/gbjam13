@@ -51,6 +51,9 @@ func _ready():
 	
 func _on_reset():
 	
+	#while g.current_screen and is_instance_valid(g.current_screen) and not g.current_screen.is_queued_for_deletion():
+	#	g.current_screen.free()
+	
 	var old_process_locks:int
 	var had_level:bool = false
 	if g.level:
@@ -65,7 +68,11 @@ func _on_reset():
 	
 # Used to reparent the player to stop it from being freed
 func take_player():
+	print(get_node_or_null("player_temp") )
+	print(g.player.get_parent(), " ", $player_temp.is_node_ready() )
+	print($player_temp.is_node_ready())
 	if g.player.get_parent():
+		print(g.player.get_parent())
 		g.player.owner = $player_temp
 		g.player.reparent($player_temp)
 	else:

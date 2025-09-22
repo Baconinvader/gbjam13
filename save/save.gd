@@ -35,6 +35,9 @@ static func create_save() -> SaveData:
 	
 ## Load game state from Resource
 static func load_from_save(dat:SaveData):
+	if not g.level:
+		g.reset.emit()
+		
 	# Bit of a hack
 	g.main.take_player()
 	
@@ -46,6 +49,8 @@ static func load_from_save(dat:SaveData):
 	var player_room:Room = g.level.room_dict[dat.player_data.custom_data["room_name"]]
 	player_room.add_entity(g.player, true, dat.player_data.tile_pos)
 	g.player.load_data_ready(dat.player_data)
+	
+	g.save_loaded.emit(dat)
 	
 ## Get full path for a save given it's name
 static func get_save_path(save_name:String) -> String:

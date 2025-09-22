@@ -23,6 +23,7 @@ signal val_changed(control:SettingsControl, old_val)
 
 func _ready() -> void:
 	update_info()
+	highlighted = highlighted
 
 ## Whether or not highlighting can occur
 func can_highlight() -> bool:
@@ -37,4 +38,4 @@ func _draw() -> void:
 	if highlighted:
 		var r:Rect2 = get_rect()
 		r.position = Vector2.ZERO
-		draw_rect(r, g.get_palette_colour(highlight_colour_index), false, 2)
+		#draw_rect(r, g.get_palette_colour(highlight_colour_index), false, 2)

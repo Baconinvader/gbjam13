@@ -51,19 +51,19 @@ Left - Lower
 Right - Raise"
 
 [node name="save_slot1" parent="list" instance=ExtResource("3_mgjbu")]
-custom_minimum_size = Vector2(32, 12)
+custom_minimum_size = Vector2(32, 16)
 layout_mode = 2
 save_name = "slot1"
 setting_name = "Save Slot 1"
 
 [node name="save_slot2" parent="list" instance=ExtResource("3_mgjbu")]
-custom_minimum_size = Vector2(32, 12)
+custom_minimum_size = Vector2(32, 16)
 layout_mode = 2
 save_name = "slot2"
 setting_name = "Save Slot 2"
 
 [node name="save_slot3" parent="list" instance=ExtResource("3_mgjbu")]
-custom_minimum_size = Vector2(32, 12)
+custom_minimum_size = Vector2(32, 16)
 layout_mode = 2
 save_name = "slot3"
 setting_name = "Save Slot 3"

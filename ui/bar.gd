@@ -139,7 +139,7 @@ func _draw() -> void:
 			if shown_val + val_per_block > last_val:
 				break
 				
-		if shown_val + val_per_block <= last_val:
+		if shown_val <= last_val:
 			if block_full_tex:
 				draw_texture(block_full_tex, rect.position)
 			else:

@@ -16,7 +16,7 @@ const ENEMY_CONTESTANT_BASE_PATH:String = "res://battle/enemy/"
 @export_range(0,5,1.0) var win_money_variance:float = 0.0
 
 ## Name of music track to play on encounter
-@export var music_name:String = "battle1"
+@export var music_name:String = "battle3"
 
 @export var can_escape:bool = true
 

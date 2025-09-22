@@ -13,6 +13,8 @@ const SCREEN_BASE_PATH:String = "res://ui/screens/"
 ## If set, sound played when leaving screen
 @export var exit_sound_name:String = "screen_exit"
 
+@export var free_on_save_loaded:bool = true
+
 ## Whether this Screen is g.current_screen
 var current:bool = false:set=_set_current
 func _set_current(val:bool):
@@ -59,6 +61,12 @@ func start(deferred:bool=false):
 		g.main.screen_base_node.add_child.call_deferred(self)
 	else:
 		g.main.screen_base_node.add_child(self)
+		
+	g.save_loaded.connect(_on_save_loaded)
+	
+func _on_save_loaded(_dat:SaveData):
+	if free_on_save_loaded:
+		queue_free()
 		
 ## Get a position to create an Effect at given a name
 func get_effect_marker_pos(marker_name:String) -> Vector2:

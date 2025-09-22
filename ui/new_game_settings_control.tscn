@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://clkxjwn6880ds"]
+
+[ext_resource type="PackedScene" uid="uid://lucct2xnj1i5" path="res://ui/settings_control.tscn" id="1_7ifx0"]
+[ext_resource type="Script" uid="uid://cniw7xbi4icok" path="res://ui/new_game_settings_control.gd" id="2_gf21j"]
+
+[node name="NewGameSettingsControl" instance=ExtResource("1_7ifx0")]
+script = ExtResource("2_gf21j")
+setting_name = "New Game"
+description = "A - new game"
