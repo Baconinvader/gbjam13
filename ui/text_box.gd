@@ -34,7 +34,14 @@ var resource: DialogueResource:
 var temporary_game_states: Array = []
 
 ## See if we are waiting for the player
-var is_waiting_for_input: bool = false
+var is_waiting_for_input: bool = false:
+	set(val):
+		var old_val:bool = is_waiting_for_input
+		is_waiting_for_input = val
+		if old_val and not val:
+			finished_waiting_for_input.emit()
+	
+signal finished_waiting_for_input()
 
 ## See if we are running a long mutation and should hide the balloon
 var will_hide_balloon: bool = false
@@ -199,6 +206,8 @@ func apply_dialogue_line() -> void:
 
 ## Go to the next line
 func next(next_id: String) -> void:
+	if not is_instance_valid(resource):
+		return
 	self.dialogue_line = await resource.get_next_dialogue_line(next_id, temporary_game_states)
 
 

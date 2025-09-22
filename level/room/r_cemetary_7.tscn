@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=4 uid="uid://hrphbbca57x2"]
+[gd_scene load_steps=6 format=4 uid="uid://hrphbbca57x2"]
 
 [ext_resource type="PackedScene" uid="uid://dyt7c6ymdceoa" path="res://level/room/r_cemetary.tscn" id="1_3vbsk"]
 [ext_resource type="PackedScene" uid="uid://ckwvalmle5ava" path="res://ent/card_pickup.tscn" id="2_mdp3o"]
 [ext_resource type="PackedScene" uid="uid://ykp6ik0x7mg4" path="res://ent/creature/enemy/flesher_enemy.tscn" id="3_k7xgb"]
 [ext_resource type="PackedScene" uid="uid://byl5krq0ceuc8" path="res://ent/money_pickup.tscn" id="4_k7xgb"]
+[ext_resource type="PackedScene" uid="uid://6ifvgpw1auga" path="res://ent/shop_entity.tscn" id="5_fdmrr"]
 
 [node name="RoomCemetary" instance=ExtResource("1_3vbsk")]
 
@@ -20,9 +21,11 @@ remove_unused_sprite = true
 
 [node name="flesher" parent="entities" index="7" instance=ExtResource("3_k7xgb")]
 position = Vector2(40, 136)
+battle_cooldown = 5.0
 
 [node name="flesher2" parent="entities" index="8" instance=ExtResource("3_k7xgb")]
 position = Vector2(24, 120)
+battle_cooldown = 5.0
 
 [node name="money_10v" parent="entities" index="9" instance=ExtResource("4_k7xgb")]
 position = Vector2(24, 136)
@@ -43,3 +46,12 @@ remove_unused_sprite = true
 position = Vector2(88, 120)
 pickup_name = "3"
 remove_unused_sprite = true
+
+[node name="shop_stat_pos" parent="entities" index="13" instance=ExtResource("5_fdmrr")]
+position = Vector2(72, 40)
+cards_names_to_sell = Dictionary[String, int]({
+"fresh_card": 5,
+"med_luck_restore_card": 5,
+"peppy_card": 5,
+"serene_card": 5
+})

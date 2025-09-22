@@ -11,6 +11,7 @@ card/damage effects
 win gfx
 environment
 more cards
+cat keys
 keybinds
 tutorial
 flags reset

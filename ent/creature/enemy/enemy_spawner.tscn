@@ -7,7 +7,7 @@
 script = ExtResource("2_vrxcp")
 max_enemies = 3
 spawn_weights = Dictionary[String, float]({})
-spawn_cooldown = 3.0
+spawn_cooldown = 7.0
 spawn_cooldown_variance = 1.0
 min_tiles_from_player = 4.0
 solid = false

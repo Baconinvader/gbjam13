@@ -27,6 +27,10 @@ func _set_facing_dir(val:Vector2):
 		do_player_action_updates()
 
 func _physics_process(delta: float) -> void:
+	# Shouldn't run during battles anyway but w/e
+	if not g.battle_manager:
+		g.time_since_last_battle += delta
+	
 	if not ending_movement:
 		if Input.is_action_pressed("up"):
 			facing_dir = Vector2.UP
@@ -55,6 +59,8 @@ func _on_entity_tile_changed(old_tile:Vector2i):
 
 func do_player_action_updates():
 	for room_ent:Entity in room.entities:
+		if room_ent.room != room:
+			continue #dude idfk
 		room_ent.update_player_action()
 		
 func _input(ev: InputEvent) -> void:

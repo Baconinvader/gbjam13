@@ -147,6 +147,7 @@ signal ended(winning_side:String)
 	
 ## Call to actually start the battle
 func start():
+	g.time_since_last_battle = 0
 	# Start music
 	for combatant:Combatant in combatants:
 		var enemy_combatant:EnemyCombatant = combatant as EnemyCombatant

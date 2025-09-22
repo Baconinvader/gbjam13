@@ -5,6 +5,7 @@
 [node name="BlackboneEnemy" instance=ExtResource("1_cm83x")]
 do_chase_target = false
 only_chase_on_see = false
+battle_cooldown = 5.0
 
 [node name="act_timer" parent="." index="4"]
 autostart = true

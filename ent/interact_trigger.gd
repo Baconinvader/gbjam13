@@ -25,7 +25,7 @@ func _on_triggered(_trigger: Trigger, _triggerer: Entity, _first_trigger: bool, 
 	if not interact_entity:
 		Err.warn("No connected interact_entity for InteractTrigger %s" % self)
 	
-	if interact_entity.can_interact:
+	if interact_entity.can_interact:# and not g.text_box.visible:
 		interact_entity.interact()
 	
 func _on_entity_tile_changed(old_tile: Vector2i) -> void:

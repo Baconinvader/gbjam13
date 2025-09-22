@@ -36,6 +36,24 @@ func set_text(text):
 		g.text_box.dialogue_ended.connect(_on_text_box_dialogue_ended)
 	
 func _on_text_box_dialogue_ended(res:DialogueResource):
+	var tb = g.main.text_box
+	
+	waiting_for_end = res
+	if not g.main.text_box.is_waiting_for_input:
+		_on_finished_waiting_for_input(res)
+	else:
+		DialogueManager.dialogue_ended.connect(_on_finished_waiting_for_input, CONNECT_ONE_SHOT)
+		var panic_tween:Tween = create_tween()
+		panic_tween.tween_interval(2.0)
+		panic_tween.tween_callback(_on_panic_tween_ended)
+	
+var waiting_for_end:DialogueResource = null
+func _on_panic_tween_ended():
+	if waiting_for_end:
+		_on_finished_waiting_for_input(waiting_for_end)
+	
+func _on_finished_waiting_for_input(res:DialogueResource):
+	waiting_for_end = null
 	if res:
 		if "dlg_cat_" in res.resource_path:
 			cat_convo_ended.emit(g.last_cat_convo)

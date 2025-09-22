@@ -21,18 +21,18 @@ vertical_alignment = 1
 
 [node name="health" parent="." index="3" instance=ExtResource("3_3lqyb")]
 offset_left = 8.0
-offset_top = 41.0
+offset_top = 27.0
 offset_right = 8.0
-offset_bottom = 41.0
+offset_bottom = 27.0
 global_node = "player_combatant"
 show_val = true
 show_max_val = true
 
 [node name="luck" parent="." index="4" instance=ExtResource("4_pw5a4")]
 offset_left = 8.0
-offset_top = 63.0
+offset_top = 49.0
 offset_right = 8.0
-offset_bottom = 63.0
+offset_bottom = 49.0
 show_val = true
 show_max_val = true
 
@@ -40,25 +40,34 @@ show_max_val = true
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
-offset_top = 89.0
+offset_top = 75.0
 offset_right = 127.0
-offset_bottom = 138.0
+offset_bottom = 124.0
 text = "Deck Size:99/99"
 
 [node name="cards_owned" type="Label" parent="." index="6"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
-offset_top = 104.0
+offset_top = 90.0
 offset_right = 133.0
-offset_bottom = 127.0
+offset_bottom = 113.0
 text = "Cards Owned:999"
 
 [node name="keys" type="Label" parent="." index="7"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
+offset_top = 106.0
+offset_right = 133.0
+offset_bottom = 129.0
+text = "Keys: 9"
+
+[node name="money" type="Label" parent="." index="8"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
 offset_top = 120.0
 offset_right = 133.0
 offset_bottom = 143.0
-text = "Keys: 9"
+text = "Money: $999"

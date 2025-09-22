@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://bxyyqjpcsssuc"]
+[gd_scene load_steps=8 format=4 uid="uid://bxyyqjpcsssuc"]
 
 [ext_resource type="PackedScene" uid="uid://c4xcq8a5fqeur" path="res://level/room.tscn" id="1_deos0"]
 [ext_resource type="PackedScene" uid="uid://ceuksiilpibcl" path="res://ent/sign_entity.tscn" id="2_axucw"]
@@ -7,8 +7,6 @@
 [ext_resource type="Script" uid="uid://b76o5dgg0ba4n" path="res://hazard.gd" id="5_pqlil"]
 [ext_resource type="PackedScene" uid="uid://byl5krq0ceuc8" path="res://ent/money_pickup.tscn" id="5_xcppx"]
 [ext_resource type="PackedScene" uid="uid://ckwvalmle5ava" path="res://ent/card_pickup.tscn" id="6_dvs1i"]
-[ext_resource type="PackedScene" uid="uid://6ifvgpw1auga" path="res://ent/shop_entity.tscn" id="10_hu2hu"]
-[ext_resource type="PackedScene" uid="uid://cxrqndgxyhnjt" path="res://ent/restore_entity.tscn" id="11_wt0x8"]
 
 [node name="Room" instance=ExtResource("1_deos0")]
 
@@ -42,18 +40,6 @@ remove_unused_sprite = true
 [node name="card" parent="entities" index="9" instance=ExtResource("6_dvs1i")]
 position = Vector2(152, 88)
 remove_unused_sprite = true
-
-[node name="shop" parent="entities" index="10" instance=ExtResource("10_hu2hu")]
-position = Vector2(72, 56)
-cards_names_to_sell = Dictionary[String, int]({
-"big_heal_card": 4,
-"heal_sickly_card": 5,
-"med_damage_card": 9,
-"med_heal_card": 9
-})
-
-[node name="restore" parent="entities" index="11" instance=ExtResource("11_wt0x8")]
-position = Vector2(104, 56)
 
 [node name="player_spawn_marker" parent="misc" index="0"]
 position = Vector2(72, 104)

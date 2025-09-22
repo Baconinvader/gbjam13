@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=4 uid="uid://d3m30gj8oh50f"]
+[gd_scene load_steps=5 format=4 uid="uid://d3m30gj8oh50f"]
 
 [ext_resource type="PackedScene" uid="uid://dyt7c6ymdceoa" path="res://level/room/r_cemetary.tscn" id="1_mnjpx"]
 [ext_resource type="PackedScene" uid="uid://byl5krq0ceuc8" path="res://ent/money_pickup.tscn" id="2_i784e"]
 [ext_resource type="PackedScene" uid="uid://ykp6ik0x7mg4" path="res://ent/creature/enemy/flesher_enemy.tscn" id="3_s64lg"]
+[ext_resource type="PackedScene" uid="uid://6ifvgpw1auga" path="res://ent/shop_entity.tscn" id="4_s64lg"]
 
 [node name="RoomCemetary" instance=ExtResource("1_mnjpx")]
 
@@ -24,3 +25,13 @@ remove_unused_sprite = true
 
 [node name="flesher" parent="entities" index="7" instance=ExtResource("3_s64lg")]
 position = Vector2(40, 104)
+battle_cooldown = 5.0
+
+[node name="shop_basic" parent="entities" index="8" instance=ExtResource("4_s64lg")]
+position = Vector2(104, 56)
+cards_names_to_sell = Dictionary[String, int]({
+"med_damage_card": 3,
+"med_heal_card": 3,
+"small_damage_card": 5,
+"small_heal_card": 5
+})

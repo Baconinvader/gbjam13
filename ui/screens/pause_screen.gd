@@ -21,7 +21,8 @@ func _on_child_exiting_tree(node: Node) -> void:
 
 func _on_screen_select_selected() -> void:
 	var selected_button := %screen_select.selected_node as BaseButton
-	selected_button.pressed.emit()
+	if selected_button:
+		selected_button.pressed.emit()
 func _on_down_exit_pressed() -> void:
 	queue_free()
 

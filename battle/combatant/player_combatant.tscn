@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://0qmidhmw74vg"]
+[gd_scene load_steps=12 format=3 uid="uid://0qmidhmw74vg"]
 
 [ext_resource type="PackedScene" uid="uid://cc2px2usawia3" path="res://battle/combatant/combatant.tscn" id="1_h3vxt"]
 [ext_resource type="Script" uid="uid://bmpt6ex3r2hxt" path="res://battle/combatant/player_combatant.gd" id="2_q0kuo"]
@@ -9,7 +9,7 @@ script = ExtResource("3_3yp3n")
 level = 1
 max_health_inc = 10
 max_luck_inc = 10
-max_deck_size_inc = 20
+max_deck_size_inc = 16
 exp_to_get = 0.0
 metadata/_custom_type_script = "uid://b2dm3ul76u1m6"
 
@@ -18,16 +18,16 @@ script = ExtResource("3_3yp3n")
 level = 2
 max_health_inc = 2
 max_luck_inc = 2
-max_deck_size_inc = 5
+max_deck_size_inc = 4
 exp_to_get = 10.0
 metadata/_custom_type_script = "uid://b2dm3ul76u1m6"
 
 [sub_resource type="Resource" id="Resource_td4jx"]
 script = ExtResource("3_3yp3n")
 level = 3
-max_health_inc = 1
-max_luck_inc = 2
-max_deck_size_inc = 5
+max_health_inc = 2
+max_luck_inc = 3
+max_deck_size_inc = 4
 exp_to_get = 20.0
 metadata/_custom_type_script = "uid://b2dm3ul76u1m6"
 
@@ -35,14 +35,50 @@ metadata/_custom_type_script = "uid://b2dm3ul76u1m6"
 script = ExtResource("3_3yp3n")
 level = 4
 max_health_inc = 2
-max_luck_inc = 5
-max_deck_size_inc = 1
+max_luck_inc = 3
+max_deck_size_inc = 3
+exp_to_get = 25.0
+metadata/_custom_type_script = "uid://b2dm3ul76u1m6"
+
+[sub_resource type="Resource" id="Resource_3yp3n"]
+script = ExtResource("3_3yp3n")
+level = 5
+max_health_inc = 2
+max_luck_inc = 2
+max_deck_size_inc = 3
 exp_to_get = 30.0
+metadata/_custom_type_script = "uid://b2dm3ul76u1m6"
+
+[sub_resource type="Resource" id="Resource_1iy31"]
+script = ExtResource("3_3yp3n")
+level = 6
+max_health_inc = 2
+max_luck_inc = 2
+max_deck_size_inc = 2
+exp_to_get = 30.0
+metadata/_custom_type_script = "uid://b2dm3ul76u1m6"
+
+[sub_resource type="Resource" id="Resource_k6ynb"]
+script = ExtResource("3_3yp3n")
+level = 7
+max_health_inc = 2
+max_luck_inc = 2
+max_deck_size_inc = 2
+exp_to_get = 30.0
+metadata/_custom_type_script = "uid://b2dm3ul76u1m6"
+
+[sub_resource type="Resource" id="Resource_nvi4l"]
+script = ExtResource("3_3yp3n")
+level = 8
+max_health_inc = 4
+max_luck_inc = 5
+max_deck_size_inc = 10
+exp_to_get = 50.0
 metadata/_custom_type_script = "uid://b2dm3ul76u1m6"
 
 [node name="PlayerCombatant" instance=ExtResource("1_h3vxt")]
 script = ExtResource("2_q0kuo")
-player_levels = Array[ExtResource("3_3yp3n")]([SubResource("Resource_833kw"), SubResource("Resource_wobwp"), SubResource("Resource_td4jx"), SubResource("Resource_v706j")])
+player_levels = Array[ExtResource("3_3yp3n")]([SubResource("Resource_833kw"), SubResource("Resource_wobwp"), SubResource("Resource_td4jx"), SubResource("Resource_v706j"), SubResource("Resource_3yp3n"), SubResource("Resource_1iy31"), SubResource("Resource_k6ynb"), SubResource("Resource_nvi4l")])
 combatant_name = "Player"
 side = "Player"
 

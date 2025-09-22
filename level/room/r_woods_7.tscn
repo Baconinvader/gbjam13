@@ -23,6 +23,7 @@ remove_unused_sprite = true
 
 [node name="ghoul" parent="entities" index="6" instance=ExtResource("3_5qh08")]
 position = Vector2(88, 88)
+battle_cooldown = 5.0
 
 [node name="card" parent="entities" index="7" instance=ExtResource("4_vi25e")]
 position = Vector2(88, 72)

@@ -69,6 +69,8 @@ var next_path_tile_pos:Vector2i
 @onready var nav_target_sprite_node:Sprite2D = $nav_target_sprite
 @onready var nav_final_target_sprite_node:Sprite2D = $nav_final_sprite
 
+@export var battle_cooldown:float = 5.0
+
 ## If not set, Enemy will not pursue target point
 ## Make false initially to prevent making a beeline for top of map
 var chasing_target:bool = false:set=_set_chasing_target
@@ -255,6 +257,9 @@ func _on_act_timer_timeout() -> void:
 	
 ## Do next move/attack/whatever action
 func do_action():
+	if g.main.text_box.visible:
+		return
+		
 	if doing_action:
 		Err.warn("Enemy %s attempted to do action while already doing action" % self, 0)
 		return
@@ -296,13 +301,15 @@ func do_chase_behaviour() -> bool:
 ## If next to target, start battle
 ## Use to maintain/override attack behaviour in children
 func do_attack_behaviour() -> bool:
-	
+	if g.main.text_box.visible:
+		return false
+		
 	var target_diff:Vector2i = target.moving_tile_pos - tile_pos
 	
 	if not do_chase_target:
 		facing_dir_i = sign(target_diff)
 	
-	if target_diff.length() <= 1:
+	if target_diff.length() <= 1 and g.time_since_last_battle >= battle_cooldown:
 		return start_battle()
 	return false
 		

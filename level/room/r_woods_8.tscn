@@ -26,9 +26,11 @@ remove_unused_sprite = true
 
 [node name="ghost" parent="entities" index="7" instance=ExtResource("3_0mfa3")]
 position = Vector2(88, 54)
+battle_cooldown = 5.0
 
 [node name="imp" parent="entities" index="8" instance=ExtResource("4_573ft")]
 position = Vector2(88, 72)
+battle_cooldown = 5.0
 
 [node name="card" parent="entities" index="9" instance=ExtResource("5_iggbb")]
 position = Vector2(104, 54)
