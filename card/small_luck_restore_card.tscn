@@ -1,11 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://c4cx1xtn42to2"]
+[gd_scene load_steps=2 format=3 uid="uid://bb4lpouwt5d2k"]
 
-[ext_resource type="PackedScene" uid="uid://cxgowlp43bgo1" path="res://card/card.tscn" id="1_hy38y"]
-[ext_resource type="Script" uid="uid://c5e18ajmfns0u" path="res://card/base/heal_card.gd" id="2_e72uw"]
+[ext_resource type="PackedScene" uid="uid://dmjbfavjfgar5" path="res://card/base/luck_restore_card.tscn" id="1_ku0vv"]
 
-[node name="HealCard" instance=ExtResource("1_hy38y")]
-script = ExtResource("2_e72uw")
-heal_amount = 1.0
-card_name = "Heal Card"
-suit = "heart"
-description = "Heal"
+[node name="SmallLuckRestoreCard" instance=ExtResource("1_ku0vv")]
+restore_amount = 4.0
+card_name = "Small Luck Restore Card"
+suit = "shield"
+description = "Restore 4 Luck
+"

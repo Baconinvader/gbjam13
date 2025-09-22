@@ -1,8 +1,45 @@
-[gd_scene load_steps=2 format=4 uid="uid://hrphbbca57x2"]
+[gd_scene load_steps=5 format=4 uid="uid://hrphbbca57x2"]
 
 [ext_resource type="PackedScene" uid="uid://dyt7c6ymdceoa" path="res://level/room/r_cemetary.tscn" id="1_3vbsk"]
+[ext_resource type="PackedScene" uid="uid://ckwvalmle5ava" path="res://ent/card_pickup.tscn" id="2_mdp3o"]
+[ext_resource type="PackedScene" uid="uid://ykp6ik0x7mg4" path="res://ent/creature/enemy/flesher_enemy.tscn" id="3_k7xgb"]
+[ext_resource type="PackedScene" uid="uid://byl5krq0ceuc8" path="res://ent/money_pickup.tscn" id="4_k7xgb"]
 
 [node name="RoomCemetary" instance=ExtResource("1_3vbsk")]
 
 [node name="tiles" parent="tiles" index="1"]
-tile_map_data = PackedByteArray("AAADAAYAAAAEAAoAAAABAAYAAAAEAAoAAAAHAAYAAAAEAAoAAAAJAAAAAAAEAAQAAAAIAAAAAAABAAYAAAAHAAIAAAAEAAoAAAAHAAAAAAABAAYAAAAGAAAAAAABAAYAAAADAAIAAAAEAAoAAAADAAAAAAABAAYAAAACAAAAAAABAAYAAAABAAIAAAAEAAoAAAABAAAAAAABAAYAAAAAAAAAAAAAAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAFAAIAAAAEAAoAAAABAAQAAAAEAAoAAAADAAQAAAAEAAoAAAAFAAQAAAAEAAoAAAAHAAQAAAAEAAoAAAAFAAYAAAAEAAoAAAAAAAEAAAACAAcAAAAAAAIAAAACAAcAAAAAAAMAAAACAAcAAAAAAAQAAAACAAcAAAAAAAUAAAACAAcAAAAAAAYAAAACAAcAAAAAAAcAAAACAAcAAAAAAAgAAAAEAAQAAAA=")
+tile_map_data = PackedByteArray("AAADAAYAAAAEAAoAAAABAAYAAAAEAAoAAAAAAAgAAAAEAAQAAAAAAAcAAAACAAcAAAAAAAYAAAACAAcAAAAHAAYAAAAEAAoAAAAJAAAAAAAEAAQAAAAIAAAAAAABAAYAAAAHAAIAAAAEAAoAAAAHAAAAAAABAAYAAAAGAAAAAAABAAYAAAADAAIAAAAEAAoAAAADAAAAAAABAAYAAAACAAAAAAABAAYAAAABAAIAAAAEAAoAAAABAAAAAAABAAYAAAAAAAIAAAACAAcAAAAAAAEAAAACAAcAAAAAAAAAAAAAAAYAAAAAAAMAAAACAAcAAAAAAAUAAAACAAcAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAFAAIAAAAEAAoAAAABAAQAAAAEAAoAAAADAAQAAAAEAAoAAAAFAAQAAAAEAAoAAAAHAAQAAAAEAAoAAAAFAAYAAAAEAAoAAAAAAAQAAAACAAcAAAA=")
+
+[node name="card" parent="entities" index="5" instance=ExtResource("2_mdp3o")]
+position = Vector2(136, 72)
+remove_unused_sprite = true
+
+[node name="card2" parent="entities" index="6" instance=ExtResource("2_mdp3o")]
+position = Vector2(56, 56)
+remove_unused_sprite = true
+
+[node name="flesher" parent="entities" index="7" instance=ExtResource("3_k7xgb")]
+position = Vector2(40, 136)
+
+[node name="flesher2" parent="entities" index="8" instance=ExtResource("3_k7xgb")]
+position = Vector2(24, 120)
+
+[node name="money_10v" parent="entities" index="9" instance=ExtResource("4_k7xgb")]
+position = Vector2(24, 136)
+pickup_name = "10"
+remove_unused_sprite = true
+
+[node name="money_3v" parent="entities" index="10" instance=ExtResource("4_k7xgb")]
+position = Vector2(24, 24)
+pickup_name = "3"
+remove_unused_sprite = true
+
+[node name="money_3v2" parent="entities" index="11" instance=ExtResource("4_k7xgb")]
+position = Vector2(56, 88)
+pickup_name = "3"
+remove_unused_sprite = true
+
+[node name="money_3v3" parent="entities" index="12" instance=ExtResource("4_k7xgb")]
+position = Vector2(88, 120)
+pickup_name = "3"
+remove_unused_sprite = true

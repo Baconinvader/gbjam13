@@ -53,6 +53,10 @@ position = Vector2(88, 8)
 unique_name_in_owner = true
 position = Vector2(80, 64)
 
+[node name="escape_blocker" parent="entities" index="9" instance=ExtResource("6_odpl5")]
+unique_name_in_owner = true
+position = Vector2(80, 240)
+
 [node name="player_spawn_marker" parent="misc" index="0"]
 position = Vector2(72, 104)
 
@@ -67,6 +71,10 @@ position = Vector2(88, 118)
 [node name="cat_move_marker" type="Marker2D" parent="misc" index="3"]
 unique_name_in_owner = true
 position = Vector2(88, 88)
+
+[node name="escape_blocker_marker" type="Marker2D" parent="misc" index="4"]
+unique_name_in_owner = true
+position = Vector2(84, 176)
 
 [node name="dbg" parent="." index="5"]
 visible = false

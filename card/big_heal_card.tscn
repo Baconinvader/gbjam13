@@ -5,4 +5,4 @@
 [node name="BigHealCard" instance=ExtResource("1_tkh6x")]
 heal_amount = 10.0
 description = "Heal 10 HP"
-base_use_cost = 4
+base_use_cost = 5

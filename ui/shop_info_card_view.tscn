@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3 uid="uid://bcf0eoa1wppsw"]
+
+[ext_resource type="PackedScene" uid="uid://cerhwqxj0einb" path="res://ui/card/deck_manage_info_card_view.tscn" id="1_jvdfk"]
+[ext_resource type="Script" uid="uid://c3otjelq7vopp" path="res://ui/shop_info_card_view.gd" id="2_ntqrt"]
+
+[node name="ShopInfoCardView" instance=ExtResource("1_jvdfk")]
+offset_right = 61.0
+offset_bottom = 80.0
+script = ExtResource("2_ntqrt")
+
+[node name="cost" parent="details" index="2"]
+offset_left = 2.0
+offset_top = 18.0
+offset_right = 58.0
+offset_bottom = 34.0
+text = "LUCK: 1"
+autowrap_mode = 2
+
+[node name="name" parent="details" index="3"]
+offset_top = 2.0
+offset_right = 58.0
+offset_bottom = 12.0
+autowrap_mode = 2
+
+[node name="desc" parent="details" index="4"]
+offset_left = 0.475
+offset_top = -38.0
+offset_right = 0.281002
+offset_bottom = 0.0
+
+[node name="held_amount" type="Label" parent="details" index="5"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+offset_left = 2.0
+offset_top = 26.0
+offset_right = 60.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Held x0"
+horizontal_alignment = 1

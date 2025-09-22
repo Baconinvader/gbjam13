@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://diq15frgf7yr0"]
+[gd_scene load_steps=6 format=3 uid="uid://diq15frgf7yr0"]
 
 [ext_resource type="PackedScene" uid="uid://cs325ktusplbh" path="res://ui/screens/screen.tscn" id="1_ae3wv"]
 [ext_resource type="Script" uid="uid://uq5xwp1ij2nj" path="res://ui/screens/shop_screen.gd" id="2_eeqgk"]
 [ext_resource type="PackedScene" uid="uid://rn35grar76et" path="res://ui/money_bar.tscn" id="2_yv2q4"]
 [ext_resource type="PackedScene" uid="uid://bgckm2a7w1n1d" path="res://ui/card/shop_d_pad_card_list_view.tscn" id="4_2vnls"]
+[ext_resource type="PackedScene" uid="uid://bcf0eoa1wppsw" path="res://ui/shop_info_card_view.tscn" id="5_2vnls"]
 
 [node name="ShopScreen" instance=ExtResource("1_ae3wv")]
 script = ExtResource("2_eeqgk")
@@ -17,12 +18,39 @@ offset_bottom = 2.0
 [node name="card_list" parent="." index="3" instance=ExtResource("4_2vnls")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 32.0
-offset_bottom = 32.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 80.0
+offset_top = 40.0
+offset_right = 144.0
+offset_bottom = 104.0
+card_offset = Vector2(32, 24)
+
+[node name="card_info" parent="." index="4" instance=ExtResource("5_2vnls")]
+unique_name_in_owner = true
+offset_left = 2.0
+offset_top = 32.0
+offset_right = 63.0
+offset_bottom = 112.0
+
+[node name="header" type="Label" parent="." index="6"]
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 8
+text = "BUY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="footer" type="Label" parent="." index="7"]
+layout_mode = 0
+offset_top = 120.0
+offset_right = 160.0
+offset_bottom = 144.0
+theme_override_font_sizes/font_size = 5
+text = "A - Buy
+SELECT - Exit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="highlighted_card_set" from="card_list" to="." method="_on_card_list_highlighted_card_set"]

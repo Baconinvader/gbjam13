@@ -10,6 +10,9 @@ const SCREEN_BASE_PATH:String = "res://ui/screens/"
 ## If set, determines what music to play when made current
 @export var music_name:String = ""
 
+## If set, sound played when leaving screen
+@export var exit_sound_name:String = "screen_exit"
+
 ## Whether this Screen is g.current_screen
 var current:bool = false:set=_set_current
 func _set_current(val:bool):
@@ -96,5 +99,6 @@ func _input(ev: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	
 	
-		
-		
+func _on_tree_exited() -> void:
+	if exit_sound_name:
+		Sound.play(exit_sound_name)

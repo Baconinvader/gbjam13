@@ -328,11 +328,14 @@ func do_battle():
 	g.battle_manager.ended.connect(_on_battle_manager_ended, CONNECT_ONE_SHOT)
 	
 func _on_battle_manager_ended(winner:String):
-	if winner != combatant.side:
+	if winner == "Player":
 		Dlg.give_money(win_money)
 		Dlg.give_exp(win_experience)
 		
 		die(g.battle_manager)
+	elif winner == "Escape":
+		%act_timer.stop()
+		%act_timer.start(move_cooldown + 3.0)
 		
 		
 func _physics_process(delta: float) -> void:

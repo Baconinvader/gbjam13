@@ -287,8 +287,8 @@ func set_tile(pos:Vector2i, coords:Vector2i, layer_override:TileProps.TileType=T
 			#		is_solid = true
 			
 			
-			if is_solid:
-				set_tile_atlas_coords(pos, Vector2i(-1,-1), TileProps.TileType.AIR)
+			#if is_solid:
+			#	set_tile_atlas_coords(pos, Vector2i(-1,-1), TileProps.TileType.AIR)
 		
 		if modify_edges:
 

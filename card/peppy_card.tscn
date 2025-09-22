@@ -7,4 +7,4 @@ status_effect_name = "peppy"
 target_self = true
 card_name = "Peppy Card"
 suit = "shield"
-base_use_cost = 2
+base_use_cost = 3

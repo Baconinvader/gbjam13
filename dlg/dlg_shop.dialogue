@@ -1,0 +1,39 @@
+~ start
+{{g.cat_name}}: Ah, hello again.
+{{g.player_name}}: !
+{{g.cat_name}}: If I didn't know any better, I'd say you were following me.
+{{g.cat_name}}: Anyhow, it appears you could still make use of my assistance
+if g.player_combatant.health < g.player_combatant.max_health:
+	{{g.cat_name}}: You look a tad injured.
+	{{g.player_name}}: You could say that.
+	{{g.cat_name}}: And I do.
+{{g.cat_name}}: Fret not, for I can restore you to pristine condition outside of battle,
+{{g.cat_name}}: Whenever our paths meet.
+do Dlg.restore_health()
+do Dlg.restore_luck()
+	
+{{g.player_name}}: Oh! Thanks.
+{{g.cat_name}}: On another note, you may have noticed some currency scattered around during your travels
+if g.player.money > 0
+	{{g.player_name}}: Yes... I've picked up... {{g.CUR}}{{g.player.money}}
+	{{g.cat_name}}: What a stalwart work ethic you have. A hefty load to have accrued so rapidly.
+else
+	{{g.player_name}}: I've been a little too busy,
+	{{g.player_name}}: to go treasure hunting.
+	{{g.cat_name}}: Ah, what a shame! Your fortune will never improve if you aren't proactive.
+{{g.cat_name}}: If you have the urge to improve your deck, I have some additional card inventory
+{{g.cat_name}}: which I would gladly exchange for some of the wealth you have acquired.
+{{g.cat_name}}: I assume you don't have much use for it, after all.
+{{g.cat_name}}: Unless the other paranormal denizens of this place are more versed in commerce than I remember.
+{{g.player_name}}: Uhhh... sure,
+{{g.player_name}}: I guess I can trade with you.
+{{g.cat_name}}: Excellent.
+{{g.player_name}}: But why can't you just...
+{{g.player_name}}: pick this stuff up yourself?
+{{g.cat_name}}: Ah, well you see, my friend. While I may possess significant knowledge and power within this domain,
+{{g.cat_name}}: there is one thing you possess in which I lack.
+{{g.player_name}}: Oh? What is it?
+{{g.cat_name}}: ...Opposable thumbs.
+{{g.player_name}}: ...
+{{g.cat_name}}: ...Anyway, buy something would you?
+=> END

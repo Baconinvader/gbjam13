@@ -86,6 +86,8 @@ func _on_card_use_ended(_card:Card):
 func _on_battle_manager_ended(winning_side:String):
 	if winning_side == "Player":
 		Dlg.queue_text(load("res://dlg/dlg_win.dialogue"))
+	elif winning_side == "Escape":
+		Dlg.queue_text(load("res://dlg/dlg_escape.dialogue"))
 	else:
 		
 		g.player.die()

@@ -9,4 +9,4 @@ damage = 2.0
 card_name = "Med Damage Card"
 suit = "blade"
 description = "Deals 2 damage"
-base_use_cost = 2
+base_use_cost = 3

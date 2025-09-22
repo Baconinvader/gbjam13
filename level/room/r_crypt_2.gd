@@ -52,6 +52,7 @@ func _on_battle_manager_true_cat_ended(winner:String):
 		Dlg.talk_to_cat("true_boss_end") 
 			
 func _on_cat_move_tween_finished():
+	%escape_blocker.position = %escape_blocker_marker.position
 	Dlg.talk_to_cat("boss_start") 
 
 func _on_win_trigger_triggered(_trigger: Trigger, _triggerer: Entity, _first_trigger: bool, _first_turn_trigger: bool) -> void:

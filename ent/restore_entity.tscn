@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_2d7bw"]
 [ext_resource type="Script" uid="uid://ch38efdh1egxh" path="res://ent/restore_entity.gd" id="2_2d7bw"]
-[ext_resource type="Texture2D" uid="uid://bptqgwuqaij4y" path="res://res/gfx/ent/test_ent_num4.tres" id="3_2d7bw"]
+[ext_resource type="SpriteFrames" uid="uid://yngwh8d4jher" path="res://res/gfx/ent/cat_frames.tres" id="3_2d7bw"]
 [ext_resource type="PackedScene" uid="uid://bn1dlgqdt0vqn" path="res://card/deck.tscn" id="4_si0tx"]
 
 [node name="RestoreEntity" instance=ExtResource("1_2d7bw")]
@@ -10,7 +10,11 @@ script = ExtResource("2_2d7bw")
 interactable = true
 
 [node name="static_sprite" parent="." index="0"]
-texture = ExtResource("3_2d7bw")
+texture = null
+
+[node name="sprite" parent="." index="1"]
+sprite_frames = ExtResource("3_2d7bw")
+animation = &"right"
 
 [node name="deck" parent="." index="4" instance=ExtResource("4_si0tx")]
 unique_name_in_owner = true

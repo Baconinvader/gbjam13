@@ -1,0 +1,31 @@
+HEARTS
+1 - small_heal_card
+2 - med_heal_card
+3 - heal_sickly_card
+4 - fresh_card
+5 - big_heal_card
+6 - 
+
+SHIELDS
+1 - small_luck_restore_card
+2 - med_luck_restore_card
+3 - peppy_card
+4 - health_to_luck_card
+5 - serene_card
+6 - 
+
+BLADES
+1 - small_damage_card
+2 - 
+3 - med_damage_card
+4 - big_damage_card
+5 - 
+6 - 
+
+SKULLS
+1 - sickly_card
+2 - weary_card
+3 - feeble_card
+4 - inert_card
+5 - damage_weary_card
+6 - 

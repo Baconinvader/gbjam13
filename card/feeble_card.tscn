@@ -5,4 +5,4 @@
 [node name="FeebleCard" instance=ExtResource("1_fcm5t")]
 status_effect_name = "feeble"
 card_name = "feeble Card"
-base_use_cost = 4
+base_use_cost = 3

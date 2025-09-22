@@ -3,5 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://dwjjnwif5grwh" path="res://battle/combatant/enemy_combatant.tscn" id="1_2pty5"]
 
 [node name="EnemyBlackboneCombatant" instance=ExtResource("1_2pty5")]
+win_experience = 20.0
+win_money = 15.0
 combatant_name = "Blackbone"
-base_accuracy = 0.0
+max_health = 12.0
+base_damage = 3.0

@@ -6,3 +6,7 @@ class_name ShopScreen
 func _set_deck(val:Deck):
 	deck = val
 	%card_list.deck = deck
+
+
+func _on_card_list_highlighted_card_set(card: Card) -> void:
+	%card_info.card = card

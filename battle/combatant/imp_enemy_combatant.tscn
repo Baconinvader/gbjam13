@@ -4,4 +4,3 @@
 
 [node name="EnemyImpCombatant" instance=ExtResource("1_7uwrx")]
 combatant_name = "Imp"
-base_accuracy = 0.0

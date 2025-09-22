@@ -8,5 +8,6 @@ script = ExtResource("2_gq3uk")
 damage = 2.0
 luck_restore = 5.0
 card_name = "Health To Luck Card"
-suit = "heart"
+suit = "shield"
 description = "Recovers 5 LUCK at the cost of 2 HP"
+base_use_cost = 4

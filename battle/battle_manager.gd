@@ -133,14 +133,14 @@ func _on_combatant_died(combatant:Combatant):
 
 ## End the battle.
 ## Called when only one side left
-func end():
+func end(winner_override:String=""):
 	var sides:Array = combatants_dict.keys()
 	
 	battle_over = true
 	for combatant:Combatant in combatants.duplicate():
 		remove_combatant(combatant)
 		
-	ended.emit(sides[0])
+	ended.emit(winner_override if winner_override else sides[0])
 		
 ## Emit when only one side remains
 signal ended(winning_side:String)

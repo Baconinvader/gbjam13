@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://r2yf6qxokrfw"
+path="res://.godot/imported/dlg_shop.dialogue-05055d6cea80420138546ef75cc3dbcb.tres"
+
+[deps]
+
+source_file="res://dlg/dlg_shop.dialogue"
+dest_files=["res://.godot/imported/dlg_shop.dialogue-05055d6cea80420138546ef75cc3dbcb.tres"]
+
+[params]
+
+defaults=true

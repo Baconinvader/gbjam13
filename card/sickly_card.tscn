@@ -4,6 +4,5 @@
 
 [node name="SicklyCard" instance=ExtResource("1_uahud")]
 status_effect_name = "sickly"
-target_self = false
 card_name = "Sickly Card"
 description = "Gives \"Sickly\" Effect"

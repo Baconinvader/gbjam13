@@ -5,4 +5,4 @@
 [node name="MedHealCard" instance=ExtResource("1_nuf43")]
 heal_amount = 5.0
 description = "Heal 5 HP"
-base_use_cost = 3
+base_use_cost = 2

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://hfmvfxw8qhd6"]
+
+[ext_resource type="PackedScene" uid="uid://twh6tlpwmdbr" path="res://battle/phase/turn_phase.tscn" id="1_eam7d"]
+[ext_resource type="Script" uid="uid://cfofsihsa3pvt" path="res://battle/phase/player_escape_phase.gd" id="2_eam7d"]
+
+[node name="PlayerEscapePhase" instance=ExtResource("1_eam7d")]
+script = ExtResource("2_eam7d")
+target_self = true
+waiting_for_confirmation = true
+
+[connection signal="waiting_for_confirmation_ended" from="." to="." method="_on_waiting_for_confirmation_ended"]

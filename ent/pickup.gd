@@ -47,7 +47,7 @@ func create_pickup_from_name() -> Node:
 			pickup_node = Item.from_data(pickup_name, 1)
 		PickupCategory.MONEY:
 			pickup_node = null
-	if not pickup_node:
+	if not pickup_node and category != PickupCategory.MONEY:
 		Err.err("Pickup %s failed to create pickup node from pickup_name: %s" % [self, pickup_name])
 	return pickup_node
 	

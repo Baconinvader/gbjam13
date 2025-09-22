@@ -8,5 +8,8 @@
 script = ExtResource("2_cwu3d")
 interactable = true
 
+[node name="static_sprite" parent="." index="0"]
+texture = null
+
 [node name="sprite" parent="." index="1"]
 sprite_frames = ExtResource("3_m04dl")

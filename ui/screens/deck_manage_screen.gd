@@ -57,7 +57,7 @@ func switch_selected_deck_view():
 			
 
 func _on_deck_card_selected(card: Card) -> void:
-	if %deck.deck.cards <= 4:
+	if %deck.deck.cards.size() <= 4:
 		Sound.play("fail")
 		return
 		

@@ -5,4 +5,4 @@
 [node name="InertCard" instance=ExtResource("1_340o3")]
 status_effect_name = "inert"
 card_name = "Inert Card"
-base_use_cost = 3
+base_use_cost = 4

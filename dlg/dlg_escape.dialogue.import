@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://ccadv27tto1hx"
+path="res://.godot/imported/dlg_escape.dialogue-562a83947e82418ac43a48e61139fc2e.tres"
+
+[deps]
+
+source_file="res://dlg/dlg_escape.dialogue"
+dest_files=["res://.godot/imported/dlg_escape.dialogue-562a83947e82418ac43a48e61139fc2e.tres"]
+
+[params]
+
+defaults=true

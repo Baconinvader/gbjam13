@@ -78,7 +78,7 @@ func _get_use_cost() -> int:
 	return base_use_cost
 	
 ## Money required to buy in shop
-@export var buy_cost:int = 1
+@export var buy_cost:int = 5
 ## Whether the Player can buy this card
 func can_buy() -> bool:
 	if g.player.money < buy_cost: return false

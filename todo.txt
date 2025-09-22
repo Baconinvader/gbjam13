@@ -11,12 +11,11 @@ card/damage effects
 win gfx
 environment
 more cards
-items?
 keybinds
 tutorial
-more enemies
-mp3 loop
 flags reset
+level start
+music change
 
 meow sfx
 interact

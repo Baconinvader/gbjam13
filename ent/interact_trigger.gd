@@ -25,7 +25,8 @@ func _on_triggered(_trigger: Trigger, _triggerer: Entity, _first_trigger: bool, 
 	if not interact_entity:
 		Err.warn("No connected interact_entity for InteractTrigger %s" % self)
 	
-	interact_entity.interact()
+	if interact_entity.can_interact:
+		interact_entity.interact()
 	
 func _on_entity_tile_changed(old_tile: Vector2i) -> void:
 	super(old_tile)

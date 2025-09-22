@@ -26,7 +26,7 @@ func _ready():
 	g.default_path_terrain = add_terrain("terrain_path", "path_props")
 	g.default_wall_terrain = add_terrain("terrain_wall", "wall_props")
 	add_terrain("terrain_wall_2", "wall_props")
-	add_terrain("terrain_path_2", "wall_props")
+	add_terrain("terrain_path_2", "path_props")
 	
 	get_window().size = Vector2i(g.WW * g.START_WINDOW_SCALE, g.WH * g.START_WINDOW_SCALE)
 

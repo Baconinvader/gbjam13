@@ -490,7 +490,7 @@ func check_can_interact() -> bool:
 	var diff:Vector2i = tile_pos - g.player.tile_pos
 	var diff_sign:Vector2i = sign(diff)
 
-	if absi(diff.x) + absi(diff.y) == 1 and diff_sign != g.player.facing_dir_i:
+	if absi(diff.x) + absi(diff.y) != 1 or diff_sign != g.player.facing_dir_i:
 		return false
 		
 	return true
@@ -760,7 +760,8 @@ func get_save_props() -> Array[String]:
 	return [
 		"name",
 		"health",
-		"can_interact"
+		"can_interact",
+		"interaction_count"
 	]
 	
 ## Get any custom data that needs to be handled in a special way for saving/loading.

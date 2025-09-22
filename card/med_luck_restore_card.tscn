@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://dmjbfavjfgar5" path="res://card/base/luck_restore_card.tscn" id="1_7bux5"]
 
 [node name="MedLuckRestoreCard" instance=ExtResource("1_7bux5")]
-restore_amount = 5.0
+restore_amount = 6.0
 card_name = "Med Luck Restore Card"
-description = "Restore 5 Luck
+suit = "shield"
+description = "Restore 6 Luck
 "
+base_use_cost = 2

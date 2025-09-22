@@ -3,5 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://dwjjnwif5grwh" path="res://battle/combatant/enemy_combatant.tscn" id="1_xqh3q"]
 
 [node name="EnemyDemonCombatant" instance=ExtResource("1_xqh3q")]
+win_experience = 15.0
+win_money = 4.0
 combatant_name = "Demon"
-base_accuracy = 0.0
+max_health = 8.0
+base_damage = 2.0

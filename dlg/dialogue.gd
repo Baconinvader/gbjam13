@@ -127,8 +127,15 @@ func get_level_up_text(level:PlayerLevel) -> String:
 			
 ## Restore all Player health
 func restore_health() -> String:
-	var text:String = "Health restored."
+	var text:String = "HP fully restored."
 	g.player_combatant.change_health(g.player_combatant.max_health - g.player_combatant.health)
+	queue_text(text)
+	return text
+	
+## Restore all Player luck
+func restore_luck() -> String:
+	var text:String = "LUCK fully restored."
+	g.player_combatant.change_luck(g.player_combatant.max_luck - g.player_combatant.luck)
 	queue_text(text)
 	return text
 	

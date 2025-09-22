@@ -16,6 +16,10 @@ func _started_input(ev: InputEvent) -> void:
 		combatant.add_named_turn_phase("player_luck_recover_phase")
 		end()
 		
+	elif ev.is_action_pressed("select"):
+		combatant.add_named_turn_phase("player_escape_phase")
+		end()
+		
 			
 	#elif ev.is_action_pressed("debug"):
 	#	combatant.do_damage(100)

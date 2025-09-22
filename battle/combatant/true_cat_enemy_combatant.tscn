@@ -4,7 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://m0xfpo8p37sx" path="res://res/gfx/ent/enemy/battle_icons/true_cat_enemy_combatant.tres" id="2_1f0ly"]
 
 [node name="EnemyTrueCatCombatant" instance=ExtResource("1_ah6rm")]
+music_name = "battle2"
+can_escape = false
 combatant_name = "Cat...?"
 icon_override = ExtResource("2_1f0ly")
-max_health = 1.0
-base_accuracy = 0.0
+max_health = 20.0
+base_damage = 2.0
