@@ -58,16 +58,36 @@ text = "Cards Owned:999"
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
-offset_top = 106.0
-offset_right = 133.0
-offset_bottom = 129.0
-text = "Keys: 9"
-
-[node name="money" type="Label" parent="." index="8"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 8.0
 offset_top = 120.0
 offset_right = 133.0
 offset_bottom = 143.0
+text = "Keys: 9"
+
+[node name="level" type="Label" parent="." index="8"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 104.0
+offset_right = 133.0
+offset_bottom = 127.0
+text = "Level: 10 (100 to next)"
+
+[node name="money" type="Label" parent="." index="9"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 64.0
+offset_top = 120.0
+offset_right = 189.0
+offset_bottom = 143.0
 text = "Money: $999"
+
+[node name="effects" parent="." index="10"]
+visible = false
+
+[node name="footer" type="Label" parent="." index="11"]
+offset_top = 126.0
+offset_right = 160.0
+offset_bottom = 144.0
+text = "START - Back"
+horizontal_alignment = 1
+vertical_alignment = 1

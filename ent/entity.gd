@@ -751,8 +751,9 @@ func _on_entity_tile_changed(old_tile: Vector2i) -> void:
 	try_update_animation()
 	
 	if move_sound_names:
-		var chosen_sound_name:String = move_sound_names.pick_random()
-		Sound.play(chosen_sound_name)
+		if room and g.level and g.level.room == room:
+			var chosen_sound_name:String = move_sound_names.pick_random()
+			Sound.play(chosen_sound_name)
 	
 ## Get a list of properties that will be saved/loaded.
 ## Override as required

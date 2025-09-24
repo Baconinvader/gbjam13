@@ -7,6 +7,9 @@ func _ready() -> void:
 	super()
 	Dlg.cat_convo_ended.connect(_on_cat_convo_ended)
 	
+func update_player_action():
+	if g.player:
+		facing_tile_pos = g.player.current_tile_pos
 	
 func interact():
 	super()

@@ -2,6 +2,8 @@ extends Screen
 
 class_name SettingsScreen
 
+func _on_save_loaded(dat:SaveData):
+	super(dat)
 
 func _on_tree_exiting() -> void:
 	Settings.save_settings()

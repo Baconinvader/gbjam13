@@ -52,10 +52,13 @@ func _input(ev: InputEvent) -> void:
 		t.tween_callback(update_info)
 		
 		Sound.play("button_select")
+		get_viewport().set_input_as_handled()
+		
 	elif ev.is_action_pressed("a"):
 		if save_exists:
 			if g.level:
-				g.level.queue_save = Save.load_from_file(save_name, false)
+				Save.load_from_file(save_name, true)
+				#g.level.queue_save = Save.load_from_file(save_name, false)
 			else:
 				Save.load_from_file(save_name, true)
 			Sound.play("button_select")
@@ -64,5 +67,5 @@ func _input(ev: InputEvent) -> void:
 			g.save_loaded.emit(null)
 			#Save.save_to_file(save_name)
 			Sound.play("button_select")
-			
+			get_viewport().set_input_as_handled()
 		

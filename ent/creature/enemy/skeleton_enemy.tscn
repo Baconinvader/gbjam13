@@ -5,6 +5,7 @@
 [node name="SkeletonEnemy" instance=ExtResource("1_8rdld")]
 do_chase_target = false
 only_chase_on_see = false
+interactable = true
 
 [node name="act_timer" parent="." index="4"]
 autostart = true

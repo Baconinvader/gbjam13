@@ -6,3 +6,4 @@
 status_effect_name = "inert"
 card_name = "Inert Card"
 base_use_cost = 4
+buy_cost = 4

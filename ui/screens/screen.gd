@@ -103,8 +103,9 @@ static func create_from_name(screen_name:String) -> Screen:
 	
 func _input(ev: InputEvent) -> void:
 	if current and exit_action and ev.is_action_pressed(exit_action):
-		queue_free()
 		get_viewport().set_input_as_handled()
+		queue_free()
+		
 	
 	
 func _on_tree_exited() -> void:

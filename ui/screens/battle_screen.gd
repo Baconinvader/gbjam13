@@ -349,8 +349,10 @@ func end_luck_game(chosen_card:Card):
 	var success:bool
 	if chosen_card and chosen_card.use_cost >= last_turn_card.use_cost:
 		success = true
+		Sound.play("gamble_win")
 	else:
 		success = false
+		Sound.play("gamble_lose")
 		
 	luck_game_ended.emit(success, chosen_card)
 		

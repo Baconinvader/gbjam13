@@ -8,3 +8,4 @@ target_self = true
 card_name = "Peppy Card"
 suit = "shield"
 base_use_cost = 3
+buy_cost = 4

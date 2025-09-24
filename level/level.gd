@@ -165,8 +165,8 @@ var queue_save:SaveData = null
 ## Override as required
 func get_save_props() -> Array[String]:
 	return [
-		"room_name",
-		"process_locks"
+		"room_name"
+	#	"process_locks"
 	]
 	
 ## Save this Level to a Resource

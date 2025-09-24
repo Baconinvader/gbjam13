@@ -1,9 +1,12 @@
-[gd_scene load_steps=5 format=4 uid="uid://d3tdhjjqcviol"]
+[gd_scene load_steps=8 format=4 uid="uid://d3tdhjjqcviol"]
 
 [ext_resource type="PackedScene" uid="uid://jq1mc08wye1t" path="res://level/room/r_woods.tscn" id="1_echom"]
 [ext_resource type="PackedScene" uid="uid://byl5krq0ceuc8" path="res://ent/money_pickup.tscn" id="2_7rt2u"]
 [ext_resource type="PackedScene" uid="uid://b3ranq0gx53e3" path="res://ent/creature/enemy/ghoul_enemy.tscn" id="3_8cveq"]
 [ext_resource type="PackedScene" uid="uid://ckwvalmle5ava" path="res://ent/card_pickup.tscn" id="4_rb54l"]
+[ext_resource type="PackedScene" uid="uid://b5dlsrghvi4d7" path="res://ent/hazard/ladder_hazard.tscn" id="5_fdiyu"]
+[ext_resource type="PackedScene" uid="uid://c1wjtctqg4hy6" path="res://ent/hazard/ladder_hazard_side.tscn" id="6_t13as"]
+[ext_resource type="Script" uid="uid://b76o5dgg0ba4n" path="res://ent/hazard/hazard.gd" id="7_xd8v1"]
 
 [node name="RoomWoods" instance=ExtResource("1_echom")]
 
@@ -22,3 +25,11 @@ position = Vector2(72, 72)
 position = Vector2(88, 56)
 pickup_name = "fresh_card"
 remove_unused_sprite = true
+
+[node name="ladder" parent="entities" index="8" instance=ExtResource("5_fdiyu")]
+position = Vector2(56, 88)
+
+[node name="ladder_side" parent="entities" index="9" instance=ExtResource("6_t13as")]
+position = Vector2(104, 56)
+script = ExtResource("7_xd8v1")
+damage = 1.45519e-11

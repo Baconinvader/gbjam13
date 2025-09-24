@@ -8,3 +8,4 @@ target_self = true
 card_name = "Serene Card"
 suit = "shield"
 base_use_cost = 5
+buy_cost = 4

@@ -131,7 +131,7 @@ func spawn(enemy_name:String) -> bool:
 	enemies.append(new_enemy)
 	new_enemy.tree_exiting.connect( _on_enemy_tree_exiting.bind(new_enemy) )
 	Effect.make_effect("diamond_effect", room.pos_from_tile(chosen_tp), null)
-	Sound.play("damage")
+	Sound.play("enemy_spawn")
 	return true
 
 func _on_enemy_tree_exiting(enemy:Enemy):

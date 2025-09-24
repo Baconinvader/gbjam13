@@ -6,3 +6,4 @@
 status_effect_name = "sickly"
 card_name = "Sickly Card"
 description = "Gives \"Sickly\" Effect"
+buy_cost = 4

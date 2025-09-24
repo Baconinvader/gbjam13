@@ -3,5 +3,4 @@
 [ext_resource type="PackedScene" uid="uid://dwjjnwif5grwh" path="res://battle/combatant/enemy_combatant.tscn" id="1_8lnr7"]
 
 [node name="EnemyGhostCombatant" instance=ExtResource("1_8lnr7")]
-music_name = "battle3"
 combatant_name = "Ghost"

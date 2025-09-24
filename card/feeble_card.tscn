@@ -6,3 +6,4 @@
 status_effect_name = "feeble"
 card_name = "feeble Card"
 base_use_cost = 3
+buy_cost = 4

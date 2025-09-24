@@ -9,7 +9,7 @@
 [node name="StartScreen" instance=ExtResource("1_0gvs3")]
 script = ExtResource("2_jtwnf")
 exit_action = ""
-music_name = "ambient2"
+music_name = "battle3"
 exit_sound_name = ""
 
 [node name="background_texture" parent="." index="0"]
@@ -19,27 +19,13 @@ texture = ExtResource("3_jfnbo")
 [node name="background" parent="." index="1"]
 visible = false
 
-[node name="button_prompt" type="Label" parent="." index="3"]
-layout_mode = 0
-offset_top = 77.0
-offset_right = 160.0
-offset_bottom = 92.0
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_outline_size = 1
-theme_override_font_sizes/font_size = 5
-text = "d-pad -Select, A - load
-"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="files" parent="." index="3" instance=ExtResource("4_ln2g4")]
+offset_left = 54.0
+offset_top = 76.0
+offset_right = 198.0
+offset_bottom = 141.0
 
-[node name="files" parent="." index="4" instance=ExtResource("4_ln2g4")]
-offset_left = 8.0
-offset_top = 88.0
-offset_right = 152.0
-offset_bottom = 153.0
-
-[node name="start_prompt" type="TextureRect" parent="." index="5"]
+[node name="start_prompt" type="TextureRect" parent="." index="4"]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -50,3 +36,11 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_jfnbo")
 stretch_mode = 2
+
+[node name="footer" type="Label" parent="." index="5"]
+offset_top = 126.0
+offset_right = 160.0
+offset_bottom = 144.0
+text = "d-pad -Select, A - load"
+horizontal_alignment = 1
+vertical_alignment = 1

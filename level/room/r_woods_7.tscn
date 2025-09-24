@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=4 uid="uid://bt7crm54yefky"]
+[gd_scene load_steps=7 format=4 uid="uid://bt7crm54yefky"]
 
 [ext_resource type="PackedScene" uid="uid://jq1mc08wye1t" path="res://level/room/r_woods.tscn" id="1_6r1nm"]
 [ext_resource type="PackedScene" uid="uid://byl5krq0ceuc8" path="res://ent/money_pickup.tscn" id="2_k8g8r"]
 [ext_resource type="PackedScene" uid="uid://b3ranq0gx53e3" path="res://ent/creature/enemy/ghoul_enemy.tscn" id="3_5qh08"]
 [ext_resource type="PackedScene" uid="uid://ckwvalmle5ava" path="res://ent/card_pickup.tscn" id="4_vi25e"]
+[ext_resource type="PackedScene" uid="uid://c1wjtctqg4hy6" path="res://ent/hazard/ladder_hazard_side.tscn" id="5_vi25e"]
+[ext_resource type="Script" uid="uid://b76o5dgg0ba4n" path="res://ent/hazard/hazard.gd" id="6_ieba8"]
 
 [node name="RoomWoods" instance=ExtResource("1_6r1nm")]
 
@@ -25,3 +27,8 @@ position = Vector2(88, 88)
 position = Vector2(88, 72)
 pickup_name = "med_heal_card"
 remove_unused_sprite = true
+
+[node name="ladder_side" parent="entities" index="8" instance=ExtResource("5_vi25e")]
+position = Vector2(104, 72)
+script = ExtResource("6_ieba8")
+damage = 1.45519e-11

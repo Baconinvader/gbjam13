@@ -5,6 +5,8 @@ const SAVE_FOLDER_NAME:String = "saves"
 const SAVE_PREFIX:String = "save"
 const SAVE_INFO_PREFIX:String = "info"
 
+const DEBUG:bool = true
+
 ## Save current game state to Resource
 static func create_save() -> SaveData:
 	var new_save:SaveData = SaveData.new()
@@ -35,6 +37,7 @@ static func create_save() -> SaveData:
 	
 ## Load game state from Resource
 static func load_from_save(dat:SaveData):
+	if DEBUG: print("load ",dat.resource_path)
 	if not g.level:
 		g.reset.emit()
 		
@@ -64,6 +67,7 @@ static func get_save_info_path(save_name:String) -> String:
 	
 ## Save current game state to Resource and save that Resource to file
 static func save_to_file(save_name:String) -> SaveData:
+	if DEBUG: print("save to file ",save_name)
 	var new_save:SaveData = create_save()
 	new_save.resource_name = save_name
 	

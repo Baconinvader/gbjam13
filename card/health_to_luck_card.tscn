@@ -11,3 +11,4 @@ card_name = "Health To Luck Card"
 suit = "shield"
 description = "Recovers 5 LUCK at the cost of 2 HP"
 base_use_cost = 4
+buy_cost = 6

@@ -15,6 +15,8 @@ only_chase_on_see = true
 max_no_see_chase_actions = 1
 battle_cooldown = 5.0
 base_sprite_path = "res://res/gfx/ent/enemy/"
+show_drop_shadow = true
+move_sound_names = Array[String](["footstep_enemy_alt"])
 
 [node name="static_sprite" parent="." index="0"]
 texture = ExtResource("3_u2epq")

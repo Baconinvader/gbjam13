@@ -10,3 +10,4 @@ card_name = "Big Damage Card"
 suit = "blade"
 description = "Deals 3 damage"
 base_use_cost = 4
+buy_cost = 8

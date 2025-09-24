@@ -11,7 +11,6 @@
 script = ExtResource("2_h2so8")
 starting_money = 0.0
 move_speed_tiles = 6.0
-show_drop_shadow = true
 move_sound_names = Array[String](["footstep_1", "footstep_2", "footstep_3", "footstep_4"])
 
 [node name="static_sprite" parent="." index="0"]

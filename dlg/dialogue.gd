@@ -140,7 +140,7 @@ func give_exp(amount:float) -> String:
 			
 func get_level_up_text(level:PlayerLevel) -> String:
 	var text:String = "Progressed to level %d." % [level.level]
-	var details = "HP: %d(%+d)\nLUCK: %d(%+d)\n DECK: %d(%+d)" % [
+	var details = "HP:%d(%+d)\\nLUCK:%d(%+d)\\MAX CARDS:%d(%+d)" % [
 		g.player_combatant.max_health, level.max_health_inc,
 		g.player_combatant.max_luck, level.max_luck_inc,
 		g.player.deck.max_cards, level.max_deck_size_inc]

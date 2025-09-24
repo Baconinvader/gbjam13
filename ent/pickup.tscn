@@ -12,6 +12,7 @@ static_sprite_override = null
 remove_unused_sprite = false
 solid = false
 interactable = true
+show_drop_shadow = true
 
 [node name="static_sprite" parent="." index="0"]
 texture = ExtResource("3_a3qyv")

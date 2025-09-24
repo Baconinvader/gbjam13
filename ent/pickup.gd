@@ -82,15 +82,17 @@ func check_can_interact() -> bool:
 	
 func interact():
 	super()
-	Sound.play("pickup")
+	
 	match category:
 		PickupCategory.CARD:
 			Dlg.give_card(pickup_card)
+			Sound.play("pickup_alt")
 		PickupCategory.ITEM:
 			Dlg.give_item(pickup_item)
+			Sound.play("pickup")
 		PickupCategory.MONEY:
 			Dlg.give_money(pickup_amount)
-		
+			Sound.play("pickup")
 	destroy()
 	
 func update_info():

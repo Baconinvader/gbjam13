@@ -106,7 +106,7 @@ func _ready() -> void:
 		nav_target_sprite_node.visible = false
 		nav_final_target_sprite_node.visible = false
 	
-	
+	snap_to_nearest_tile()
 
 ## Attempt to move towards target
 func try_move_towards_target() -> bool:
@@ -148,6 +148,15 @@ func try_move_towards_target() -> bool:
 			return true
 			
 	return false
+	
+func check_can_interact() -> bool:
+	var res = super()
+	return res
+	
+func interact():
+	super()
+	if not g.battle_manager:
+		start_battle()
 	
 func _on_entity_tile_changed(old_tile:Vector2i):
 	super(old_tile)
@@ -324,6 +333,7 @@ func start_battle() -> bool:
 			Err.err("Failed to create Combatant with name %s" % combatant)
 			attacking = false
 			return false
+	Sound.play("encounter_enemy")
 	do_battle()
 	return true
 			

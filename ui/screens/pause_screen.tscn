@@ -19,7 +19,20 @@ texture = ExtResource("3_vbeyu")
 [node name="background" parent="." index="1"]
 visible = false
 
-[node name="screen_select" parent="." index="2" instance=ExtResource("2_m2bf8")]
+[node name="header" type="Label" parent="." index="2"]
+unique_name_in_owner = true
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 159.0
+offset_bottom = 25.0
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 0
+text = "Pause"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="screen_select" parent="." index="3" instance=ExtResource("2_m2bf8")]
 unique_name_in_owner = true
 layout_mode = 1
 dir_node_paths = Dictionary[Vector2i, NodePath]({
@@ -40,9 +53,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -16.0
-offset_top = 8.0
+offset_top = 16.0
 offset_right = 16.0
-offset_bottom = 40.0
+offset_bottom = 48.0
 grow_horizontal = 2
 texture_normal = ExtResource("4_ygp33")
 
@@ -55,9 +68,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -16.0
-offset_top = -40.0
+offset_top = -56.0
 offset_right = 16.0
-offset_bottom = -8.0
+offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
 texture_normal = ExtResource("5_vbeyu")
@@ -68,9 +81,9 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 8.0
+offset_left = 24.0
 offset_top = -16.0
-offset_right = 40.0
+offset_right = 56.0
 offset_bottom = 16.0
 grow_vertical = 2
 texture_normal = ExtResource("7_eclxw")
@@ -81,12 +94,20 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 112.0
+offset_left = 96.0
 offset_top = -16.0
-offset_right = 144.0
+offset_right = 128.0
 offset_bottom = 16.0
 grow_vertical = 2
 texture_normal = ExtResource("8_k8low")
+
+[node name="footer" type="Label" parent="." index="5"]
+offset_top = 126.0
+offset_right = 160.0
+offset_bottom = 144.0
+text = "START - Back"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="child_exiting_tree" from="." to="." method="_on_child_exiting_tree"]
 [connection signal="selected" from="screen_select" to="." method="_on_screen_select_selected"]

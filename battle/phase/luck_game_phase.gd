@@ -13,7 +13,6 @@ var game_success:bool
 
 func start(data:Dictionary[String,Variant]={}):
 	super(data)
-	
 	g.battle_screen.luck_game_ended.connect(_on_luck_game_ended)
 	
 func _on_luck_game_ended(success:bool, chosen_card:Card):

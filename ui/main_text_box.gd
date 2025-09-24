@@ -26,6 +26,8 @@ func apply_dialogue_line() -> void:
 		%text_container.set("position", Vector2(0,80))
 		
 		if character_name:
+			#if character_name == "Cat":
+			#	Sound.play("meow")
 			%background.texture = bg_speaker
 			%speaker_bg.visible = true
 		else:

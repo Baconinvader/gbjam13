@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=4 uid="uid://cwgvt37soesnr"]
+[gd_scene load_steps=10 format=4 uid="uid://cwgvt37soesnr"]
 
 [ext_resource type="PackedScene" uid="uid://jq1mc08wye1t" path="res://level/room/r_woods.tscn" id="1_l672d"]
 [ext_resource type="PackedScene" uid="uid://byl5krq0ceuc8" path="res://ent/money_pickup.tscn" id="2_1l2fh"]
@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://h0pu85fqyt1e" path="res://ent/creature/enemy/demon_enemy.tscn" id="4_hh8ci"]
 [ext_resource type="PackedScene" uid="uid://ckwvalmle5ava" path="res://ent/card_pickup.tscn" id="5_celey"]
 [ext_resource type="PackedScene" uid="uid://6ifvgpw1auga" path="res://ent/shop_entity.tscn" id="6_g58x0"]
+[ext_resource type="PackedScene" uid="uid://b5dlsrghvi4d7" path="res://ent/hazard/ladder_hazard.tscn" id="7_0v6ec"]
+[ext_resource type="PackedScene" uid="uid://c1wjtctqg4hy6" path="res://ent/hazard/ladder_hazard_side.tscn" id="8_b3ocb"]
+[ext_resource type="Script" uid="uid://b76o5dgg0ba4n" path="res://ent/hazard/hazard.gd" id="9_osgtv"]
 
 [node name="RoomWoods" instance=ExtResource("1_l672d")]
 
@@ -61,3 +64,11 @@ cards_names_to_sell = Dictionary[String, int]({
 "damage_weary_card": 3,
 "med_luck_restore_card": 3
 })
+
+[node name="ladder" parent="entities" index="15" instance=ExtResource("7_0v6ec")]
+position = Vector2(56, 136)
+
+[node name="ladder_side" parent="entities" index="16" instance=ExtResource("8_b3ocb")]
+position = Vector2(56, 56)
+script = ExtResource("9_osgtv")
+damage = 1.45519e-11

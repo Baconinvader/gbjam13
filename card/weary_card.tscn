@@ -6,3 +6,4 @@
 status_effect_name = "weary"
 card_name = "Weary Card"
 base_use_cost = 2
+buy_cost = 4

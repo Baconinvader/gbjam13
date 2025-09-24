@@ -1,8 +1,11 @@
-[gd_scene load_steps=4 format=4 uid="uid://m0r2dix5hun3"]
+[gd_scene load_steps=7 format=4 uid="uid://m0r2dix5hun3"]
 
 [ext_resource type="PackedScene" uid="uid://dyt7c6ymdceoa" path="res://level/room/r_cemetary.tscn" id="1_habig"]
 [ext_resource type="PackedScene" uid="uid://ykp6ik0x7mg4" path="res://ent/creature/enemy/flesher_enemy.tscn" id="2_l12np"]
 [ext_resource type="PackedScene" uid="uid://ckwvalmle5ava" path="res://ent/card_pickup.tscn" id="3_276xk"]
+[ext_resource type="PackedScene" uid="uid://b5dlsrghvi4d7" path="res://ent/hazard/ladder_hazard.tscn" id="4_4mkmr"]
+[ext_resource type="PackedScene" uid="uid://c1wjtctqg4hy6" path="res://ent/hazard/ladder_hazard_side.tscn" id="5_an5pe"]
+[ext_resource type="Script" uid="uid://b76o5dgg0ba4n" path="res://ent/hazard/hazard.gd" id="6_6ycd0"]
 
 [node name="RoomCemetary" instance=ExtResource("1_habig")]
 
@@ -24,3 +27,16 @@ remove_unused_sprite = true
 position = Vector2(24, 56)
 pickup_name = "inert_card"
 remove_unused_sprite = true
+
+[node name="ladder" parent="entities" index="9" instance=ExtResource("4_4mkmr")]
+position = Vector2(88, 120)
+
+[node name="ladder_side" parent="entities" index="10" instance=ExtResource("5_an5pe")]
+position = Vector2(40, 40)
+script = ExtResource("6_6ycd0")
+damage = 1.45519e-11
+
+[node name="ladder_side2" parent="entities" index="11" instance=ExtResource("5_an5pe")]
+position = Vector2(40, 88)
+script = ExtResource("6_6ycd0")
+damage = 1.45519e-11
