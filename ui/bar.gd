@@ -26,6 +26,9 @@ func _set_global_node(val:String):
 	set(val):
 		val_per_block = val
 		update_bar()
+		
+## If non-zero, number of decimal places to show in val/max val
+@export var decimals_to_show:int = 0
 
 ## Size of each block
 @export var block_size:Vector2 = Vector2(4.0,8.0)
@@ -98,7 +101,7 @@ func _physics_process(_delta: float) -> void:
 
 ## Called every max_update_ticks+1
 func update_bar(force:bool=false):
-	if not obj:
+	if not obj or (not visible and not force):
 		return
 		
 	var val:float = obj.get(prop_name)
@@ -115,9 +118,11 @@ func update_bar(force:bool=false):
 			var val_text:String
 			if show_val:
 				if show_max_val:
-					val_text = "%d/%d" % [last_val, last_max_val]
+					val_text = "%%.%df/%%0.%df" % [decimals_to_show, decimals_to_show]
+					val_text = val_text % [last_val, last_max_val]
 				else:
-					val_text = "%d" % last_val
+					val_text = "%%.%df" % decimals_to_show
+					val_text = val_text % last_val
 			else:
 				val_text = "%d" % last_max_val
 			%val_text.text = val_text
@@ -160,3 +165,7 @@ func _draw() -> void:
 		
 		shown_val += val_per_block
 	
+
+
+func _on_visibility_changed() -> void:
+	update_bar(true)

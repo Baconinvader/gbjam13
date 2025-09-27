@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://bnspm3udv3s5p"]
+
+[ext_resource type="PackedScene" uid="uid://c5q15m6pstmsc" path="res://ui/battle/small_combatant_view.tscn" id="1_yea4e"]
+
+[node name="VerySmallCombatantView" instance=ExtResource("1_yea4e")]
+custom_minimum_size = Vector2(48, 16)
+offset_right = 48.0
+offset_bottom = 16.0
+
+[node name="icon" parent="." index="1"]
+offset_right = 4.0
+
+[node name="health_bar" parent="." index="4"]
+offset_left = 18.0
+offset_top = 4.0
+offset_right = 98.0
+offset_bottom = 20.0
+text = ""
+val_text_offset = Vector2(1.45519e-11, 1.45519e-11)

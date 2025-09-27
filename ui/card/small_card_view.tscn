@@ -13,6 +13,7 @@ offset_right = 16.0
 offset_bottom = 24.0
 grow_horizontal = 1
 grow_vertical = 1
+use_small_icons = true
 front_bg = ExtResource("2_jhwjn")
 back_bg = ExtResource("3_wcjp0")
 

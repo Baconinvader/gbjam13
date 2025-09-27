@@ -1,8 +1,9 @@
-[gd_scene load_steps=12 format=3 uid="uid://0qmidhmw74vg"]
+[gd_scene load_steps=13 format=3 uid="uid://0qmidhmw74vg"]
 
 [ext_resource type="PackedScene" uid="uid://cc2px2usawia3" path="res://battle/combatant/combatant.tscn" id="1_h3vxt"]
 [ext_resource type="Script" uid="uid://bmpt6ex3r2hxt" path="res://battle/combatant/player_combatant.gd" id="2_q0kuo"]
 [ext_resource type="Script" uid="uid://b2dm3ul76u1m6" path="res://battle/combatant/player_level.gd" id="3_3yp3n"]
+[ext_resource type="Texture2D" uid="uid://c8b08wy5qfe16" path="res://res/gfx/ent/enemy/battle_icons/player.tres" id="4_833kw"]
 
 [sub_resource type="Resource" id="Resource_833kw"]
 script = ExtResource("3_3yp3n")
@@ -80,6 +81,8 @@ metadata/_custom_type_script = "uid://b2dm3ul76u1m6"
 script = ExtResource("2_q0kuo")
 player_levels = Array[ExtResource("3_3yp3n")]([SubResource("Resource_833kw"), SubResource("Resource_wobwp"), SubResource("Resource_td4jx"), SubResource("Resource_v706j"), SubResource("Resource_3yp3n"), SubResource("Resource_1iy31"), SubResource("Resource_k6ynb"), SubResource("Resource_nvi4l")])
 combatant_name = "Player"
+icon_override = ExtResource("4_833kw")
+small_icon_override = ExtResource("4_833kw")
 side = "Player"
 
 [connection signal="turn_ended" from="." to="." method="_on_turn_ended"]

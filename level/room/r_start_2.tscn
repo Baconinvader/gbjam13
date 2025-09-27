@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=4 uid="uid://bxyyqjpcsssuc"]
+[gd_scene load_steps=9 format=4 uid="uid://bxyyqjpcsssuc"]
 
 [ext_resource type="PackedScene" uid="uid://c4xcq8a5fqeur" path="res://level/room.tscn" id="1_deos0"]
 [ext_resource type="PackedScene" uid="uid://ceuksiilpibcl" path="res://ent/sign_entity.tscn" id="2_axucw"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://b76o5dgg0ba4n" path="res://ent/hazard/hazard.gd" id="5_pqlil"]
 [ext_resource type="PackedScene" uid="uid://byl5krq0ceuc8" path="res://ent/money_pickup.tscn" id="5_xcppx"]
 [ext_resource type="PackedScene" uid="uid://ckwvalmle5ava" path="res://ent/card_pickup.tscn" id="6_dvs1i"]
+[ext_resource type="PackedScene" uid="uid://btxky6w4ek32w" path="res://ent/creature/enemy/zombie_enemy.tscn" id="8_dvs1i"]
 
 [node name="Room" instance=ExtResource("1_deos0")]
 
@@ -52,6 +53,9 @@ remove_unused_sprite = true
 [node name="card" parent="entities" index="12" instance=ExtResource("6_dvs1i")]
 position = Vector2(152, 88)
 remove_unused_sprite = true
+
+[node name="ZombieEnemy" parent="entities" index="13" instance=ExtResource("8_dvs1i")]
+position = Vector2(56, 56)
 
 [node name="player_spawn_marker" parent="misc" index="0"]
 position = Vector2(72, 104)

@@ -11,7 +11,7 @@ func _ready() -> void:
 	%money.text = "Money: $%d" % g.player.money
 	var lvl_s:String = "Level: %d" % [g.player_combatant.level.level]
 	if g.player_combatant.next_level:
-		lvl_s += " (%d/%d EXP to next)"
+		lvl_s += " (%d/%d EXP to next)" % [g.player_combatant.experience, g.player_combatant.next_level.exp_to_get]
 	else:
 		lvl_s += " (MAX)"
 	%level.text = lvl_s 

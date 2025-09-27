@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://ct4agq511rwwm"]
+
+[ext_resource type="Script" uid="uid://b4at6jlcan1jm" path="res://ui/battle/combatant_view_list.gd" id="2_qau0c"]
+
+[node name="CombatantViewList" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_qau0c")
+
+[node name="list" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+show_behind_parent = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 1

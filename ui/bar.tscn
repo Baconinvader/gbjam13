@@ -24,3 +24,5 @@ text = "val/mval"
 
 [node name="marker" type="Marker2D" parent="."]
 gizmo_extents = 12.0
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]

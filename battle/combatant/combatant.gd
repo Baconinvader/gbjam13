@@ -4,6 +4,7 @@ class_name Combatant
 
 const COMBATANT_BASE_PATH:String = "res://battle/combatant/"
 @export var combatant_icon_base_path:String = "res://res/gfx/ent/enemy/battle_icons/"
+@export var combatant_small_icon_base_path:String = "res://res/gfx/ent/enemy/"
 
 @export var combatant_name:String = "Combatant"
 
@@ -14,21 +15,46 @@ func _set_icon_override(val:Texture2D):
 	if icon_override:
 		icon = icon_override
 	else:
-		icon = get_default_icon() if is_node_ready() else icon
+		icon = get_default_icon(false) if is_node_ready() else icon
 var icon:Texture2D = null
 
+## If set, overrides the default icon
+@export var small_icon_override:Texture2D=null:set=_set_small_icon_override
+func _set_small_icon_override(val:Texture2D):
+	small_icon_override = val
+	if small_icon_override:
+		small_icon = small_icon_override
+	else:
+		small_icon = get_default_icon(true) if is_node_ready() else icon
+var small_icon:Texture2D = null
+
 ## Get the default icon for a card at the icons path
-func get_default_icon() -> Texture2D:
+func get_default_icon(small:bool=false) -> Texture2D:
 	var scene_path_name:String = scene_file_path
 	var scene_file_name:String = scene_path_name.get_file()
 	var scene_name:String = scene_file_name.get_basename()
 	
-	var icon_path:String = "%s%s.tres" % [combatant_icon_base_path, scene_name]
+	var icon_path:String 
+	if small:
+		icon_path = "%s%s.tres" % [combatant_small_icon_base_path, scene_name]
+		if not ResourceLoader.exists(icon_path):
+			# Attempt to load from frames
+			var enemy_name:String = scene_name.trim_suffix("_combatant")
+			var enemy_frames_name:String = enemy_name+"_frames"
+			icon_path = "%s%s.tres" % [combatant_small_icon_base_path, enemy_frames_name]
+	else:	
+		icon_path = "%s%s.tres" % [combatant_icon_base_path, scene_name]
+	
 	if not ResourceLoader.exists(icon_path):
 		Err.warn("No Combatant icon found with resource path %s, defaulting to fallback" % icon_path, 0)
 		icon_path = "res://res/gfx/card/icons/fallback_icon.tres"
 		
-	var combatant_icon:Texture2D = load(icon_path)
+	var combatant_icon_res = load(icon_path)
+	var combatant_icon:Texture2D
+	if combatant_icon_res is SpriteFrames:
+		combatant_icon = combatant_icon_res.get_frame_texture("default", 0)
+	else:
+		combatant_icon = combatant_icon_res
 	return combatant_icon
 
 
@@ -76,6 +102,7 @@ func _get_accuracy() -> float:
 var old_owner:Node = null
 func _ready() -> void:
 	icon_override = icon_override
+	small_icon_override = small_icon_override
 	if old_owner:
 		Err.warn("Combatant %s already had old_owner: %s" % [self, old_owner])
 	old_owner = get_parent()

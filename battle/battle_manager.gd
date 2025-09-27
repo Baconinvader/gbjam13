@@ -157,7 +157,10 @@ func start():
 	battle_over = false
 	for combatant:Combatant in combatants:
 		combatant._on_battle_started()
+	started.emit()
 	%battle_manager.start_next_turn()
+	
+signal started()
 	
 ## Set current turn Combatant to next Combatant
 func start_next_turn():

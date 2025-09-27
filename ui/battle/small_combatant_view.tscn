@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://c5q15m6pstmsc"]
+
+[ext_resource type="PackedScene" uid="uid://cty6np226i8pg" path="res://ui/battle/combatant_view.tscn" id="1_glotv"]
+[ext_resource type="Script" uid="uid://blg522xnxbfvu" path="res://ui/battle/small_combatant_view.gd" id="2_dlpgv"]
+
+[node name="SmallCombatantView" instance=ExtResource("1_glotv")]
+custom_minimum_size = Vector2(80, 24)
+offset_right = 80.0
+offset_bottom = 24.0
+script = ExtResource("2_dlpgv")
+show_name = false
+use_combatant_small_icon = true
+
+[node name="icon" parent="." index="1"]
+anchors_preset = -1
+anchor_right = 0.3
+
+[node name="name" parent="." index="2"]
+horizontal_alignment = 2
+
+[node name="status_effects" parent="." index="3"]
+visible = false
+
+[node name="health_bar" parent="." index="4"]
+offset_left = 32.0
+offset_top = 8.0
+offset_right = 112.0
+offset_bottom = 24.0
+show_bar = false

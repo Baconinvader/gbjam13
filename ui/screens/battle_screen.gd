@@ -66,6 +66,7 @@ func _ready():
 	
 	%luck_game_card_list.global_position = %drawn_card_list.global_position
 	
+	
 	Dlg.queue_tut_text("b_start", load("res://dlg/dlg_tut_b_start.dialogue"))
 	
 var current_combatant:Combatant:get=_get_current_combatant
@@ -183,6 +184,8 @@ func _on_battle_manager_ended(winning_side: String) -> void:
 func _on_battle_manager_current_set() -> void:
 	if not g.battle_manager or not g.battle_manager.current or g.battle_manager.current.side == "Player":
 		turn_card = null
+	if g.battle_manager:
+		%combatant_list.highlighted_combatant = g.battle_manager.current
 	
 func _on_drawn_card_list_card_selected(card: Card) -> void:
 	var cur_phase:TurnPhase = g.battle_manager.current_phase
@@ -218,14 +221,20 @@ func _on_drawn_card_use_cancelled(card:Card):
 
 
 func _on_battle_manager_combatant_added(combatant: Combatant) -> void:
+	%combatant_list.combatant_list.append(combatant)
 	if combatant.is_node_ready():
 		update_enemy_combatant_view()
+		%combatant_list.combatant_list = %combatant_list.combatant_list
 	else:
 		# So combatant becomes ready
 		update_enemy_combatant_view.call_deferred()
+		%combatant_list.set_deferred("combatant_list", %combatant_list.combatant_list)
+	
 
-func _on_battle_manager_combatant_removed(_combatant: Combatant) -> void:
+func _on_battle_manager_combatant_removed(combatant: Combatant) -> void:
 	update_enemy_combatant_view()
+	%combatant_list.combatant_list.erase(combatant)
+	%combatant_list.combatant_list = %combatant_list.combatant_list
 	
 func update_enemy_combatant_view():
 	var new_combatant_to_show:Combatant = null

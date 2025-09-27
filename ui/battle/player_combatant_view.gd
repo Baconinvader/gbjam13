@@ -7,7 +7,5 @@ func _ready() -> void:
 
 func update_info():
 	super()
-	%name.visible = false
-	%icon.visible = false
 	
 	
