@@ -85,6 +85,7 @@ text = "Money: $999"
 visible = false
 
 [node name="footer" type="Label" parent="." index="11"]
+layout_mode = 0
 offset_top = 126.0
 offset_right = 160.0
 offset_bottom = 144.0

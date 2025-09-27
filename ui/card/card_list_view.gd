@@ -12,7 +12,8 @@ func _get_list_node() -> Control:
 @export var card_view_scene:PackedScene = preload("res://ui/card/card_view.tscn")
 
 @export var highlight_colour_index:G.PaletteColour = G.PaletteColour.PURPLE
-
+@export var scroll_bar_colour_index:G.PaletteColour = G.PaletteColour.ORANGE
+@export var scroll_cursor_colour_index:G.PaletteColour = G.PaletteColour.DARK_PURPLE
 
 ## Horizontal spacing for views with different card names
 @export var card_diff_sep:float = 40.0
@@ -50,6 +51,17 @@ func _set_auto_highlight(val:bool):
 func _set_draw_allow_selection(val:bool):
 	draw_allow_selection = val
 	queue_redraw()
+	
+## Whether or not to draw the scroll bar
+@export var draw_scroll:bool:set=_set_draw_scroll
+func _set_draw_scroll(val:bool):
+	draw_scroll = val
+	queue_redraw()
+	
+@export var draw_scroll_offset:Vector2:set=_set_draw_scroll_offset
+func _set_draw_scroll_offset(val:Vector2):
+	draw_scroll_offset = val
+	queue_redraw()
 
 ## If set, Action name used to highlight next Card
 @export var highlight_next_action:String = "right"
@@ -86,17 +98,21 @@ func update_highlight_info():
 	if _highlighted_view:
 		_highlighted_view.grab_focus()
 		
+		var shown_cards:int = get_shown_card_count(first_draw_index, true)
 		
 		var old_first_draw_index:int = first_draw_index
 		# Ensure we always see the highlighted card
-		if first_draw_index > _highlighted_index:
+		if first_draw_index > _highlighted_index: # Left
 			first_draw_index = _highlighted_index
 
-		else:
-			var shown_cards:int = get_shown_card_count(first_draw_index, true)
-			var last_draw_index:int = (first_draw_index + shown_cards) - 1
+		else: # Right
+			last_draw_index = (first_draw_index + shown_cards) - 1
 			if last_draw_index < _highlighted_index:
 				first_draw_index = (_highlighted_index - shown_cards) + 1
+
+		last_draw_index = (first_draw_index + shown_cards) - 1
+		if draw_scroll:
+			queue_redraw()
 
 		#if first_draw_index > 0:
 		#	%arrow_scroll_left.visible = true
@@ -124,6 +140,8 @@ func update_highlight_info():
 	
 ## Index of first card in list to draw, set via highlighted_index
 var first_draw_index:int = 0
+## Index of last card in list to draw, set via highlighted_index
+var last_draw_index:int = 0
 
 ## Emitted whenever highlighted_view/highlighted_index set
 signal highlighted_card_set(card:Card)
@@ -323,6 +341,17 @@ func _draw() -> void:
 			var r:Rect2 = list_node.get_rect()
 			r.position = Vector2.ZERO
 			draw_rect(r, g.get_palette_colour(highlight_colour_index), false, 2)
+			
+	if draw_scroll and not card_views.is_empty():
+		# Draw overall scroll line
+		var p1:Vector2 = draw_scroll_offset
+		var p2:Vector2 = Vector2(list_node.size.x, draw_scroll_offset.y)
+		draw_line(p1, p2, g.get_palette_colour(scroll_cursor_colour_index), 2)
+		# Draw scroll "cursor"
+		var line_diff:float = p2.x - p1.x
+		p1.x = p1.x + (( float(first_draw_index)  / float(card_views.size()) ) * line_diff)
+		p2.x = p1.x + (( float(last_draw_index)  / float(card_views.size()) ) * line_diff)
+		draw_line(p1, p2, g.get_palette_colour(scroll_cursor_colour_index), 4)
 	
 func _input(ev: InputEvent) -> void:
 	

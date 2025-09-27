@@ -25,6 +25,7 @@ func _set_highlighted_card(val:Card):
 	var compare_text:String = "%s\n\nHeld:x%d\nHave:x%d" % [index_text,held,have]
 	if selected_deck.cards_dict.get(highlighted_card.suit_card_name):
 		compare_text += "\n\nA - Move"
+	compare_text += "\nSEL - Exit"
 	%amount_compare.text = compare_text
 
 func _ready() -> void:

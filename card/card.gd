@@ -64,7 +64,20 @@ func _set_icon_override(val:Texture2D):
 		icon = icon_override
 	else:
 		icon = get_default_icon()
+## Icon used for this card
 var icon:Texture2D
+
+
+## If set, overrides the default small icon taken from res/gfx/card/icons
+@export var small_icon_override:Texture2D=null:set=_set_small_icon_override
+func _set_small_icon_override(val:Texture2D):
+	small_icon_override = val
+	if small_icon_override:
+		small_icon = small_icon_override
+	else:
+		small_icon = get_default_icon(true)
+## Smaller version of icon
+var small_icon:Texture2D
 
 @export_multiline var description:String = "DESC"
 
@@ -132,18 +145,27 @@ signal use_cancelled(card:Card)
 
 func _ready() -> void:
 	icon_override = icon_override
+	small_icon_override = small_icon_override
 	suit_card_name = get_suit_card_name()
 
 ## Get the default icon for a card at the icons path
-func get_default_icon() -> Texture2D:
+func get_default_icon(small:bool=false) -> Texture2D:
 	var card_scene_path_name:String = scene_file_path
 	var card_scene_file_name:String = card_scene_path_name.get_file()
 	var card_scene_name:String = card_scene_file_name.get_basename()
 	
-	var icon_path:String = "%s%s_icon.tres" % [CARD_ICON_BASE_PATH, card_scene_name]
+	var icon_path:String
+	if small:
+		icon_path = "%s%s_small_icon.tres" % [CARD_ICON_BASE_PATH, card_scene_name]
+	else:
+		icon_path = "%s%s_icon.tres" % [CARD_ICON_BASE_PATH, card_scene_name]
 	if not ResourceLoader.exists(icon_path):
 		
-		icon_path = "%s%s_suit_icon.tres" % [CARD_ICON_BASE_PATH, suit]
+		if small:
+			icon_path = "%s%s_suit_small_icon.tres" % [CARD_ICON_BASE_PATH, suit]
+		else:
+			icon_path = "%s%s_suit_icon.tres" % [CARD_ICON_BASE_PATH, suit]
+		
 		if not ResourceLoader.exists(icon_path):
 			Err.warn("No Card icon found with resource path %s, defaulting to fallback" % icon_path, 0)
 			icon_path = "res://res/gfx/card/icons/fallback_icon.tres"

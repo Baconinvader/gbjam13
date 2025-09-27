@@ -5,6 +5,8 @@ class_name CardView
 @export var highlight_colour_index:G.PaletteColour = G.PaletteColour.PURPLE
 @export var deny_colour_index:G.PaletteColour = G.PaletteColour.PURPLE
 
+## If set, small (suit) icons will be used
+@export var use_small_icons:bool = false
 
 ## Actual card to show
 @export var card:Card:set=_set_card
@@ -35,7 +37,7 @@ func update_info():
 
 	%background.texture = front_bg
 	%details.visible = true
-	%icon.texture = card.icon
+	%icon.texture = card.small_icon if use_small_icons else card.icon
 	
 	update_text()
 		

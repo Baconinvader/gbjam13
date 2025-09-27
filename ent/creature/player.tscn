@@ -19,7 +19,7 @@ texture = ExtResource("3_dr785")
 [node name="deck" parent="." index="4" instance=ExtResource("4_oxhjj")]
 unique_name_in_owner = true
 process_mode = 3
-deck_name = "Current Deck"
+deck_name = "Curr. Deck"
 max_cards = 20
 start_card_names = Array[String](["small_heal_card", "small_heal_card", "small_luck_restore_card", "small_luck_restore_card", "small_damage_card", "small_damage_card", "small_damage_card", "small_damage_card", "med_damage_card", "med_damage_card", "small_luck_restore_card", "small_luck_restore_card"])
 

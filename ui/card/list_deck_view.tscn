@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://itwsb6yykxct" path="res://ui/card/deck_view.tscn" id="1_ldxsh"]
 [ext_resource type="PackedScene" uid="uid://b5t0mc7f6gebk" path="res://ui/card/card_list_view.tscn" id="2_64v33"]
 [ext_resource type="Script" uid="uid://c8dgqcqksetmm" path="res://ui/card/list_deck_view.gd" id="2_qedwx"]
-[ext_resource type="PackedScene" uid="uid://7argr6tqrugf" path="res://ui/card/deck_card_view.tscn" id="4_ixt2m"]
+[ext_resource type="PackedScene" uid="uid://bsk63jgt4nh2v" path="res://ui/card/deck_small_card_view.tscn" id="4_ixt2m"]
 
 [node name="ListDeckView" instance=ExtResource("1_ldxsh")]
 script = ExtResource("2_qedwx")
@@ -11,30 +11,38 @@ details_flash_time = 1.0
 card_diff_sep = 0.0
 card_same_sep = 0.0
 card_highlight_offset = Vector2(0, 0)
+top_aligned = true
 detail_font_colour_index = 0
 detail_font_alt_colour_index = 1
 
 [node name="list_view" parent="." index="1" instance=ExtResource("2_64v33")]
 unique_name_in_owner = true
 z_index = 10
+custom_minimum_size = Vector2(160, 21)
 layout_mode = 1
 offset_right = 160.0
-offset_bottom = 32.0
+offset_bottom = 24.0
 card_view_scene = ExtResource("4_ixt2m")
+card_diff_sep = 24.0
 draw_allow_selection = true
+draw_scroll = true
 
 [node name="details" parent="." index="2"]
+offset_right = 160.0
+offset_bottom = 11.0
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_constants/shadow_outline_size = 1
-theme_override_font_sizes/font_size = 8
-text = "NAME:
-Cards:x/x"
+theme_override_font_sizes/font_size = 6
+text = "Name: XXXX Cards:x/x"
 horizontal_alignment = 1
 vertical_alignment = 1
+text_overrun_behavior = 1
 
 [connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
+[connection signal="resized" from="." to="." method="_on_resized"]
 [connection signal="allow_selection_set" from="list_view" to="." method="_on_list_view_allow_selection_set"]
 [connection signal="card_selected" from="list_view" to="." method="_on_list_view_card_selected"]
 [connection signal="focus_entered" from="list_view" to="." method="_on_list_view_focus_entered"]
 [connection signal="highlighted_card_set" from="list_view" to="." method="_on_list_view_highlighted_card_set"]
+[connection signal="resized" from="list_view" to="." method="_on_list_view_resized"]

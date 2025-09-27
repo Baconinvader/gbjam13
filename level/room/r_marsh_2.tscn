@@ -19,4 +19,3 @@ position = Vector2(40, 104)
 [node name="ladder_side" parent="entities" index="6" instance=ExtResource("3_vhb0i")]
 position = Vector2(88, 72)
 script = ExtResource("4_ek1i7")
-damage = 1.45519e-11

@@ -37,7 +37,7 @@ var camera:Camera2D = null
 var main:Main = null
 
 ## General game state flags
-var flags:Dictionary[String,Variant] = {}#"got_deck":true}
+var flags:Dictionary[String,Variant] = {"got_deck":true}
 ## Get the flag value and then set it to true
 func gs_flag(key:String):
 	var val = flags.get(key, false)
