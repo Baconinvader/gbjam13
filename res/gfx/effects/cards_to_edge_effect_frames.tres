@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3 uid="uid://bkc5tlt64knot"]
+
+[ext_resource type="Texture2D" uid="uid://c2bc6muuv6hpu" path="res://res/gfx/ss_cards.png" id="1_c6o0m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tyhmd"]
+atlas = ExtResource("1_c6o0m")
+region = Rect2(0, 80, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqslf"]
+atlas = ExtResource("1_c6o0m")
+region = Rect2(32, 80, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jaf80"]
+atlas = ExtResource("1_c6o0m")
+region = Rect2(64, 80, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tyhmd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqslf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jaf80")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]

@@ -322,6 +322,7 @@ func start_luck_game(game_time:float):
 	%luck_game_timer.start()
 	
 	in_luck_game = true
+	Sound.play("luck_game_tick")
 	luck_game_started.emit()
 
 
@@ -354,6 +355,8 @@ func end_luck_game(chosen_card:Card):
 	in_luck_game = false
 	%drawn_card_list.visible = true
 	%luck_game_base.visible = false
+	
+	Sound.stop("luck_game_tick")
 	
 	var success:bool
 	if chosen_card and chosen_card.use_cost >= last_turn_card.use_cost:

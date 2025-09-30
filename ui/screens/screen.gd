@@ -80,12 +80,10 @@ func get_effect_marker_pos(marker_name:String) -> Vector2:
 		
 ## Add a graphical effect
 func make_effect(frames_name:String, pos:Vector2, parent:Node=null, move_vec:Vector2=Vector2(0,0), lifetime:float=-1.0) -> Effect:
-	return null
-	#return Effect.make_effect(frames_name, pos, parent if parent else %effects, move_vec,  lifetime)
+	return Effect.make_effect(frames_name, pos, parent if parent else %effects, move_vec,  lifetime)
 	
 func make_text_effect(text:String, colour_index:G.PaletteColour, pos:Vector2, parent:Node=null, move_vec:Vector2=Vector2(0,-24.0), lifetime:float=0.6):
-	return null
-	#return Effect.make_text_effect(text, colour_index, pos, parent if parent else %effects, move_vec, lifetime)
+	return Effect.make_text_effect(text, colour_index, pos, parent if parent else %effects, move_vec, lifetime)
 
 	
 

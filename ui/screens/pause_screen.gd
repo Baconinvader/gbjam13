@@ -3,7 +3,7 @@ extends Screen
 class_name PauseScreen
 
 func start(deferred:bool=false):
-	Sound.play("pause")
+	Sound.play("pause2")
 	super(deferred)
 	
 	if not g.flags.get("got_deck"):

@@ -26,9 +26,9 @@ func do_turn_phases():
 		if r <= luck_test_chance:
 			add_named_turn_phase("luck_test_phase")
 		else:
-			add_named_turn_phase("damage_phase", {"damage":damage})
+			add_named_turn_phase("attack_phase", {"damage":damage})
 	else:
-		add_named_turn_phase("damage_phase", {"damage":damage})
+		add_named_turn_phase("attack_phase", {"damage":damage})
 	super()
 
 static func create_from_name(enemy_name:String) -> Combatant:

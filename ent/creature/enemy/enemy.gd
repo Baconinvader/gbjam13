@@ -331,7 +331,7 @@ func start_battle() -> bool:
 			Err.err("Failed to create Combatant with name %s" % combatant)
 			attacking = false
 			return false
-	Sound.play("encounter_enemy")
+	Sound.play("encounter_enemy2")
 	do_battle()
 	return true
 			

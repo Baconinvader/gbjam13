@@ -56,6 +56,13 @@ func play(sound_name:String, once_per_frame:bool=false):
 		return
 	sounds_played_this_tick.append(sound_name)
 		
+## Stop the sound if it is currently playing
+func stop(sound_name:String) -> bool:
+	var node:AudioStreamPlayer = get_or_load_sound_node(sound_name, "", $sounds)
+	if node and node.playing:
+		node.stop()
+		return true
+	return false
 	
 ## Currently playing music track name, if any
 var current_music_name:String = ""
