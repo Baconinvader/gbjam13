@@ -33,6 +33,14 @@ func _set_equipped_item(val:Item):
 		equipped_item.use_ended.connect(_on_equipped_item_use_ended)
 		equipped_item.use_cancelled.connect(_on_equipped_item_use_cancelled)
 	
+func _set_facing_dir(val:Vector2):
+	var old_val:Vector2 = facing_dir
+	if old_val != val:
+		if doing_movement:
+			pass
+		
+	super(val)
+	
 func _on_equipped_item_used(_item:Item):
 	pass
 
@@ -67,7 +75,11 @@ func _set_ending_movement(val:bool):
 	ending_movement = val
 	if old_val != ending_movement:
 		update_animation()
-	
+		if old_val and not ending_movement:
+			var old_facing_dir:Vector2 = facing_dir
+			if old_facing_dir != facing_dir:
+				snap_to_nearest_tile()
+				
 
 func get_sprite_frames() -> SpriteFrames:
 	if sprite_override:
@@ -142,14 +154,28 @@ func _physics_process(delta: float) -> void:
 	var original_pos:Vector2 = position
 	var res:KinematicCollision2D = move_and_collide(vel*delta)
 	if res:
+		# Hack to avoid collision when switching rooms
 		if res.get_collider() is TileMapLayer and res.get_collider() != room.tiles:
 			set_deferred("position", original_pos)
 		else:
 			_on_collision_res(res)
+			
+	else:
+
+		var tile_center:Vector2 = room.pos_from_tile(tile_pos)
+		var diff_old:Vector2 = (original_pos + %tile_marker.position) - tile_center
+		var diff_new:Vector2 = tile_marker_pos - tile_center
+		if sign(diff_old) != sign(diff_new):
+			_on_tile_midpoint_reached()
+				
+## Called wheneverthe creature passes through the center of it's current tile
+## NOT called via signal
+func _on_tile_midpoint_reached():
+	ending_movement = false
 
 ## Called whenever Creature collision occurs.
 ## Not called by signal
-func _on_collision_res(res:KinematicCollision2D):
+func _on_collision_res(_res:KinematicCollision2D):
 	if force_tile_move:
 		snap_to_nearest_tile()
 	ending_movement = false
@@ -162,29 +188,41 @@ func check_can_interact() -> bool:
 func _on_entity_tile_changed(old_tile: Vector2i) -> void:
 	super(old_tile)
 	moving_tile_pos = current_tile_pos
-	if ending_movement:
-		snap_to_nearest_tile()
-		ending_movement = false
+	
 
 		
 		
 func snap_to_nearest_tile():
-	var tp = round(tile_marker_pos*g.I_TS)*g.TS
+	var tp = floor(tile_marker_pos*g.I_TS)*g.TS
 	var adj_tiles:Array[Vector2] = [tp, tp+(Vector2.UP*g.TS), tp+(Vector2.DOWN*g.TS), tp+(Vector2.LEFT*g.TS), tp+(Vector2.RIGHT*g.TS) ]
 	var min_dist_squared:float = 9999.0
 	var min_i:int = 0
 	for i in adj_tiles.size():
-		var check_tp:Vector2 = adj_tiles[i]
+		var check_tp:Vector2 = adj_tiles[i] + (g.TS*0.5)
 		if tile_marker_pos.distance_squared_to(check_tp) < min_dist_squared:
 			min_dist_squared = tile_marker_pos.distance_squared_to(check_tp)
 			min_i = i
 			
-	tile_marker_pos = adj_tiles[min_i]
+	tile_marker_pos = adj_tiles[min_i]  + (g.TS*0.5)
 	#match facing_dir_i:
 	#	Vector2i.DOWN, Vector2i.RIGHT:
 	#		tile_pos = tile_pos
 	#	_:
 	#		tile_pos = old_tile_pos
+	
+## Snap to the tile currently being moved to
+## If force not set, will only snap if we are within the tile already and haven't gone past center
+func snap_to_moving_tile(force:bool=false):
+	if not force:
+		var diff:Vector2 = room.pos_from_tile(tile_pos) - tile_marker_pos
+		var diff_dir = diff*facing_dir
+		# Include epsilon
+		if diff_dir.x < (g.TW*0.5 + 0.0001) and (diff_dir.x > 0 or is_zero_approx(diff_dir.x)) and \
+		 diff_dir.y < (g.TH*0.5+ 0.0001) and (diff_dir.y > 0 or is_zero_approx(diff_dir.y)):
+			pass
+		else:
+			return
+	tile_marker_pos = room.pos_from_tile(tile_pos)# + facing_dir_i)
 	
 func interact():
 	super()

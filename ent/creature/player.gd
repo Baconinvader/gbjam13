@@ -25,37 +25,40 @@ func _set_facing_dir(val:Vector2):
 	super(val)
 	if old_val != val:
 		do_player_action_updates()
+		
+func _set_ending_movement(val:bool):
+	var old_val:bool = ending_movement
+	super(val)
+
+
+## When tile changed, use to switch direction without needing to wait
+var queued_facing_dirs:Array[Vector2] = []
+
+
 
 func _physics_process(delta: float) -> void:
 	# Shouldn't run during battles anyway but w/e
 	if not g.battle_manager:
 		g.time_since_last_battle += delta
 	
-	if not ending_movement:
-		if Input.is_action_pressed("up"):
-			facing_dir = Vector2.UP
-			if (not doing_movement or facing_dir_i == Vector2i.UP):
-				try_do_movement()
-		elif Input.is_action_pressed("down"):
-			facing_dir = Vector2.DOWN
-			if (not doing_movement or facing_dir_i == Vector2i.DOWN):
-				try_do_movement()
-		elif Input.is_action_pressed("left"):
-			facing_dir = Vector2.LEFT
-			if (not doing_movement or facing_dir_i == Vector2i.LEFT):
-				try_do_movement()
-		elif Input.is_action_pressed("right"):
-			facing_dir = Vector2.RIGHT
-			if (not doing_movement or facing_dir_i == Vector2i.RIGHT):
-				try_do_movement()
-		else:
-			doing_movement = false
 		
 	super(delta)
 
 func _on_entity_tile_changed(old_tile:Vector2i):
 	super(old_tile)
 	do_player_action_updates()
+	
+func _on_tile_midpoint_reached():
+	super()
+	if queued_facing_dirs.is_empty():
+		if ending_movement:
+			ending_movement = false
+	else:
+		var next_facing_dir:Vector2 = queued_facing_dirs[-1]
+		if next_facing_dir != facing_dir:
+			snap_to_nearest_tile()
+			facing_dir = next_facing_dir
+			try_do_movement()
 
 func do_player_action_updates():
 	for room_ent:Entity in room.entities:
@@ -67,19 +70,46 @@ func _input(ev: InputEvent) -> void:
 	if not room or g.text_box.dialogue_line:
 		return
 	
+	var input_dir_map:Dictionary[String,Vector2] = {
+		"up":Vector2.UP, "down":Vector2.DOWN, "left":Vector2.LEFT, "right":Vector2.RIGHT
+	}
+
+	## Update the facing dir/movement of player
+	for input:String in input_dir_map:
+		if ev.is_action_pressed(input):
+			var dir:Vector2 = input_dir_map[input]
+			if dir in queued_facing_dirs:
+				queued_facing_dirs.erase(dir)
+			queued_facing_dirs.append(dir)
+			
+		elif ev.is_action_released(input):
+			var dir:Vector2 = input_dir_map[input]
+			if dir in queued_facing_dirs:
+				queued_facing_dirs.erase(dir)
+
+	if queued_facing_dirs.is_empty():
+		doing_movement = false
+	else:
+		if not doing_movement and not ending_movement:
+			facing_dir = queued_facing_dirs[-1]
+			try_do_movement()
+	
+	
 	if ev.is_action_pressed("start"):
 		var pause_screen:PauseScreen = Screen.create_from_name("pause_screen")
 		pause_screen.start()
-	elif ev.is_action_pressed("debug"):
-		if not g.battle_manager:
-			die()
-		else:
-			g.battle_manager.end()
+	else:
 		
-	if ev.is_action_pressed("debug_save"):
-		Save.save_to_file("test_save1")
-	elif ev.is_action_pressed("debug_load"):
-		Save.load_from_file("test_save1")
+		if ev.is_action_pressed("debug"):
+			if not g.battle_manager:
+				die()
+			else:
+				g.battle_manager.end()
+		
+		if ev.is_action_pressed("debug_save"):
+			Save.save_to_file("test_save1")
+		elif ev.is_action_pressed("debug_load"):
+			Save.load_from_file("test_save1")
 		
 func _ready() -> void:
 	super()

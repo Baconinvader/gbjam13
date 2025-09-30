@@ -254,7 +254,7 @@ func _get_tile_pos() -> Vector2i:
 func _set_tile_pos(val:Vector2i):
 	var old_val = tile_pos
 	
-	position = room.pos_from_tile(val)# - %tile_marker.position
+	position = room.pos_from_tile(val) - %tile_marker.position
 	if val != old_val:
 		last_tile_pos = old_val
 		_on_entity_tile_changed(old_val)
@@ -293,6 +293,7 @@ func _set_facing_dir(val:Vector2):
 			facing_dir = val
 		_:
 			facing_dir = get_closest_facing_dir(val)
+	
 	try_update_animation()
 			
 	queue_redraw()

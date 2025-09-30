@@ -5,7 +5,7 @@ class_name Enemy
 const ENEMY_BASE_PATH:String = "res://ent/creature/enemy/"
 
 ## Set to enable visual navigation debugging
-const DEBUG_NAV:bool = false
+const DEBUG_NAV:bool = true
 
 ## Used to create Combatant node at start of battle.
 ## If not set, use scene path name
@@ -160,8 +160,8 @@ func interact():
 	
 func _on_entity_tile_changed(old_tile:Vector2i):
 	super(old_tile)
-	if doing_movement:
-		doing_movement = false
+	#if doing_movement:
+	#	doing_movement = false
 	
 	
 func can_move_to(move_to_pos:Vector2i, ignore:Array[Entity]=[]) -> bool:
@@ -272,7 +272,7 @@ func do_action():
 	if doing_action:
 		Err.warn("Enemy %s attempted to do action while already doing action" % self, 0)
 		return
-	
+
 	if not can_see_target():
 		no_see_chase_actions += 1
 		
@@ -283,17 +283,15 @@ func do_action():
 		
 		
 		done_action = do_attack_behaviour()
-		if done_action:
-			return
-		
-		
-		do_chase_behaviour()
+		if not done_action:
+			done_action = do_chase_behaviour()
 		
 	else:
 		
 		done_action = do_attack_behaviour()
-		if done_action:
-			return
+
+	if done_action:
+		doing_action = true
 		
 	
 	
@@ -367,6 +365,7 @@ func _physics_process(delta: float) -> void:
 		nav_target_sprite_node.position = next_path_pos - position
 		nav_final_target_sprite_node.position = nav_node.target_position - position
 		
+	# Do action or setup doing action later
 	if not is_zero_approx(move_cooldown):
 		if doing_action:
 			if not %act_timer.is_stopped():
@@ -393,3 +392,8 @@ static func create_from_name(enemy_name:String) -> Enemy:
 	var enemy_node:Enemy = enemy_scene.instantiate()
 	
 	return enemy_node
+
+
+func _on_tile_midpoint_reached():
+	super()
+	doing_movement = false
