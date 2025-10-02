@@ -125,6 +125,9 @@ signal new_cards_drawn()
 
 ## Discard all current drawn_cards
 func discard_drawn_cards(update_drawn_card_list:bool=true):
+	if drawn_cards:
+		make_effect("cards_to_edge_effect", get_effect_marker_pos("cards"))
+		
 	for existing_card:Card in drawn_cards.duplicate():
 		discard_card(existing_card, false)
 	
@@ -133,7 +136,7 @@ func discard_drawn_cards(update_drawn_card_list:bool=true):
 		
 	%drawn_card_list.highlighted_index = -1
 		
-	make_effect("cards_to_edge", get_effect_marker_pos("cards"))
+	
 
 
 ## Discard a Card from drawn_cards

@@ -144,7 +144,7 @@ position = Vector2(42, 100)
 position = Vector2(32, 84)
 
 [node name="marker_cards" type="Marker2D" parent="effects" index="3"]
-position = Vector2(18, 54)
+position = Vector2(44, 82)
 
 [node name="marker_player" type="Marker2D" parent="effects" index="4"]
 position = Vector2(111, 80)

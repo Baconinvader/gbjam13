@@ -113,7 +113,10 @@ static func make_detailed_effect(frames_name:String, pos:Vector2, parent:Node=nu
 	effect.start_offset = start_offset
 	effect.end_offset = end_offset
 	
-	var frames:SpriteFrames = ResourceLoader.load(BASE_EFFECTS_GFX_PATH + frames_name + "_frames" + ".tres")
+	var effects_frames_path:String = BASE_EFFECTS_GFX_PATH + frames_name + "_frames" + ".tres"
+	if not ResourceLoader.exists(effects_frames_path):
+		Err.warn("Unable to find Effect frames at %s" % effects_frames_path)
+	var frames:SpriteFrames = ResourceLoader.load(effects_frames_path)
 	effect.frames = frames
 	if parent:
 		parent.add_child(effect)
