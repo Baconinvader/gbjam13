@@ -6,8 +6,7 @@
 [node name="PlayerChooseCardPhase" instance=ExtResource("1_u3m3b")]
 script = ExtResource("2_rhjdh")
 allow_card_select = true
-base_started_text = "A-Choose Card
-B-Back
+base_started_text = "A-Choose Card\\\\nB-Back
 "
 has_target = false
 target_self = true

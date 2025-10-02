@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b3guy1xsf0p51"
-path="res://.godot/imported/luck_timer_tick.wav-9e9f89f5fbb68ea6e421277d59a3f3f3.sample"
+path="res://.godot/imported/luck_game_tick.wav-240f8ba12d3f254f65126630b89ffff5.sample"
 
 [deps]
 
-source_file="res://res/sound/luck_timer_tick.wav"
-dest_files=["res://.godot/imported/luck_timer_tick.wav-9e9f89f5fbb68ea6e421277d59a3f3f3.sample"]
+source_file="res://res/sound/luck_game_tick.wav"
+dest_files=["res://.godot/imported/luck_game_tick.wav-240f8ba12d3f254f65126630b89ffff5.sample"]
 
 [params]
 

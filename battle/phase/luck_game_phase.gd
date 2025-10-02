@@ -14,6 +14,7 @@ var game_success:bool
 func start(data:Dictionary[String,Variant]={}):
 	super(data)
 	g.battle_screen.luck_game_ended.connect(_on_luck_game_ended)
+	g.battle_screen.make_effect("circle_effect", g.battle_screen.get_effect_marker_pos("luck_timer"))
 	
 func _on_luck_game_ended(success:bool, chosen_card:Card):
 	game_success = success

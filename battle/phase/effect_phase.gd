@@ -29,3 +29,9 @@ func start(data:Dictionary[String,Variant]={}):
 		pos = g.battle_screen.get_effect_marker_pos(marker)
 	
 	created_effect = g.battle_screen.make_effect(frames_name, pos, parent, move_vec, lifetime)
+	if end_on_effect_end:
+		created_effect.tree_exited.connect(_on_created_effect_tree_exited, CONNECT_ONE_SHOT)
+	
+func _on_created_effect_tree_exited():
+	end({})
+	

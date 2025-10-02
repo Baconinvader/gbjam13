@@ -5,10 +5,19 @@ class_name PlayerCombatant
 var max_luck:float = 10.0
 var luck:float = max_luck
 
+func change_health(amount:float):
+	var old_val:float = health
+	super(amount)
+	if old_val <= health:
+		Sound.play("heal", true)
+
 func change_luck(amount:float):
+	var old_val:float = luck
 	info_updated.emit()
 	luck += amount
 	luck = clampf(luck, 0.0, max_luck)
+	if old_val <= luck:
+		Sound.play("heal", true)
 
 ## All potential player levels
 @export var player_levels:Array[PlayerLevel] = []:set=_set_player_levels

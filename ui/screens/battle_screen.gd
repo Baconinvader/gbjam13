@@ -48,7 +48,8 @@ func _set_turn_card(val:Card):
 		
 	if turn_card:
 		#drawn_card_list_node.get_global_rect().get_center()
-		make_effect("card_use_effect", get_effect_marker_pos("use_card")  )
+		#make_effect("card_use_effect", get_effect_marker_pos("use_card")  )
+		pass
 
 signal turn_card_set(card:Card)
 	
@@ -110,6 +111,8 @@ func draw_new_cards():
 	for i in 4:
 		draw_card(false)
 		
+	make_effect("cards_up_effect", get_effect_marker_pos("from_deck"))
+		
 	var can_use_count:int = 0
 	for card in drawn_cards:
 		if card.can_use():
@@ -127,6 +130,11 @@ func discard_drawn_cards(update_drawn_card_list:bool=true):
 	
 	if update_drawn_card_list:
 		%drawn_card_list.card_list = drawn_cards
+		
+	%drawn_card_list.highlighted_index = -1
+		
+	make_effect("cards_to_edge", get_effect_marker_pos("cards"))
+
 
 ## Discard a Card from drawn_cards
 func discard_card(card:Card, update_drawn_card_list:bool=true):
@@ -175,7 +183,6 @@ func draw_card(update_drawn_card_list:bool=true):
 	var drawn_card:Card = g.player.deck.draw_card()
 	add_drawn_card(drawn_card, update_drawn_card_list)
 	
-	make_effect("card_up_effect", get_effect_marker_pos("from_deck"))
 
 func _on_battle_manager_ended(winning_side: String) -> void:
 	Dlg.queue_tut_text("b_win", load("res://dlg/dlg_tut_b_win.dialogue"))
@@ -282,7 +289,12 @@ func set_card_text(card:Card, detail:bool=true):
 			
 func _on_drawn_card_list_highlighted_card_set(card: Card) -> void:
 	%card_info.card = card
-	if card: set_card_text(card)
+	
+	if %drawn_card_list.old_highlighted_index == -1:
+		return
+	
+	if card and (not turn_card or turn_card == card):
+		set_card_text(card)
 
 
 func _on_battle_manager_current_phase_started(phase: TurnPhase) -> void:

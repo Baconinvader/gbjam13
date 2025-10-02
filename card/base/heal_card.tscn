@@ -9,3 +9,5 @@ heal_amount = 1.0
 card_name = "Heal Card"
 suit = "heart"
 description = "Heal"
+effect_name = "card_sparkle_effect"
+effect_marker_name = "player"

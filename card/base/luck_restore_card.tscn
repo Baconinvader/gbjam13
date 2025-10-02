@@ -10,3 +10,5 @@ card_name = "Luck Restore Card"
 suit = "heart"
 description = "Restore Luck
 "
+effect_name = "card_sparkle_effect"
+effect_marker_name = "player"

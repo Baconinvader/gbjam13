@@ -3,6 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://dwjjnwif5grwh" path="res://battle/combatant/enemy_combatant.tscn" id="1_pm6d7"]
 
 [node name="EnemyZombieCombatant" instance=ExtResource("1_pm6d7")]
-luck_test_chance = 1.0
+luck_test_chance = 0.0
 combatant_name = "Zombie"
 max_health = 4.0

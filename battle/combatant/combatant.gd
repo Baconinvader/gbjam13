@@ -138,8 +138,6 @@ signal died(combatant:Combatant)
 func change_health(amount:float):
 	info_updated.emit()
 	health += amount
-	if amount > 0.0:
-		Sound.play("heal", true)
 	health = clampf(health, 0.0, max_health)
 
 ## Amount of damage this Combatant would take from a given resource

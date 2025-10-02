@@ -138,16 +138,22 @@ one_shot = true
 position = Vector2(42, 120)
 
 [node name="marker_from_deck" type="Marker2D" parent="effects" index="1"]
-position = Vector2(18, 92)
+position = Vector2(42, 100)
 
 [node name="marker_to_deck" type="Marker2D" parent="effects" index="2"]
+position = Vector2(32, 84)
+
+[node name="marker_cards" type="Marker2D" parent="effects" index="3"]
 position = Vector2(18, 54)
 
-[node name="marker_player" type="Marker2D" parent="effects" index="3"]
-position = Vector2(42, 120)
+[node name="marker_player" type="Marker2D" parent="effects" index="4"]
+position = Vector2(111, 80)
 
-[node name="marker_enemy" type="Marker2D" parent="effects" index="4"]
-position = Vector2(144, 26)
+[node name="marker_luck_timer" type="Marker2D" parent="effects" index="5"]
+position = Vector2(72, 86)
+
+[node name="marker_enemy" type="Marker2D" parent="effects" index="6"]
+position = Vector2(110, 29)
 
 [connection signal="combatant_added" from="battle_manager" to="." method="_on_battle_manager_combatant_added"]
 [connection signal="combatant_removed" from="battle_manager" to="." method="_on_battle_manager_combatant_removed"]

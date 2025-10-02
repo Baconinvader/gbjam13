@@ -8,3 +8,4 @@ script = ExtResource("2_b6k5p")
 damage = 1.0
 card_name = "DMG"
 description = "Damage"
+effect_marker_name = "marker_enemy"

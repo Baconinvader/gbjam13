@@ -5,6 +5,7 @@ class_name LuckTestPhase
 var base_chance:float = 1.0
 
 func start(data:Dictionary[String,Variant]={}):
+	g.battle_screen.make_effect("diamond_effect", g.battle_screen.get_effect_marker_pos("player"))
 	super(data)
 	
 

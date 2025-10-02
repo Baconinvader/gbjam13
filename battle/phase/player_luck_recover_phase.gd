@@ -5,6 +5,8 @@ class_name PlayerLuckRecoverPhase
 ## Set in start
 var amount:float
 
+
+
 func start(data:Dictionary[String,Variant]={}):
 	super(data)
 	

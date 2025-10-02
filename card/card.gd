@@ -96,6 +96,11 @@ func _get_use_cost() -> int:
 func can_buy() -> bool:
 	if g.player.money < buy_cost: return false
 	return true
+	
+## If set, name of effect frames to create when card used
+@export var effect_name:String = "card_downright_effect"
+## If set, name of marker used to position Effect
+@export var effect_marker_name:String = "enemy"
 
 ## Unique ID for this specific Card instance
 var card_id:int
@@ -127,6 +132,9 @@ func start_use():
 	Sound.play("use_card")
 	use_started.emit(self)
 	g.player_combatant.change_luck(-use_cost)
+	if effect_name:
+		g.battle_screen.make_effect(effect_name,
+		g.battle_screen.get_effect_marker_pos(effect_marker_name))
 	do_use()
 signal use_started(card:Card)
 
