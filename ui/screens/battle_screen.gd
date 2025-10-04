@@ -383,3 +383,22 @@ func end_luck_game(chosen_card:Card):
 		
 	luck_game_ended.emit(success, chosen_card)
 		
+func get_combatant_effect_pos(combatant:Combatant):
+	return get_effect_marker_pos(combatant.side.to_lower())
+		
+func get_effect_marker_pos(marker_name:String) -> Vector2:
+	if not g.battle_manager.current:
+		return super(marker_name)
+	# Set position based on who's turn it is
+	if marker_name == "user_side":
+		if g.battle_manager.current.side == "Enemy":
+			return super("enemy")
+		elif g.battle_manager.current.side == "Player":
+			return super("player")
+	elif marker_name == "opponent_side":
+		if g.battle_manager.current.side == "Enemy":
+			return super("player")
+		elif g.battle_manager.current.side == "Player":
+			return super("enemy")
+	
+	return super(marker_name)

@@ -10,7 +10,7 @@ func get_started_text() -> String:
 
 func start(data:Dictionary[String,Variant]={}):
 	super(data)
-	g.battle_screen.make_effect("damage_effect", g.battle_screen.get_effect_marker_pos("player"))
+	g.battle_screen.make_effect("damage_effect", g.battle_screen.get_combatant_effect_pos(target))
 	Sound.play("attack")
 
 func _on_ended(_phase: TurnPhase, _pass_data: Dictionary[String, Variant]) -> void:
