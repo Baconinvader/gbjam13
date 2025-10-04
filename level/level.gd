@@ -69,6 +69,7 @@ func _set_room(val:Room):
 	room = val
 	if room:
 		room.enabled = true
+
 		
 ## Whether or not to process this Level
 ## Use process_locks instead of setting directly

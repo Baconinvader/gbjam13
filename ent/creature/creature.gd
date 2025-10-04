@@ -66,12 +66,17 @@ func _set_doing_movement(val:bool):
 	elif not doing_movement and val:
 		moving_tile_pos = current_tile_pos + facing_dir_i
 		update_animation()
+	#if self is Enemy:
+	#	Err.warn("dm: %s -> %s" % [doing_movement, val] )
 	doing_movement = val
+	
 
 ## Used by force_tile_move
 var ending_movement:bool = false:set=_set_ending_movement
 func _set_ending_movement(val:bool):
 	var old_val:bool = ending_movement
+	#if self is Enemy:
+	#	Err.warn("em: %s -> %s" % [ending_movement, val] )
 	ending_movement = val
 	if old_val != ending_movement:
 		update_animation()

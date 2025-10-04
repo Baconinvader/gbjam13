@@ -453,7 +453,7 @@ func can_move_to(move_to_pos:Vector2i, ignore:Array[Entity]=[]) -> bool:
 func can_move_dir(dir:Vector2i, ignore:Array[Entity]=[]) -> bool:
 	#var tp:Vector2i = g.room.tile_pos(position)
 	var move_to_pos:Vector2i = tile_pos + dir
-	return can_move_to(move_to_pos, ignore)
+	return can_move_to(move_to_pos, ignore) 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
