@@ -17,6 +17,10 @@ class_name Creature
 ## The tile being moved to, if any
 var moving_tile_pos:Vector2i = Vector2i(-1,-1)
 
+## Used to keep track of movement animations even when they aren't being played
+var last_move_frame:int = 0
+var last_move_frame_progress:float = 0.0
+
 ## Item this Creature currently has equipped, if any
 ## Don't set via Creature, instead use Item.equip/unequip
 var equipped_item:Item = null:set=_set_equipped_item
@@ -110,13 +114,23 @@ func update_animation():
 		Vector2i.RIGHT: anim_name = "right"
 		_: anim_name = "default"
 	
+	
+	var old_anim_name:String = sprite_node.animation
+	if sprite_node.is_playing() and old_anim_name == anim_name:
+		last_move_frame = sprite_node.frame
+		last_move_frame_progress = sprite_node.frame_progress
+
 	if doing_movement or ending_movement:
 		sprite_node.play(anim_name)
+		if old_anim_name != anim_name:
+			sprite_node.frame = last_move_frame
+			sprite_node.frame_progress = last_move_frame_progress
 	else:
 		if sprite_node.is_playing():
 			sprite_node.stop()
+			%last_move_frame_reset_timer.start()
 		sprite_node.animation = anim_name
-		sprite_node.frame = 0
+		
 		
 
 func _ready() -> void:
@@ -232,3 +246,10 @@ func snap_to_moving_tile(force:bool=false):
 func interact():
 	super()
 	facing_tile_pos = g.player.current_tile_pos
+
+
+func _on_last_move_frame_reset_timer_timeout() -> void:
+	if not sprite_node.is_playing():
+		sprite_node.frame = 0
+		last_move_frame = 0
+		last_move_frame_progress = 0

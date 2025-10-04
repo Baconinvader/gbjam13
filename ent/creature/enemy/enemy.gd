@@ -256,7 +256,7 @@ func update_target_position():
 		
 	
 	next_path_pos = nav_node.get_next_path_position()
-	print(next_path_pos, " ", next_path_pos - position)
+
 	next_path_tile_pos = next_path_pos/g.TS
 	
 	
