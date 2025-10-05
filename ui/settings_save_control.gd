@@ -10,10 +10,24 @@ var save_info:SaveInfoData
 		save_name = val
 		if is_node_ready(): update_info()
 		
-## If not set, only loading is allowed
+		
+var _can_save:bool = true
+## If not set, saving dissallowed
 @export var can_save:bool = true:
+	get:
+		return _can_save
 	set(val):
-		can_save = val
+		_can_save = val
+		if is_node_ready(): update_info()
+		
+var _can_load:bool = true
+## If not set, loading dissallowed
+@export var can_load:bool = true:
+	get:
+		if not save_exists: return false
+		return _can_load
+	set(val):
+		_can_load = val
 		if is_node_ready(): update_info()
 		
 var save_exists:bool:
@@ -25,14 +39,22 @@ func _ready() -> void:
 		
 func can_highlight() -> bool:
 	if not super(): return false
-	#if not can_save and not save_exists:
-	#	return false
+	if not can_save and not can_load:
+		return false
 	return true
 	
 func update_info():
 	super()
 	if save_exists:
 		save_info = Save.load_info_from_file(save_name)
+	
+	var name_text:String = "%s:" % setting_name
+	if can_load: name_text += " A - Load"
+	if can_save:
+		if can_load: name_text += ","
+		name_text = " B - Save"
+		
+	%name.text = name_text
 	
 	if save_exists and save_info:
 		%save_info.text = " - %s" % save_info.info
@@ -54,7 +76,7 @@ func _input(ev: InputEvent) -> void:
 		Sound.play("button_select")
 		get_viewport().set_input_as_handled()
 		
-	elif ev.is_action_pressed("a"):
+	elif ev.is_action_pressed("a") and can_load:
 		if save_exists:
 			if g.level:
 				Save.load_from_file(save_name, true)

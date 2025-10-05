@@ -324,6 +324,9 @@ var entity_id:int
 static var next_entity_id:int = 1
 var has_been_renamed:bool = false
 
+## Whether this Entity is currently being loaded
+var loading:bool = false
+
 ## Room this entity is on, if any. Set in _enter_tree
 var room:Room:set=_set_room
 ## If not set, _on_entity_tile_changed not called when room first set
@@ -794,6 +797,7 @@ func save_data() -> EntityData:
 	
 ## Load this Entity's data from a Resource
 func load_data(dat:EntityData):
+	loading = true
 	# We will recreate this if needed later
 	if interact_trigger:
 		interact_trigger.queue_free()
@@ -811,6 +815,9 @@ func load_data_ready(dat:EntityData):
 	# Remake interact_trigger
 	interactable = interactable
 	
+	loading = false
+
+	
 ## Create new Entity from save data
 ## Make sure to call load_data_ready after
 static func from_data(dat:EntityData) -> Entity:
@@ -827,6 +834,20 @@ func _to_string() -> String:
 	return s
 
 
-func _on_added_to_room(_old_room: Room) -> void:
+func _on_added_to_room(old_room: Room) -> void:
 	interactable = interactable
+	
+	# Done to avoid PTD warnings
+	if old_room:
+		var old_per_tile_data:PerTileData = old_room.get_per_tile_data(last_tile_pos)
+		if old_per_tile_data and self in old_per_tile_data.entities:
+			old_per_tile_data.remove_entity(self)
+	
+	if room:
+		var new_per_tile_data:PerTileData = room.get_per_tile_data(last_tile_pos)
+		if new_per_tile_data and not self in new_per_tile_data.entities:
+			new_per_tile_data.add_entity(self)
 		
+		last_tile_pos = tile_pos
+	else:
+		last_tile_pos = current_tile_pos

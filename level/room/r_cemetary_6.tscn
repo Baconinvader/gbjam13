@@ -11,6 +11,18 @@
 [node name="tiles" parent="tiles" index="1"]
 tile_map_data = PackedByteArray("AAADAAYAAAAEAAoAAAABAAYAAAAEAAoAAAAJAAgAAAAEAAQAAAAJAAcAAAACAAcAAAAJAAYAAAACAAcAAAAHAAYAAAAEAAoAAAAJAAIAAAACAAcAAAAJAAEAAAACAAcAAAAJAAAAAAACAAYAAAAIAAAAAAABAAYAAAAHAAIAAAAEAAoAAAAHAAAAAAABAAYAAAAGAAAAAAABAAYAAAADAAIAAAAEAAoAAAADAAAAAAABAAYAAAACAAAAAAABAAYAAAABAAIAAAAEAAoAAAABAAAAAAABAAYAAAAAAAAAAAAEAAQAAAAJAAMAAAACAAcAAAAJAAUAAAACAAcAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAFAAIAAAAEAAoAAAABAAQAAAAEAAoAAAADAAQAAAAEAAoAAAAFAAQAAAAEAAoAAAAHAAQAAAAEAAoAAAAFAAYAAAAEAAoAAAAJAAQAAAACAAcAAAA=")
 
+[node name="shape" parent="entities/move_room_up" index="4"]
+position = Vector2(0, 0)
+
+[node name="shape" parent="entities/move_room_down" index="4"]
+position = Vector2(0, 0)
+
+[node name="shape" parent="entities/move_room_left" index="4"]
+position = Vector2(0, 0)
+
+[node name="shape" parent="entities/move_room_right" index="4"]
+position = Vector2(0, 0)
+
 [node name="demon" parent="entities" index="5" instance=ExtResource("2_ltwrx")]
 position = Vector2(72, 56)
 

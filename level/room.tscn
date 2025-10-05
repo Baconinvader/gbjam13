@@ -5,16 +5,16 @@
 [ext_resource type="PackedScene" uid="uid://cpg174j6tmis7" path="res://ent/trigger.tscn" id="3_v2dbj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_av7jm"]
-size = Vector2(224, 32)
+size = Vector2(288, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mm7qs"]
-size = Vector2(224, 32)
+size = Vector2(288, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4eye"]
-size = Vector2(32, 144)
+size = Vector2(64, 144)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ddl07"]
-size = Vector2(32, 144)
+size = Vector2(64, 144)
 
 [node name="Room" type="Node2D"]
 script = ExtResource("1_7lnir")
@@ -45,6 +45,7 @@ position = Vector2(80, -16)
 trigger_col_shape = NodePath("shape")
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_up"]
+position = Vector2(0, -16)
 shape = SubResource("RectangleShape2D_av7jm")
 
 [node name="move_room_down" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
@@ -53,6 +54,7 @@ position = Vector2(80, 160)
 trigger_col_shape = NodePath("shape")
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_down"]
+position = Vector2(0, 16)
 shape = SubResource("RectangleShape2D_mm7qs")
 
 [node name="move_room_left" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
@@ -61,6 +63,7 @@ position = Vector2(-16, 72)
 trigger_col_shape = NodePath("shape")
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_left"]
+position = Vector2(-16, 0)
 shape = SubResource("RectangleShape2D_d4eye")
 
 [node name="move_room_right" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
@@ -69,6 +72,7 @@ position = Vector2(176, 72)
 trigger_col_shape = NodePath("shape")
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_right"]
+position = Vector2(16, 0)
 shape = SubResource("RectangleShape2D_ddl07")
 
 [node name="decals" type="Node2D" parent="."]

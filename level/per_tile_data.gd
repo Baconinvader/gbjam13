@@ -138,7 +138,8 @@ func remove_entity(ent:Entity):
 	if index != -1:
 		entities.pop_at(index)
 	else:
-		Err.err("%s not found in old entities list when moving (%s -> %s)" % [ent, ent.old_tile_pos, tile_pos])
+		if not ent.loading:
+			Err.err("%s not found in old entities list when moving (%s -> %s)" % [ent, ent.old_tile_pos, tile_pos])
 	###Prof.prof_end("PerTileData_remove_entity")
 	
 	

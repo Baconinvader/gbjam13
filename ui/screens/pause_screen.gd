@@ -16,7 +16,7 @@ func start(deferred:bool=false):
 		%screen_select.get_node(%screen_select.dir_node_paths[Vector2i.UP]).visible = false
 	
 func _on_child_exiting_tree(node: Node) -> void:
-	Sound.play("pause")
+	Sound.play("pause2")
 
 
 func _on_screen_select_selected() -> void:
