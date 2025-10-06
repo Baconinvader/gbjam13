@@ -109,7 +109,6 @@ func start(data:Dictionary[String,Variant]={}):
 	for maybe_prop_name:String in start_data.keys():
 		if maybe_prop_name in self:
 			set(maybe_prop_name, start_data[maybe_prop_name])
-			pass
 			
 	if not combatant:
 		combatant = g.battle_manager.current
