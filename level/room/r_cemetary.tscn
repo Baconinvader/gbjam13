@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w5qxe"]
 size = Vector2(128, 112)
 
-[node name="RoomWoods" instance=ExtResource("1_hmovo")]
+[node name="RoomCemetary" instance=ExtResource("1_hmovo")]
 music_name = "ambient2"
 
 [node name="tiles_floor" parent="tiles" index="0"]

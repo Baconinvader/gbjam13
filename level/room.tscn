@@ -41,38 +41,34 @@ unique_name_in_owner = true
 
 [node name="move_room_up" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
 unique_name_in_owner = true
-position = Vector2(80, -16)
+position = Vector2(80, -32)
 trigger_col_shape = NodePath("shape")
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_up"]
-position = Vector2(0, -16)
 shape = SubResource("RectangleShape2D_av7jm")
 
 [node name="move_room_down" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
 unique_name_in_owner = true
-position = Vector2(80, 160)
+position = Vector2(80, 176)
 trigger_col_shape = NodePath("shape")
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_down"]
-position = Vector2(0, 16)
 shape = SubResource("RectangleShape2D_mm7qs")
 
 [node name="move_room_left" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
 unique_name_in_owner = true
-position = Vector2(-16, 72)
+position = Vector2(-32, 72)
 trigger_col_shape = NodePath("shape")
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_left"]
-position = Vector2(-16, 0)
 shape = SubResource("RectangleShape2D_d4eye")
 
 [node name="move_room_right" parent="entities" node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("3_v2dbj")]
 unique_name_in_owner = true
-position = Vector2(176, 72)
+position = Vector2(192, 72)
 trigger_col_shape = NodePath("shape")
 
 [node name="shape" type="CollisionShape2D" parent="entities/move_room_right"]
-position = Vector2(16, 0)
 shape = SubResource("RectangleShape2D_ddl07")
 
 [node name="decals" type="Node2D" parent="."]

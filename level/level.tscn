@@ -5,7 +5,7 @@
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1_7lnir")
-start_room_name = "s2"
+start_room_name = "s1"
 
 [node name="setup" type="Node2D" parent="."]
 

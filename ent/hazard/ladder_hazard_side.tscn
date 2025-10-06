@@ -6,4 +6,5 @@
 [node name="LadderHazardSide" instance=ExtResource("1_hpvhn")]
 
 [node name="static_sprite" parent="." index="0"]
+unique_name_in_owner = false
 texture = ExtResource("2_qsete")
