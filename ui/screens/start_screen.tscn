@@ -24,8 +24,6 @@ offset_left = 25.0
 offset_top = 76.0
 offset_right = 169.0
 offset_bottom = 141.0
-highlight_next_action = "down"
-highlight_prev_action = "up"
 
 [node name="start_prompt" type="TextureRect" parent="." index="4"]
 visible = false

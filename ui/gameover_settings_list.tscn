@@ -23,12 +23,12 @@ layout_mode = 2
 
 [node name="save_slot1" parent="list" index="4"]
 can_save = false
-setting_name = "Load Slot 1"
+setting_name = "Slot 1"
 
 [node name="save_slot2" parent="list" index="5"]
 can_save = false
-setting_name = "Load Slot 2"
+setting_name = "Slot 2"
 
 [node name="save_slot3" parent="list" index="6"]
 can_save = false
-setting_name = "Load Slot 3"
+setting_name = "Slot 3"

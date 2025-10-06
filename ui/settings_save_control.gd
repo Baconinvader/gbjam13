@@ -49,10 +49,14 @@ func update_info():
 		save_info = Save.load_info_from_file(save_name)
 	
 	var name_text:String = "%s:" % setting_name
-	if can_load: name_text += " A - Load"
-	if can_save:
-		if can_load: name_text += ","
-		name_text = " B - Save"
+	
+	var cl:bool = can_load
+	var cs:bool = can_save
+	
+	if cl: name_text += " A - Load"
+	if cs:
+		if cl: name_text += ","
+		name_text += " B - Save"
 		
 	%name.text = name_text
 	
@@ -60,6 +64,9 @@ func update_info():
 		%save_info.text = " - %s" % save_info.info
 	else:
 		%save_info.text = " - %s" % "EMPTY"
+		
+	if not cl and not cs:
+		visible = false
 		
 func _input(ev: InputEvent) -> void:
 	if not highlighted:

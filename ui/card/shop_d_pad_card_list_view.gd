@@ -75,6 +75,6 @@ func _on_card_selected(card: Card) -> void:
 	if card.can_buy():
 		buy_card(card)
 	else:
-		pass
-		# TODO err sound
+		Sound.play("fail")
+	
 	
