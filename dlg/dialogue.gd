@@ -30,6 +30,10 @@ func set_text(text):
 	Sound.play("talk")
 	var text_resource = as_res(text)
 	
+
+	g.player.queued_facing_dirs.clear()
+			
+		
 	g.text_box.start(text_resource, "", [GameState.new()])
 	
 	# Since g.text_box not set on _ready
@@ -37,8 +41,6 @@ func set_text(text):
 		g.text_box.dialogue_ended.connect(_on_text_box_dialogue_ended)
 	
 func _on_text_box_dialogue_ended(res:DialogueResource):
-	
-	
 	waiting_for_end = res
 	_on_finished_waiting_for_input(res)
 	#if not g.main.text_box.is_waiting_for_input:

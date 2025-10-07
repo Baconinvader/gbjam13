@@ -7,5 +7,3 @@ heal_amount = 10.0
 description = "Heal 10 HP"
 base_use_cost = 5
 buy_cost = 8
-effect_name = "card_sparkle_effect"
-effect_marker_name = "player"

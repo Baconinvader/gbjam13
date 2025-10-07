@@ -5,5 +5,3 @@
 [node name="SmallHealCard" instance=ExtResource("1_1ofbb")]
 heal_amount = 2.0
 description = "Heal 2 HP"
-effect_name = "card_sparkle_effect"
-effect_marker_name = "player"

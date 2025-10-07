@@ -197,7 +197,12 @@ func _on_tile_midpoint_reached():
 func _on_collision_res(_res:KinematicCollision2D):
 	if force_tile_move:
 		snap_to_nearest_tile()
-	ending_movement = false
+		
+	if ending_movement:
+		ending_movement = false
+	elif doing_movement:
+		doing_movement = false
+	
 		
 func check_can_interact() -> bool:
 	if not super(): return false
