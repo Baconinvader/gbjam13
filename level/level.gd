@@ -69,6 +69,7 @@ func _set_room(val:Room):
 	room = val
 	if room:
 		room.enabled = true
+
 		
 ## Whether or not to process this Level
 ## Use process_locks instead of setting directly
@@ -100,9 +101,8 @@ func _set_process_locks(val:int):
 		enabled = false
 	else:
 		enabled = true
-	print("p locks: ",process_locks)
-	if process_locks > 1:
-		pass
+
+
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -197,20 +197,20 @@ func _on_current_screen_set(_old_screen:Screen):
 	pass
 func _on_screen_added(_screen:Screen):
 	process_locks += 1
-	print("SCREEN ADD")
+
 func _on_screen_removed(_screen:Screen):
 	process_locks -= 1
-	print("SCREEN REM")
+
 		
 func _on_text_box_dialogue_started(_res:DialogueResource):
 	if g.battle_manager: return
 	process_locks += 1
-	print("DLG STARTED", _res.resource_path)
+
 	
 func _on_text_box_dialogue_ended(_res:DialogueResource):
 	if g.battle_manager: return
 	process_locks -= 1
-	print("DLG ENDED", _res.resource_path)
+
 	
 func _to_string() -> String:
 	var s:String = "-INV_LVL-"

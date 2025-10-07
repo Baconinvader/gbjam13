@@ -103,6 +103,11 @@ func _set_enabled(val:bool):
 		visible = false
 		position = Vector2(1000, 1000)
 		
+	enabled_set.emit()
+		
+## Emitted whenever enabled value set
+signal enabled_set()
+		
 ## Play the music for this room, if any
 func update_music():
 	if music_name:

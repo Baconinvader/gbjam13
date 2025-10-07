@@ -61,13 +61,18 @@ func _on_settings_val_changed(_control:SettingsControl, _old_val):
 
 func highlight_next():
 	var cs:Array[SettingsControl] = settings
-	var new_i:int = (highlighted_index + 1) % settings.size()
+	var new_i:int = (highlighted_index+1) % settings.size()
 	while new_i < cs.size() and not cs[new_i].can_highlight():
 		new_i += 1
 	if new_i < cs.size() and cs[new_i].can_highlight():
-		highlighted_index = new_i
+		highlighted_control = cs[new_i]
 	else:
-		highlighted_index = -1
+		# Just pick the first one
+		for ctl:SettingsControl in cs:
+			if ctl.can_highlight():
+				highlighted_control = ctl
+				return
+		highlighted_control = null
 
 func highlight_prev():
 	var cs:Array[SettingsControl] = settings
@@ -81,9 +86,14 @@ func highlight_prev():
 		new_i -= 1
 		
 	if new_i >= 0 and cs[new_i].can_highlight():
-		highlighted_index = new_i
+		highlighted_control = cs[new_i]
 	else:
-		highlighted_index = -1
+		# Just pick the last one
+		for i in range(cs.size()-1, -1, -1):
+			if cs[i].can_highlight():
+				highlighted_control = cs[i]
+				return
+		highlighted_control = null
 
 func _input(ev: InputEvent) -> void:
 	

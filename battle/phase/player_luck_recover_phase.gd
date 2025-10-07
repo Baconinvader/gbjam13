@@ -26,10 +26,6 @@ func get_started_text() -> String:
 
 func _on_waiting_for_confirmation_ended(_phase: TurnPhase) -> void:
 	if confirmations == 1:
-		var old_luck:float = target.luck
-		target.change_luck(amount)
-		var luck_diff:float = target.luck - old_luck
-		g.battle_screen.set_text("Recovered %d LUCK." % luck_diff)
-		waiting_for_confirmation = true
-	else:
+		g.battle_screen.make_effect("heal_effect", g.battle_screen.get_combatant_effect_pos(target))
+		combatant.add_named_turn_phase("luck_change_phase", {"amount":amount})
 		end()

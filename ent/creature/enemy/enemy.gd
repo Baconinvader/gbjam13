@@ -5,7 +5,7 @@ class_name Enemy
 const ENEMY_BASE_PATH:String = "res://ent/creature/enemy/"
 
 ## Set to enable visual navigation debugging
-const DEBUG_NAV:bool = true
+const DEBUG_NAV:bool = false
 
 ## Used to create Combatant node at start of battle.
 ## If not set, use scene path name
@@ -146,6 +146,7 @@ func try_move_towards_target() -> bool:
 			doing_movement = true
 			
 			return true
+
 			
 	return false
 	
@@ -172,9 +173,9 @@ func can_move_to(move_to_pos:Vector2i, ignore:Array[Entity]=[]) -> bool:
 	for ent:Entity in room.entities:
 		if is_instance_valid(ent) and ent.solid:
 			if ent is Creature:
-				if move_to_pos == ent.moving_tile_pos:
+				if move_to_pos == ent.moving_tile_pos and not ent == self:
 					return false
-				elif move_to_pos == ent.current_tile_pos:
+				elif move_to_pos == ent.current_tile_pos and not ent == self:
 					return false
 		
 	return true
@@ -255,6 +256,7 @@ func update_target_position():
 		
 	
 	next_path_pos = nav_node.get_next_path_position()
+
 	next_path_tile_pos = next_path_pos/g.TS
 	
 	
@@ -343,6 +345,7 @@ func do_battle():
 	g.battle_manager.ended.connect(_on_battle_manager_ended, CONNECT_ONE_SHOT)
 	
 func _on_battle_manager_ended(winner:String):
+	attacking = false
 	if winner == "Player":
 		Dlg.give_money(win_money)
 		Dlg.give_exp(win_experience)
@@ -351,6 +354,8 @@ func _on_battle_manager_ended(winner:String):
 	elif winner == "Escape":
 		%act_timer.stop()
 		%act_timer.start(move_cooldown + 3.0)
+		
+	
 		
 		
 func _physics_process(delta: float) -> void:
@@ -372,14 +377,14 @@ func _physics_process(delta: float) -> void:
 				%act_timer.stop()
 		else:
 			if %act_timer.is_stopped():
-				%act_timer.start()
+				# Start with move_cooldown as there is a chance act_timer was previously started with a different timer
+				%act_timer.start(move_cooldown)
 	else:
 		if not doing_action and not was_ending_movement:
 			do_action()
 	#next_path_dir
 		
-func _on_nav_target_reached() -> void:
-	chasing_target = false
+
 	
 ## Create a Enemy node from name
 static func create_from_name(enemy_name:String) -> Enemy:
@@ -395,5 +400,25 @@ static func create_from_name(enemy_name:String) -> Enemy:
 
 
 func _on_tile_midpoint_reached():
+	# End ending_movement since we are at a tile midpoint and so don't need to get to another midpoint
+	if ending_movement:
+		ending_movement = false
+		
+	if doing_movement:
+		doing_movement = false
+	
 	super()
-	doing_movement = false
+	
+	
+func _on_added_to_room(old_room:Room):
+	super(old_room)
+	if old_room:
+		old_room.enabled_set.disconnect(_on_room_enabled_set)
+	if room:
+		room.enabled_set.connect(_on_room_enabled_set)
+
+func _on_room_enabled_set():
+	if room.enabled:
+		# Reset movement if required
+		doing_movement = false
+		ending_movement = false

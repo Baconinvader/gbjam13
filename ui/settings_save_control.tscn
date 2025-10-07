@@ -10,6 +10,7 @@ offset_bottom = 18.0
 script = ExtResource("2_smsmh")
 save_name = ""
 can_save = true
+can_load = true
 description = "Save/Load Game
 A - Load From File
 B - Save To File

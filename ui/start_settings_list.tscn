@@ -7,8 +7,6 @@
 [node name="StartSettingsList" instance=ExtResource("1_0ppsf")]
 offset_right = 144.0
 script = ExtResource("2_v4hft")
-highlight_next_action = null
-highlight_prev_action = null
 
 [node name="master_vol" parent="list" index="0"]
 visible = false
@@ -26,14 +24,11 @@ layout_mode = 2
 [node name="save_slot1" parent="list" index="4"]
 custom_minimum_size = Vector2(32, 12)
 can_save = false
-setting_name = "Load Slot 1"
 
 [node name="save_slot2" parent="list" index="5"]
 custom_minimum_size = Vector2(32, 12)
 can_save = false
-setting_name = "Load Slot 2"
 
 [node name="save_slot3" parent="list" index="6"]
 custom_minimum_size = Vector2(32, 12)
 can_save = false
-setting_name = "Load Slot 3"

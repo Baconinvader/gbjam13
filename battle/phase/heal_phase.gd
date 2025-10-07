@@ -11,6 +11,7 @@ var real_heal_amount:float
 func start(data:Dictionary[String,Variant]={}):
 	super(data)
 	var old_health:float = target.health
+	g.battle_screen.make_effect("heal_effect", g.battle_screen.get_combatant_effect_pos(target))
 	target.change_health(heal_amount)
 	real_heal_amount = target.health - old_health
 

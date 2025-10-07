@@ -30,4 +30,3 @@ remove_unused_sprite = true
 
 [node name="ladder_side" parent="entities" index="8" instance=ExtResource("5_vi25e")]
 position = Vector2(104, 72)
-script = ExtResource("6_ieba8")

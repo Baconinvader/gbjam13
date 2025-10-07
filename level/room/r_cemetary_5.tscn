@@ -12,6 +12,18 @@
 [node name="tiles" parent="tiles" index="1"]
 tile_map_data = PackedByteArray("AAADAAgAAAABAAYAAAADAAYAAAAEAAoAAAACAAgAAAABAAYAAAABAAgAAAABAAYAAAABAAYAAAAEAAoAAAAAAAgAAAAEAAQAAAAAAAcAAAACAAcAAAAAAAYAAAACAAcAAAAJAAgAAAACAAgAAAAJAAcAAAACAAcAAAAJAAYAAAACAAcAAAAIAAgAAAABAAYAAAAHAAgAAAABAAYAAAAHAAYAAAAEAAoAAAAGAAgAAAABAAYAAAAJAAIAAAACAAcAAAAJAAEAAAACAAcAAAAJAAAAAAAEAAQAAAAHAAIAAAAEAAoAAAADAAIAAAAEAAoAAAABAAIAAAAEAAoAAAAAAAUAAAAEAAQAAAAJAAMAAAAEAAcAAAAJAAUAAAAEAAYAAAAFAAIAAAAEAAoAAAAFAAYAAAAEAAoAAAAFAAgAAAABAAYAAAAEAAgAAAABAAYAAAAHAAQAAAAEAAoAAAAFAAQAAAAEAAoAAAADAAQAAAAEAAoAAAABAAQAAAAEAAoAAAAJAAQAAAABAAoAAAA=")
 
+[node name="shape" parent="entities/move_room_up" index="4"]
+position = Vector2(0, 0)
+
+[node name="shape" parent="entities/move_room_down" index="4"]
+position = Vector2(0, 0)
+
+[node name="shape" parent="entities/move_room_left" index="4"]
+position = Vector2(0, 0)
+
+[node name="shape" parent="entities/move_room_right" index="4"]
+position = Vector2(0, 0)
+
 [node name="flesher" parent="entities" index="5" instance=ExtResource("2_l12np")]
 position = Vector2(72, 40)
 
@@ -33,8 +45,6 @@ position = Vector2(88, 120)
 
 [node name="ladder_side" parent="entities" index="10" instance=ExtResource("5_an5pe")]
 position = Vector2(40, 40)
-script = ExtResource("6_6ycd0")
 
 [node name="ladder_side2" parent="entities" index="11" instance=ExtResource("5_an5pe")]
 position = Vector2(40, 88)
-script = ExtResource("6_6ycd0")

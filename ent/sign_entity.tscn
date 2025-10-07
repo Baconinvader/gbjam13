@@ -22,7 +22,6 @@ shape = SubResource("RectangleShape2D_14eu3")
 
 [node name="tile_marker" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(-8, -8)
 gizmo_extents = 32.0
 
 [connection signal="added_to_room" from="." to="." method="_on_added_to_room"]

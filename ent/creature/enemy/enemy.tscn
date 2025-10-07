@@ -27,6 +27,9 @@ one_shot = true
 
 [node name="nav" type="NavigationAgent2D" parent="." index="5"]
 path_max_distance = 128.0
+path_postprocessing = 1
+path_metadata_flags = 0
+simplify_path = true
 
 [node name="nav_target_sprite" type="Sprite2D" parent="." index="6"]
 visible = false

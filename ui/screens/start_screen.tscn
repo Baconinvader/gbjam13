@@ -20,9 +20,9 @@ texture = ExtResource("3_jfnbo")
 visible = false
 
 [node name="files" parent="." index="3" instance=ExtResource("4_ln2g4")]
-offset_left = 54.0
+offset_left = 25.0
 offset_top = 76.0
-offset_right = 198.0
+offset_right = 169.0
 offset_bottom = 141.0
 
 [node name="start_prompt" type="TextureRect" parent="." index="4"]

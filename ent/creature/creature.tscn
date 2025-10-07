@@ -10,3 +10,9 @@ force_tile_move = true
 base_sprite_path = "res://res/gfx/ent/"
 sprite_override = null
 remove_unused_sprite = false
+
+[node name="last_move_frame_reset_timer" type="Timer" parent="." index="4"]
+unique_name_in_owner = true
+one_shot = true
+
+[connection signal="timeout" from="last_move_frame_reset_timer" to="." method="_on_last_move_frame_reset_timer_timeout"]
