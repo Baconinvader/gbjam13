@@ -340,6 +340,13 @@ func start_luck_game(game_time:float):
 	Sound.play("luck_game_tick")
 	luck_game_started.emit()
 
+func _physics_process(_delta: float) -> void:
+	if in_luck_game:
+		if g.text_box.resource:
+			%luck_game_timer.paused = true
+		else:
+			%luck_game_timer.paused = false
+	
 
 func _on_luck_game_timer_timeout() -> void:
 	if in_luck_game:

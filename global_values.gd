@@ -44,7 +44,7 @@ func gs_flag(key:String):
 	flags[key] = true
 	return val
 
-var show_tutorial:bool = false
+var show_tutorial:bool = true
 
 var text_box:TextBox:
 	get:
