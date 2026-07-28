@@ -1,0 +1,30 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://bt1i3jqrgm8wn"]
+
+[ext_resource type="Texture2D" uid="uid://gaijc4cwix05" path="res://res/gfx/ss_world_tiles.png" id="1_suy82"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wvcsu"]
+texture = ExtResource("1_suy82")
+texture_region_size = Vector2i(32, 32)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/4 = 4
+0:0/5 = 5
+0:0/6 = 6
+0:0/7 = 7
+2:0/next_alternative_id = 2
+2:0/0 = 0
+3:0/next_alternative_id = 2
+3:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+1:0/next_alternative_id = 3
+1:0/0 = 0
+0:4/0 = 0
+0:5/0 = 0
+0:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_wvcsu")

@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://dswpbmus78ohp"]
+
+[ext_resource type="Texture2D" uid="uid://c842su08tk57e" path="res://res/gfx/ss_world.png" id="1_wlr05"]
+
+[resource]
+atlas = ExtResource("1_wlr05")
+region = Rect2(32, 224, 32, 32)
