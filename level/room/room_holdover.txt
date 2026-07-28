@@ -1,0 +1,55 @@
+## If set, sound played when this room is moved into (i.e set as current)
+@export var move_into_sound_name:String = "enter_room"
+
+## Does damage to party over time
+@export var temperature:float = 0
+## Chance of applying the effects of temperature over time
+@export var temperature_apply_chance:float = 1.0
+
+signal temperature_chance_applied(room:Room)
+signal temperature_applied(room:Room)
+
+## Background background texture to display in details view
+@export var scenary_tex:Texture2D = preload("res://res/gfx/room/background_mountains.png")
+
+## Updated when stages set and we are current_room,
+## not called by signal
+## Override as required
+func update_stages():
+	for ent:Entity in entities:
+		ent.update_stages()
+
+	
+## Updated when orders set and we are current_room/world_room,
+## not called by signal
+## Override as required
+func update_order():
+	#apply_temperature_chance()
+	for ent:Entity in entities:
+		ent.update_order()
+		
+		
+## Get all the Stages that the Entities in this room can perform
+func get_stages() -> Array[Stage]:
+	var stages:Array[Stage] = []
+	
+	# Do this instead of just iterating over Entities to handle new Entities added if required
+	var e_cpy:Array[Entity]
+	var ents:Array[Entity] = entities.duplicate()
+	while ents:
+		e_cpy = entities.duplicate()
+		for ent:Entity in ents:
+			var ent_stage:Array[Stage] = ent.get_stages_with_check()
+
+			# Auto-set obj
+			for stage:Stage in ent_stage:
+				if not stage.obj: stage.obj = ent
+			stages.append_array(ent_stage)
+		
+		# If new Entities added, go through and add stages for new Entities
+		ents.clear()
+		for ent:Entity in entities:
+			if not ent in e_cpy:
+				ents.append(ent)
+
+	return stages
