@@ -5,13 +5,122 @@ class_name Room
 const DEBUG:bool = true
 const DEBUG_CONNECTION_COLOUR:Color = Color(1.0, 0.0, 0.0, 0.5)
 
+## Like room_name but ignores room_name_override
+var base_room_name:String = ""
 ## Set in _ready
 var room_name:String = ""
 ## If set, overrides room_name which is typically set via Scene
 @export var room_name_override:String = ""
 
+## Display name for Room
+var pretty_name:String:get=_get_pretty_name
+func _get_pretty_name() -> String:
+	return get_pretty_name()
+	
+## Make sure room_name is not the same as the other names.
+## Called by Level
+func ensure_room_name_unique(other_names:Array[String]):
+	var suffix:int = 2
+	var original_name:String = room_name
+	while room_name in other_names:
+		# May have _%d suffix as intended suffix so always add extra suffix
+		# Can check base_room_name to be sure
+		room_name = "%s_%d" % [original_name, suffix]
+		suffix += 1
+	
+## Override as required
+func get_pretty_name() -> String:
+	var s:String = room_name
+	s = s.trim_suffix("_room")
+
+	# Bit of a hack, may need to override
+	var parts:PackedStringArray = s.split("_")
+	if parts.size() > 1:
+		if parts[-1].is_valid_int():
+			var num_suffix:String = parts[-1]
+			# Ensure numeric suffix isn't supposed to be there
+			var trimmed_s:String = s.trim_suffix("_%s" % num_suffix)
+			if trimmed_s == base_room_name or trimmed_s == room_name_override:
+				parts.remove_at(parts.size()-1)
+		s = " ".join(parts)
+		
+	s = s.capitalize()
+	return s
+	
+
 ## If set, music to play when Room entered
 @export var music_name:String = "ambient1"
+
+## If set, sound played when this Room is moved to (in the world)
+@export var move_to_sound_name:String = "move1"
+
+
+
+@export_category("Texture")
+
+## Background texture to display
+@export var bg_tex:Texture2D = preload("res://res/gfx/room/detail_room.png")
+
+
+## Get FG tex based on current context (i.e. flags)
+## Override as required
+func get_current_bg_tex()-> Texture2D:
+	return bg_tex
+
+## Foreground texture to display
+@export var fg_tex:Texture2D = preload("res://res/gfx/room/foreground_dark.png")
+
+## Get FG tex based on current context (i.e. flags)
+## Override as required
+func get_current_fg_tex()-> Texture2D:
+	return fg_tex
+
+## Texture to display in Level dbg
+@export var world_tex:Texture2D = preload("res://res/gfx/world/world_room_view_default.tres")
+
+
+## If not set, Room can only be accessed via another Room.
+## Basically a holdover from The Facility but might use at a later point?
+@export var is_base:bool = true
+## If set, Room used to access this non-base Room,
+## not base_room does NOT need is_base set
+var base_room:Room = null
+
+## Get the base room recursively used to access this Room
+## (this Room, if is_base)
+var recursive_base_room:Room:get=_get_recursive_base_room
+func _get_recursive_base_room() -> Room:
+	if is_base: return self
+	var br:Room = base_room
+	while br and not br.is_base:
+		br = br.base_room
+	return br
+
+## If not set, Room can never be entered, only traversed in world
+@export var can_enter:bool = true
+
+## If set, Room can only be moved PAST once it's explored
+## Basically a holdover from The Facility but might use at a later point?
+## Depends what "exploring" could mean
+@export var force_explore:bool = false
+
+## If set, Room can only be moved PAST once it's been visited at least once
+## Basically a holdover from The Facility but might use at a later point?
+@export var force_visit:bool = false
+
+## Whether or not this is the final room in a chain of non-base rooms
+var is_final:bool:get=_get_is_final
+func _get_is_final() -> bool:
+	#var _is_final:bool = true
+	var nb_count:int = 0
+	for dir:Vector2i in connections:
+		var con:Room = connections[dir]
+		if not con: continue
+		if con.is_base: continue
+		nb_count += 1
+	if nb_count > 1:
+		return false
+	return true
 
 ## Set by Level
 var level:Level = null
@@ -31,7 +140,6 @@ var room_setup:RoomSetup = null
 	TileProps.TileType.WALL:tiles,
 	TileProps.TileType.AIR:tiles_air
 }
-
 
 @onready var entities_node:Node2D = %entities
 @onready var decals:Node2D = %decals
@@ -66,14 +174,83 @@ var player_spawn_pos:Vector2:
 			return Vector2(3,3)*g.TS
 		else:
 			return marker.position
-## Get all Entity objects in room
+
+
+## Whether this Room has first been visited in the world,
+## set in Party
+var uncovered:bool = false:
+	set(val):
+		var old_val:bool = uncovered
+		uncovered = val
+		uncovered_set.emit(old_val)
+		if uncovered: uncovered_set_true.emit(old_val)
+signal uncovered_set(old_val:bool)
+signal uncovered_set_true(old_val:bool)
+
+## Whether or not this Room has been set as current,
+## set in Party
+var visited:bool = false:
+	set(val):
+		var old_val:bool = visited
+		visited = val
+		if not old_val and visited:
+			visit_count += 1
+		visited_set.emit(old_val)
+		if visited: visited_set_true.emit(old_val)
+signal visited_set(old_val:bool)
+signal visited_set_true(old_val:bool)
+
+## Number of times this Room has been set as current
+var visit_count:int = 0
+## Whether this is the first time the Room has been set as current
+var first_visited:bool:
+	get: return true if visit_count == 1 else false
+
+## Whether this Room and all nb children have been explored,
+## set in ExitRoomOrder
+var explored:bool = false:
+	set(val):
+		var old_val:bool = explored
+		explored = val
+		explored_set.emit(old_val)
+		if explored: explored_set_true.emit(old_val)
+signal explored_set(old_val:bool)
+signal explored_set_true(old_val:bool)
+
+## Get all Entity objects in Room
 var entities:Array[Entity]:get=_get_entities
 func _get_entities() -> Array[Entity]:
 	var ent_list:Array[Entity] = []
 	# Assume correct typing
-	ent_list.assign(entities_node.get_children())
+	ent_list.assign(%entities.get_children())
 	return ent_list
-		
+## Cached version of entities
+var c_entities:Array[Entity] = []
+
+var creatures:Array[Creature]:get=_get_creatures
+func _get_creatures() -> Array[Creature]:
+	var c_list:Array[Creature] = []
+	for child:Node in %entities.get_children():
+		var creature := child as Creature
+		if not creature: continue
+		c_list.append(creatures)
+	return c_list
+
+## Get all Enemy objects in Room
+var enemies:Array[Enemy]:get=_get_enemies
+func _get_enemies() -> Array[Enemy]:
+	var enemy_list:Array[Enemy] = []
+	for ent:Entity in c_entities:
+		if ent is Enemy: enemy_list.append(ent)
+	return enemy_list
+	
+## Get all Interactable objects in Room
+var interactables:Array[Entity]:get=_get_interactables
+func _get_interactables() -> Array[Entity]:
+	var interactable_list:Array[Entity] = []
+	for ent:Entity in c_entities:
+		if ent.interactable: interactable_list.append(ent)
+	return interactable_list
 
 var connections:Dictionary[Vector2i,Room] = {
 	Vector2i.UP:null,
@@ -83,6 +260,42 @@ var connections:Dictionary[Vector2i,Room] = {
 }:set=_set_connections
 func _set_connections(val:Dictionary[Vector2i,Room]):
 	connections = val
+
+## All non-base Room connections
+var non_base_connections:Dictionary[Vector2i,Room]:get=_get_non_base_connections
+func _get_non_base_connections() -> Dictionary[Vector2i,Room]:
+	var cons:Dictionary[Vector2i,Room] = {}
+	for dir:Vector2i in connections:
+		var con:Room = connections[dir]
+		if not con or con.is_base: continue
+		cons[dir] = con
+	return cons
+	
+
+enum ConnectionType {
+	MOVE = 0,
+	TELEPORT = 1
+}
+		
+## The type used for each connection (default is "move")
+var connection_types:Dictionary[Vector2i, ConnectionType] = {
+	Vector2i.UP:ConnectionType.MOVE,
+	Vector2i.DOWN:ConnectionType.MOVE,
+	Vector2i.LEFT:ConnectionType.MOVE,
+	Vector2i.RIGHT:ConnectionType.MOVE
+}
+
+## Get all connected Rooms that match specified criteria
+func get_connections_of_type(con_type:ConnectionType, include_base:bool=true, include_non_base:bool=true) -> Dictionary[Vector2i, Room]:
+	var cons:Dictionary[Vector2i, Room] = {}
+	for dir:Vector2i in connections:
+		var con:Room = connections[dir]
+		if not con or not connection_types.get(dir, ConnectionType.MOVE) == con_type: continue
+		if con.is_base and not include_base: continue
+		if not con.is_base and not include_non_base: continue
+		cons[dir] = con
+	return cons
+		
 
 ## Emitted when this Room becomes current because the Player moved to it from another room
 signal moved_to(from_dir:Vector2i)
@@ -107,6 +320,11 @@ func _set_enabled(val:bool):
 		
 ## Emitted whenever enabled value set
 signal enabled_set()
+
+## Emitted whenever entities modified
+signal entities_changed(added:Array, removed:Array)
+
+
 		
 ## Play the music for this room, if any
 func update_music():
@@ -116,7 +334,7 @@ func update_music():
 	else:
 		Sound.stop_music()
 
-### SETUP
+#region SETUP
 ## Actual number of tiles in horizontal direction
 var tiles_width:int
 
@@ -218,7 +436,8 @@ func end(_clear:bool=false):
 	ended.emit(self)
 	g.main.take_player()
 
-	
+#endregion
+
 ## For a set of atlas coords, get the associated TerrainInfo, if there is one
 func get_terrain_info_of_atlas(atlas_coords:Vector2i) -> TerrainInfo:
 	var terrain:TerrainInfo = null
@@ -334,12 +553,30 @@ func reset_health(tile_map:TileMapLayer):
 			per_tile_data.health = per_tile_data.max_health
 
 			
-
-
-
 ## Add an Entity to the correct layer on the Room
 ## If do_set_tile_pos set, Entity tile pos is set to set_pos
 func add_entity(entity:Entity, do_set_tile_pos:bool=false, set_pos:Vector2i=Vector2i.ZERO):
+	if entity is Player:
+		pass
+		
+	
+	var old_entity_room:Room = entity.room
+	
+	if entity.room == self:
+		Err.warn("Attempted to add %s to %s, but it was already in entities list" % [entity, self])
+		return
+		
+	if entity in c_entities:
+		Err.warn("Attempted to add Entity %s to %s, but it was already in c_entities" % [entity, self])
+		return
+	
+	if entity.get_parent() != %entities:
+		if entity.get_parent():
+			entity.get_parent().remove_child(entity)
+		%entities.add_child(entity)
+		# Since this will call add_entity again
+		return
+		
 	if entity is Creature:
 		entity.doing_movement = false
 		entity.ending_movement = false
@@ -349,14 +586,8 @@ func add_entity(entity:Entity, do_set_tile_pos:bool=false, set_pos:Vector2i=Vect
 		old_emit_tile_changed_on_room_set = entity.emit_tile_changed_on_room_set
 		entity.emit_tile_changed_on_room_set = false
 		
-	var old_entity_room:Room = entity.room
 
-	if entity.get_parent():
-		if entity.get_parent() != entities_node:
-			entity.owner = null
-			entity.reparent(entities_node)
-	else:
-		entities_node.add_child(entity)
+	entity.room = self
 		
 	if do_set_tile_pos:
 		entity.tile_pos = set_pos
@@ -368,7 +599,41 @@ func add_entity(entity:Entity, do_set_tile_pos:bool=false, set_pos:Vector2i=Vect
 		entity.emit_tile_changed_on_room_set = old_emit_tile_changed_on_room_set
 		
 	entity.update_room()
-			
+	
+	c_entities.append(entity)
+	entities_changed.emit([entity], [])
+		
+
+## Remove an Entity from the Room,
+## can also be done by entities.remove_child
+func remove_entity(entity:Entity):
+	var old_entity_room:Room = entity.room
+	
+	if entity.room != self:
+		Err.warn("Attempted to remove %s from %s, but it was not in entities list" % [entity, self])
+		return
+		
+	if not entity in c_entities:
+		Err.warn("Attempted to remove Entity %s from %s, but it was not in c_entities" % [entity, self])
+		return
+	
+	if entity.get_parent() == %entities:
+		%entities.remove_child.call_deferred(entity)
+		# Since this will call remove_entity again
+		#return
+
+	entity.room = null
+	entity.update_room()
+	
+	if entity.is_queued_for_deletion(): #idk man
+		var i:int = c_entities.find(entity)
+		if i != -1:
+			c_entities.remove_at(i)
+		pass
+	else:
+		c_entities.erase(entity)
+	entities_changed.emit([], [entity])
+
 ## Is a single tile available for setting
 func is_tile_free(pos:Vector2i) -> bool:
 	var wall_tile_data:PerTileLayerData = get_per_tile_layer_data(pos, TileProps.TileType.WALL)
@@ -412,6 +677,11 @@ func generate_empty(bounds:Rect2i):
 			set_tile(pos, g.empty_atlas_coords, TileProps.TileType.AIR)
 	
 
+
+
+		
+		
+
 func update_connections():
 	var new_connections:Dictionary[Vector2i,Room] = {}
 	for dir:Vector2i in room_setup.connections:
@@ -421,19 +691,29 @@ func update_connections():
 			
 		var con_room:Room = con_setup.room_instance
 		new_connections[dir] = con_room
+		
+		# Assume only one entrance for each non-base Room
+		if not con_room.is_base:
+			con_room.base_room = self
 	
 	connections = new_connections
 	update_debug()
 
 func _ready() -> void:
 	g.reset.connect(_on_reset)
+	if g.is_main_ready:
+		_on_main_ready()
+	else:
+		g.main_ready.connect(_on_main_ready, CONNECT_ONE_SHOT)
 	
+	# Set default room name based on scene
+	var fp:String = scene_file_path# get_tree().current_scene.scene_file_path
+	var r_name:String = fp.rsplit("/",false,1)[-1].split(".",false,1)[0]
+	room_name = r_name
+	base_room_name = room_name
 	if room_name_override:
 		room_name = room_name_override
-	else:
-		var fp:String = scene_file_path# get_tree().current_scene.scene_file_path
-		var r_name:String = fp.rsplit("/",false,1)[-1].split(".",false,1)[0]
-		room_name = r_name.capitalize()
+
 		
 	if not tileset:
 		tileset = tiles.tile_set
@@ -464,8 +744,23 @@ func _ready() -> void:
 	update_debug()
 	
 	# Setup Entities
+	#var existing:Array = %entities.get_children().duplicate()
+	#for child:Node in existing:
+	#	var ent_child := child as Entity
+	#	if not ent_child:
+	#		continue
+	#	if ent_child in entities:
+	#		continue
+	#	add_entity(ent_child)
+	
 	for ent:Entity in entities:
+		#if ent in existing:
+		#	continue
+		#add_entity(ent)
+		
+		# In DoTD but not TF, will need to see if works
 		ent.added_to_room.emit(null)
+		pass
 
 ## Create all the PerTileData objects for this room
 func setup_per_tile_data():
@@ -476,10 +771,20 @@ func setup_per_tile_data():
 			var existing_atlas_coords:Vector2i = tiles.get_cell_atlas_coords(tp)
 			set_tile(tp, existing_atlas_coords, TileProps.TileType.WALL, true)
 
-	
+
 func _on_reset():
 	if g.room == self:
 		end()
+	uncovered = false
+	visited = false
+	explored = false
+	
+func _on_main_ready():
+	setup()
+	
+func setup():
+	pass
+		
 	
 
 
@@ -628,14 +933,14 @@ func destroy_tile(coords:Vector2i, layer=TileProps.TileType.WALL):
 	
 	Effect.make_effect("rock_destroy", pos_from_tile(coords))
 	
-	
+
+#region Save
 ## Get a list of properties that will be saved/loaded.
 ## Override as required
 func get_save_props() -> Array[String]:
 	return [
 		"room_name"
 	]
-	
 	
 ## Save this Room to a Resource
 func save_data() -> RoomData:
@@ -700,6 +1005,8 @@ func load_data(dat:RoomData):
 			
 			#print("ADDING ENTITY: ", new_ent_dat.name)
 			
+#endregion
+			
 func update_debug():
 	%debug_text.text = "%s" % self
 	
@@ -717,7 +1024,7 @@ func _to_string() -> String:
 		
 	return s
 	
-
+#TODO ensure this works between DoTD and TF
 func _on_moved_to(from_dir:Vector2i):
 
 	var new_player_pos:Vector2i = Vector2i(-1,-1)
@@ -740,6 +1047,7 @@ func _on_moved_to(from_dir:Vector2i):
 
 	add_entity(g.player, bool(new_player_pos != Vector2i(-1,-1)), new_player_pos)
 	
+	
 ## Change room to one of the connected rooms
 func move_to_connection(dir:Vector2i):
 	if dir != Vector2i.ZERO and not dir in connections:
@@ -749,7 +1057,9 @@ func move_to_connection(dir:Vector2i):
 	var new_room:Room = connections[dir]
 	level.room = new_room
 	
-	new_room.moved_to.emit(dir)
+	# Now done in level
+	#new_room.moved_to.emit(dir)
+
 
 func _on_move_room_up_triggered(_trigger: Trigger, _triggerer: Entity, _first_trigger: bool, _first_turn_trigger: bool) -> void:
 	move_to_connection(Vector2i(0,-1))
@@ -782,3 +1092,37 @@ func _draw() -> void:
 		
 	#	draw_rect(Rect2(p1, p2), DEBUG_CONNECTION_COLOUR)
 		
+
+
+func _on_entities_child_entered_tree(node: Node) -> void:
+	if not node is Entity: return
+	if node in c_entities:
+		Err.warn("New Entity of %s: %s was already in c_entities" % [self, node])
+		return
+		
+	add_entity(node)
+	
+	
+
+
+func _on_entities_child_exiting_tree(node: Node) -> void:
+	if not node is Entity: return
+	if not node in c_entities:
+		Err.warn("New Entity of %s: %s was not in c_entities" % [self, node])
+		return
+		
+	remove_entity(node)
+	
+	
+
+
+func _on_renamed() -> void:
+	#Update in level
+	if level:
+		for k:String in level.room_node_name_dict.keys():
+			var v:Room = level.room_node_name_dict[k]
+			if v == self:
+				level.room_node_name_dict.erase(k)
+				break
+			
+		level.room_node_name_dict[name] = self

@@ -436,7 +436,7 @@ func draw_selected():
 	border_rect.size.x = $amount.get_rect().end.x
 	border_rect.position = Vector2.ZERO
 	border_rect = border_rect.grow(-1)
-	draw_rect(r, g.get_palette_colour(0), false, 2)
+	draw_rect(border_rect, g.get_palette_colour(0), false, 2)
 	
 	
 	var name_rect:Rect2 = $item_name.get_rect()

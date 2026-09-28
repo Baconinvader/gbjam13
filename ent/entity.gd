@@ -11,17 +11,19 @@ const ENTITY_BASE_PATH:String = "res://ent/"
 var sprite_node:AnimatedSprite2D
 var static_sprite_node:Sprite2D
 
-## Name for this Entity
-@export var entity_name_override:String = ""
-var entity_name:String:get=_get_entity_name
-func _get_entity_name() -> String:
-	if entity_name_override:
-		return entity_name_override
-	else:
-		var script:Script = get_script()
-		var s:String = script.get_global_name()
-		return s
-		
+@export var entity_name:String = "Entity"
+
+## Display name for Entity
+var pretty_name:String:get=_get_pretty_name
+func _get_pretty_name() -> String:
+	return get_pretty_name()
+	
+## Override as required
+func get_pretty_name() -> String:
+	return entity_name.capitalize()
+
+
+	 
 		
 ## Whether this Entity is considerd solid
 @export var solid:bool=true
@@ -314,7 +316,7 @@ func _set_facing_tile_pos(val:Vector2i):
 var facing_entity:Entity:get=_get_facing_entity
 func _get_facing_entity() -> Entity:
 	# self added in ignore due to covering_tiles
-	return g.room.get_entity_at(facing_tile_pos, [self])	
+	return room.get_entity_at(facing_tile_pos, [self])	
 
 ## If not set, Entity will not be saved for saved/loading
 @export var do_save:bool = true
@@ -327,17 +329,22 @@ var has_been_renamed:bool = false
 ## Whether this Entity is currently being loaded
 var loading:bool = false
 
-## Room this entity is on, if any. Set in _enter_tree
-var room:Room:set=_set_room
+## Room this Entity is currently in,
+## set in Room
+var _room:Room = null
+var room:Room:get=_get_room,set=_set_room
+func _get_room() -> Room:
+	return _room
 ## If not set, _on_entity_tile_changed not called when room first set
 ## Use if position needs to be setup before any calls occur
 @export var emit_tile_changed_on_room_set:bool=true
 func _set_room(val:Room):
-	if room:
+	if _room:
 		if per_tile_data and self in per_tile_data.entities:
 			per_tile_data.remove_entity(self)
-	room = val
-	if room:
+		_room.moved_to.disconnect(_on_room_moved_to)
+	_room = val
+	if _room:
 		#Err.err("%s add to room (%s)" % [self, tile_pos])
 		var ptd:PerTileData = per_tile_data
 		if ptd:
@@ -345,6 +352,33 @@ func _set_room(val:Room):
 		last_tile_pos = tile_pos
 		if emit_tile_changed_on_room_set:
 			_on_entity_tile_changed(tile_pos)
+		_room.moved_to.connect(_on_room_moved_to)
+
+## If set, name of sound to play when first encountering this Entity
+@export var encounter_sound_name:String = ""
+
+## If set, name of sound to play when Entity dies
+@export var die_sound_name:String = ""
+
+## Number of times this Entity has been encountered
+var encounter_count:int = 0:set=_set_encounter_count
+func _set_encounter_count(val:int):
+	encounter_count = val
+	if encounter_count > 0:
+		just_encountered = true
+		encountered.emit()
+		if encounter_count == 1:
+			if encounter_sound_name:
+				Sound.play(encounter_sound_name)
+			first_encountered.emit()
+		
+## Set if this is the first time getting stages after encounter_count has been incremented
+var just_encountered:bool
+
+
+## Emitted when encounter_count = 1
+signal first_encountered()
+signal encountered()
 
 func _init() -> void:
 	entity_id = next_entity_id
@@ -356,7 +390,22 @@ func _init() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PATH_RENAMED:
 		has_been_renamed = true
+	
+func _on_room_moved_to(_dir:Vector2i):
+	encounter_count += 1
+	
 
+	
+## Recover some health
+func heal(amount:float, effect_name:String):
+	health = minf(health+amount, max_health)
+	healed.emit(amount, effect_name)
+
+signal healed(amount:float, effect_name:String)
+
+
+#region Save
+	
 func _ready():
 	max_health = max_health
 
@@ -392,19 +441,21 @@ func _draw() -> void:
 	#draw_circle(Vector2.ZERO, 24.0, Color.RED)
 	#draw_line(Vector2.ZERO, Vector2(facing_dir)*32.0, Color.RED, 4.0)
 
-## Update which room we are part of
+## Update which room we are part of, unused rn as handled in Room.add_entity
+## since the DOTD and TF merge
 func update_room(force_null:bool=false):
 	# Check if we are part of a room
-	if force_null:
-		room = null
-	else:
-		var parent_node:Node = get_parent()
-		while parent_node and not (parent_node is Room):
-			parent_node = parent_node.get_parent()
-		if parent_node is Room:
-			room = parent_node
-		else:
-			room = null #redundant ig
+	pass
+	#if force_null:
+	#	room = null
+	#else:
+	#	var parent_node:Node = get_parent()
+	#	while parent_node and not (parent_node is Room):
+	#		parent_node = parent_node.get_parent()
+	#	if parent_node is Room:
+	#		room = parent_node
+	#	else:
+	#		room = null #redundant ig
 
 func _enter_tree() -> void:
 	update_room()
@@ -478,7 +529,7 @@ func _physics_process(_delta: float) -> void:
 func update_player_action():
 	# TODO remove for optimisation?
 	can_interact = check_can_interact()
-	
+
 func _on_interact_trigger_triggerers_changed(_added:Array[Entity], _removed:Array[Entity]):
 	can_interact = check_can_interact()
 	
@@ -582,10 +633,13 @@ func start_die(cause:Object=null):
 ## But make sure to emit died event if not calling super()
 func die(cause:Object=null):
 	died.emit(self, cause)
+	died.emit(self, cause)
+	if die_sound_name:
+		Sound.play(die_sound_name)
 	destroy()
-
-				
 	
+
+## Basically free this Entity
 ## Called by die, responsible for resetting/deleting the object
 func destroy():
 	if destroy_sound_name:
@@ -745,7 +799,7 @@ func _on_entity_tile_changed(old_tile: Vector2i) -> void:
 	
 	if interact_trigger and room.is_node_ready():
 		# Do ready check in case this is the initial adding of Entities
-		if not interact_trigger.room:
+		if interact_trigger.room != room:
 			room.add_entity(interact_trigger)
 			
 		interact_trigger.tile_pos = current_tile_pos
@@ -768,12 +822,14 @@ func get_save_props() -> Array[String]:
 		"can_interact",
 		"interaction_count"
 	]
+
 	
 ## Get any custom data that needs to be handled in a special way for saving/loading.
 ## Override load_data to load this
 func get_save_custom_data() -> Dictionary:
 	return {}
 	
+
 	
 ## Save this Entity to a Resource
 func save_data() -> EntityData:
@@ -802,8 +858,7 @@ func load_data(dat:EntityData):
 	if interact_trigger:
 		interact_trigger.queue_free()
 		interact_trigger = null
-		
-		
+
 	for prop:String in dat.data:
 		var val = dat.data[prop]
 		set(prop, val)
@@ -814,9 +869,12 @@ func load_data_ready(dat:EntityData):
 	tile_pos = dat.tile_pos # Already set in room.load_data?
 	# Remake interact_trigger
 	interactable = interactable
-	
 	loading = false
 
+	
+
+	
+#endregion
 	
 ## Create new Entity from save data
 ## Make sure to call load_data_ready after
@@ -824,12 +882,13 @@ static func from_data(dat:EntityData) -> Entity:
 	var ent:Entity = load(dat.scene_path).instantiate()
 	ent.load_data(dat)
 	return ent
-	
-	
+		
 func _to_string() -> String:
 	if not is_instance_valid(self):
 		return "-INV-"
-	var s:String = "%s(%s)_%d(%s)" % [entity_name, get_class(), entity_id, current_tile_pos]
+		
+	var sn:String = scene_file_path.get_file().trim_suffix(".tscn")
+	var s:String = "%s(%s)_%d" % [entity_name, sn, entity_id]
 	
 	return s
 
@@ -851,3 +910,6 @@ func _on_added_to_room(old_room: Room) -> void:
 		last_tile_pos = tile_pos
 	else:
 		last_tile_pos = current_tile_pos
+		
+	if g.room and g.room == room:
+		encounter_count += 1

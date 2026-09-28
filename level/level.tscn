@@ -12,178 +12,526 @@ start_room_name = "s1"
 [node name="setup_rooms" type="Node2D" parent="setup"]
 unique_name_in_owner = true
 
-[node name="s1" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="s1" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(88, 216)
 room_name = "s1"
 room_scene_name = "r_start_1"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="s2" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="s2" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(88, 152)
 room_name = "s2"
 room_scene_name = "r_start_2"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="w1" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="w1" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(152, 152)
 room_name = "w1"
 room_scene_name = "r_woods_1"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="w2" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="w2" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(216, 152)
 room_name = "w2"
 room_scene_name = "r_woods_2"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="w3" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="w3" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(216, 96)
 room_name = "w3"
 room_scene_name = "r_woods_3"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="w4" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="w4" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(216, 240)
 room_name = "w4"
 room_scene_name = "r_woods_4"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="w5" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="w5" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(184, 96)
 room_name = "w5"
 room_scene_name = "r_woods_5"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="w6" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="w6" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(264, 152)
 room_name = "w6"
 room_scene_name = "r_woods_6"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="w7" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="w7" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(296, 240)
 room_name = "w7"
 room_scene_name = "r_woods_7"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="w8" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="w8" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(368, 240)
 room_name = "w8"
 room_scene_name = "r_woods_8"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="w9" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="w9" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(344, 152)
 room_name = "w9"
 room_scene_name = "r_woods_9"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="w10" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="w10" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(408, 240)
 room_name = "w10"
 room_scene_name = "r_woods_10"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="w11" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="w11" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(344, 112)
 room_name = "w11"
 room_scene_name = "r_woods_11"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="w12" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="w12" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(408, 272)
 room_name = "w12"
 room_scene_name = "r_woods_12"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="a1" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="a1" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(24, 152)
 room_name = "a1"
 room_scene_name = "r_cemetary_1"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="a2" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="a2" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(24, 64)
 room_name = "a2"
 room_scene_name = "r_cemetary_2"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="a3" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="a3" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(24, -40)
 room_name = "a3"
 room_scene_name = "r_cemetary_3"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="a4" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="a4" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(-40, 64)
 room_name = "a4"
 room_scene_name = "r_cemetary_4"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="a5" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="a5" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(-104, 64)
 room_name = "a5"
 room_scene_name = "r_cemetary_5"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="a6" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="a6" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(-104, 40)
 room_name = "a6"
 room_scene_name = "r_cemetary_6"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="a7" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="a7" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(-128, 40)
 room_name = "a7"
 room_scene_name = "r_cemetary_7"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="a8" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="a8" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(-128, 64)
 room_name = "a8"
 room_scene_name = "r_cemetary_8"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="m1" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="m1" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(-128, 192)
 room_name = "m1"
 room_scene_name = "r_marsh_1"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="m2" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="m2" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(-128, 304)
 room_name = "m2"
 room_scene_name = "r_marsh_2"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="m3" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="m3" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(-64, 304)
 room_name = "m3"
 room_scene_name = "r_marsh_3"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="m4" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="m4" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(-128, 368)
 room_name = "m4"
 room_scene_name = "r_marsh_4"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="m5" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="m5" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(-128, 432)
 room_name = "m5"
 room_scene_name = "r_marsh_5"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="c1" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="c1" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(88, 96)
 room_name = "c1"
 room_scene_name = "r_crypt_1"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
-[node name="c2" parent="setup/setup_rooms" instance=ExtResource("2_5gx2l")]
+[node name="c2" parent="setup/setup_rooms" node_paths=PackedStringArray("connections") instance=ExtResource("2_5gx2l")]
 position = Vector2(88, 24)
 room_name = "c2"
 room_scene_name = "r_crypt_2"
+is_base = true
+connections = {
+Vector2i(-1, 0): null,
+Vector2i(0, -1): null,
+Vector2i(0, 1): null,
+Vector2i(1, 0): null
+}
+connection_types = null
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 max_dist = 128.0
 
 [node name="rooms" type="Node2D" parent="."]

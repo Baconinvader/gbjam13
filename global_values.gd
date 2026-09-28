@@ -2,6 +2,10 @@ extends Node
 
 class_name G
 
+## Global currency symbol
+const CUR:String = "$"
+
+
 var player:Player = null
 var player_combatant:get=_get_player_combatant
 func _get_player_combatant() -> PlayerCombatant:
@@ -10,25 +14,23 @@ var player_name:String:get=_get_player_name
 func _get_player_name() -> String:
 	return player.combatant.combatant_name if player else "[Player]"
 	
-### Cat info
-var last_cat_convo:String:
-	get:
-		return g.flags.get("last_cat_convo","")
-	set(val):
-		g.flags["last_cat_convo"] = val
-var cat_name:String:
-	get:
-		return "Cat"
-
-## Global currency symbol
-const CUR:String = "$"
-
 signal player_ready(val:Player)
 ## Emitted via g.player.finish_die via DLg
 signal player_died()
-
 signal main_ready
+var is_main_ready:bool = false
+
 signal reset
+
+## Emitted during game over
+signal game_over
+
+## Emitted when game has been won
+signal game_won
+## Set when the game has been completed
+var has_finished_game:bool = false
+
+
 signal save_loaded(dat:SaveData)
 
 ## Player Camera
@@ -37,18 +39,23 @@ var camera:Camera2D = null
 var main:Main = null
 
 ## General game state flags
-var flags:Dictionary[String,Variant] = {"got_deck":false}
+var flags:Dictionary[String,Variant] = {
+
+}
 ## Get the flag value and then set it to true
 func gs_flag(key:String):
 	var val = flags.get(key, false)
 	flags[key] = true
 	return val
 
-var show_tutorial:bool = true
+var show_tutorial:bool = false
 
 var text_box:TextBox:
 	get:
-		return g.main.text_box
+		return main.text_box
+
+#var order_view_list:OrderViewList = null
+#var world_view:WorldView = null
 
 var current_screen:Screen = null:set=_set_current_screen
 func _set_current_screen(val:Screen):
@@ -68,6 +75,7 @@ func _get_screen_nodes() -> Array[Screen]:
 signal current_screen_set(old_screen:Screen)
 signal screen_added(screen:Screen)
 signal screen_removed(screen:Screen)
+
 
 const TW:int = 16
 const TH:int = 16
@@ -167,7 +175,6 @@ var empty_atlas_coords:Vector2i = Vector2i(-1,-1)
 var default_edge_terrain:TerrainInfo = null
 var default_wall_terrain:TerrainInfo = null
 var default_path_terrain:TerrainInfo = null
-
 var level:Level = null
 var room:Room = null:get=_get_room
 func _get_room() -> Room:
@@ -175,14 +182,19 @@ func _get_room() -> Room:
 		return null
 	return level.room
 	
+## Emitted whenever level set/reset
+signal level_reset(old_level:Level)
+	
 ### MANAGERS
+
+
 var battle_manager:BattleManager = null
 var battle_screen:BattleScreen:get=_get_battle_screen
 func _get_battle_screen() -> BattleScreen:
 	return g.current_screen as BattleScreen if  is_instance_valid(g.current_screen) else null
 var time_since_last_battle:float = 0.0
 
-### SETTINGS
+#region Sound
 ## Emitted whenever any of the volume variables are changed
 signal vol_changed(vol_cat:String, old_val:float)
 const MIN_VOL:float = 0.0
@@ -217,7 +229,7 @@ func _set_sfx_vol(val:float):
 		var old_val:float = sfx_vol
 		sfx_vol = val
 		vol_changed.emit("sfx", old_val)
-
+#endregion
 
 var player_deaths:float = 0
 var finished_game:bool = false
@@ -231,18 +243,65 @@ func _on_screen_base_node_child_exiting_tree(child:Node):
 		screen_removed.emit(child as Screen)
 		
 
+#region Utils
+
+## For use with node_from_name
+enum NameType {
+	STAGE,
+	ORDER,
+	ITEM,
+	ENEMY
+}
+
+
+func scene_path_from_name(node_name:String, node_type:NameType) -> String:
+	var base:String = ""
+	match node_type:
+		NameType.ITEM:
+			base = Item.ITEM_BASE_PATH
+		NameType.ENEMY:
+			base = Enemy.ENEMY_BASE_PATH
+	
+	var scene_path:String = "%s%s.tscn" % [base, node_name]
+	
+	return scene_path
+
+## Load and instantiate a PackedScene from a name
+func node_from_name(node_name:String, node_type:NameType) -> Node:
+	var scene_path:String = scene_path_from_name(node_name, node_type)
+	if not ResourceLoader.exists(scene_path):
+		Err.err("No Scene (%s) found with scene path %s" % [node_type, scene_path] )
+		return null
+		
+	var node_scene:PackedScene = load(scene_path)
+	
+	var node = node_scene.instantiate()
+	
+	match node_type:
+		NameType.ITEM:
+			return node as Item
+		NameType.ENEMY:
+			return node as Enemy
+			
+	
+	return node
+#endregion
+
 ## Setup anything that required Main to be ready
 func setup():
 	g.main.screen_base_node.child_entered_tree.connect(_on_screen_base_node_child_entered_tree)
 	g.main.screen_base_node.child_exiting_tree.connect(_on_screen_base_node_child_exiting_tree)
 
-	palette = palette
-
-func _ready() -> void:
-	# Set in _ready (and don't use preload) instead of in declaration to prevent export issues
 	default_tileset = load("res://res/gfx/ss_tiles.tres")
 	default_tile_source = default_tileset.get_source_id(0)
 	default_atlas_source = default_tileset.get_source(default_tile_source)
 	
 
-	setup.call_deferred()
+	palette = palette
+
+func _ready() -> void:
+	if is_main_ready:
+		setup()
+	else:
+		main_ready.connect(setup, CONNECT_ONE_SHOT)
+	#setup.call_deferred()

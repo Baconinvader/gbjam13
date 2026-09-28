@@ -1,0 +1,75 @@
+## Basically a layer over get_stages that only calls get_stages under certain conditions
+func get_stages_with_check() -> Array[Stage]:
+	if room and room != g.room:
+		return []
+	
+	if die_queued:
+		var die_stage:DieStage = Stage.ms("die", {"target":self})
+		return [die_stage]
+		
+	if has_health and is_zero_approx(health):
+		return []
+		
+	var stages:Array[Stage] = get_stages()
+	if just_encountered:
+		just_encountered = false
+	return stages
+	
+	
+
+	
+## Get all the Stages this Entity wants to perform given the context
+func get_stages() -> Array[Stage]:
+	if room and room == g.party.current_room:
+		if not first_encountered:
+			set_deferred("first_encountered", true)
+	
+	var stages:Array[Stage] = []
+	
+	return stages
+	
+## Basically a layer over get_world_stages that only calls get_world_stages under certain conditions
+func get_world_stages_with_check() -> Array[Stage]:
+	if die_queued:
+		var die_stage:DieStage = Stage.ms("die", {"target":self})
+		return [die_stage]
+		
+	if has_health and is_zero_approx(health):
+		return []
+		
+	var stages:Array[Stage] = get_world_stages()
+	return stages
+	
+## Get all the Stages this Entity wants to perform given the context
+## Only called when the world_level is this Entity's level
+func get_world_stages() -> Array[Stage]:
+	var stages:Array[Stage] = []
+	
+	return stages
+	
+## Called via Room whenever the room is current/world Room and orders are set
+## Override as required
+func update_order():
+	pass
+	
+## Called via Room whenever the room is current/world Room and stages are set
+## Override as required
+func update_stages():
+	pass
+
+## Called via Room whenever the room is world Room and stages are set
+func update_world_stages():
+	pass
+	
+	
+
+## Do some damage to this Entity
+func take_damage(amount:float, effect_name:String=""):
+	health = maxf(health-amount, 0.0)
+	damage_taken.emit(amount, effect_name)
+	if is_equal_approx(health, 0.0):
+		die_queued = true
+		if g.stage_manager.current_stage:
+			g.stage_manager.current_stage.mcs("die", {"target":self})
+	
+signal damage_taken(amount:float, effect_name:String)

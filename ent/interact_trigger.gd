@@ -7,7 +7,9 @@ class_name InteractTrigger
 
 
 func scan_tiles():
-	
+	tile_pos = interact_entity.tile_pos
+	if interact_entity.name == "sign_bridge":
+		pass
 	super()
 	#print(g.player.tile_pos," ", triggerers, ": ",shape_tiles)
 	

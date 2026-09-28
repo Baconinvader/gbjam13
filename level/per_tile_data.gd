@@ -129,6 +129,8 @@ func add_entity(ent:Entity):
 		Err.err("%s found in new entities list when moving (%s -> %s)" % [ent, ent.old_tile_pos, tile_pos])
 	else:
 		entities.append(ent)
+	
+	print("%s adding %s (%s)" % [self, ent, entities])
 	###Prof.prof_end("PerTileData_add_entity")
 	
 ## Remove an Entity from the entities list of this tile
@@ -140,6 +142,8 @@ func remove_entity(ent:Entity):
 	else:
 		if not ent.loading:
 			Err.err("%s not found in old entities list when moving (%s -> %s)" % [ent, ent.old_tile_pos, tile_pos])
+	
+	print("%s removing %s (%s)" % [self, ent, entities])
 	###Prof.prof_end("PerTileData_remove_entity")
 	
 	
@@ -299,3 +303,9 @@ func can_entity_pass(ent:Entity, ignore_other_entities:bool=false):
 						return false
 				
 	return true
+
+func _to_string() -> String:
+	if not is_instance_valid(self):
+		return "-INV-"
+	
+	return "PTD_%s%s" % [id, tile_pos]

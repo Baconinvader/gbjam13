@@ -41,6 +41,9 @@ func _ready():
 	#var win_screen:WinScreen = Screen.create_from_name("win_screen")
 	#win_screen.start()
 	
+	g.main_ready.emit()
+	g.is_main_ready = true
+
 	var start_screen:StartScreen = Screen.create_from_name("start_screen")
 	start_screen.start()
 	

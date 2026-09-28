@@ -103,6 +103,8 @@ theme_override_constants/shadow_outline_size = 1
 text = "ROOM_DEBUG"
 
 [connection signal="moved_to" from="." to="." method="_on_moved_to"]
+[connection signal="child_entered_tree" from="entities" to="." method="_on_entities_child_entered_tree"]
+[connection signal="child_exiting_tree" from="entities" to="." method="_on_entities_child_exiting_tree"]
 [connection signal="triggered" from="entities/move_room_up" to="." method="_on_move_room_up_triggered"]
 [connection signal="triggered" from="entities/move_room_down" to="." method="_on_move_room_down_triggered"]
 [connection signal="triggered" from="entities/move_room_left" to="." method="_on_move_room_left_triggered"]

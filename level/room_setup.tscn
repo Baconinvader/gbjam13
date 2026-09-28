@@ -1,26 +1,76 @@
-[gd_scene load_steps=3 format=3 uid="uid://ba8dpd0t8qwdw"]
+[gd_scene load_steps=4 format=3 uid="uid://ba8dpd0t8qwdw"]
 
 [ext_resource type="Texture2D" uid="uid://d0jo5i08oep51" path="res://res/gfx/int/int_room.tres" id="1_2bwha"]
 [ext_resource type="Script" uid="uid://dj0lakil4vgg7" path="res://level/room_setup.gd" id="1_f13eh"]
+[ext_resource type="Texture2D" uid="uid://c4yy38gdeo7w" path="res://res/gfx/room/detail_room.png" id="3_s5ihv"]
 
 [node name="RoomSetup" type="Node2D"]
 script = ExtResource("1_f13eh")
 room_scene_name = "r_test_1"
-max_dist = null
+is_base = true
+non_base_path_tr = null
+non_base_path_tl = null
+non_base_path_bl = null
+non_base_path_br = null
 
 [node name="icon" type="TextureRect" parent="."]
-offset_right = 16.0
-offset_bottom = 16.0
+unique_name_in_owner = true
+show_behind_parent = true
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
 texture = ExtResource("1_2bwha")
+
+[node name="room_bg" type="TextureRect" parent="icon"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_s5ihv")
+expand_mode = 1
+
+[node name="room_world_icon" type="TextureRect" parent="icon"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
 
 [node name="room_name" type="Label" parent="."]
 unique_name_in_owner = true
-offset_right = 64.0
-offset_bottom = 23.0
+offset_left = -68.5
+offset_top = -23.0
+offset_right = 68.5
+theme_override_colors/font_color = Color(1, 0.470588, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.25098, 0.25098, 0.25098, 1)
+theme_override_constants/shadow_offset_y = 2
 text = "r_test_1!"
+
+[node name="room_node_name" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = -78.5
+offset_top = 1.5
+offset_right = 78.5
+offset_bottom = 46.5
+theme_override_colors/font_color = Color(0.509804, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 2
+text = "Room
+Setup"
 
 [node name="connections" type="Label" parent="."]
 unique_name_in_owner = true
 offset_top = 8.0
 offset_right = 40.0
 offset_bottom = 28.0
+
+[connection signal="child_entered_tree" from="." to="." method="_on_child_entered_tree"]
+[connection signal="child_exiting_tree" from="." to="." method="_on_child_exiting_tree"]
+[connection signal="child_order_changed" from="." to="." method="_on_child_order_changed"]
