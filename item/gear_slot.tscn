@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://g7flsn3two6i"]
+
+[ext_resource type="Script" uid="uid://cek06e2sw0lug" path="res://ent/creature/party/gear_slot.gd" id="1_3d1m6"]
+
+[node name="GearSlot" type="Node"]
+script = ExtResource("1_3d1m6")

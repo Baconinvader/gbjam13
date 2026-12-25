@@ -1,0 +1,209 @@
+[gd_scene load_steps=7 format=3 uid="uid://du8naoolhcvkk"]
+
+[ext_resource type="Script" uid="uid://7d547ge6aysf" path="res://ui/party/party_member_view.gd" id="1_ll16l"]
+[ext_resource type="Texture2D" uid="uid://d2adc5rq0p7p" path="res://res/gfx/ui/party/party_member_portrait.png" id="2_1ew8a"]
+[ext_resource type="PackedScene" uid="uid://cvvibxf4i837a" path="res://ui/item/gear_slot_view.tscn" id="3_1ew8a"]
+[ext_resource type="PackedScene" uid="uid://ypfljgis6cog" path="res://ui/item/detail_gear_slot_view.tscn" id="3_coh5j"]
+[ext_resource type="PackedScene" uid="uid://dss5eqmgn5fwb" path="res://ui/health_bar.tscn" id="5_p2lmu"]
+[ext_resource type="PackedScene" uid="uid://bvcdhex00lml1" path="res://ui/item/stats_view.tscn" id="6_ydlf6"]
+
+[node name="PartyMemberView" type="Control"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 608.0
+offset_bottom = 448.0
+script = ExtResource("1_ll16l")
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.435294)
+
+[node name="portrait" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 32.0
+offset_right = 256.0
+offset_bottom = 352.0
+texture = ExtResource("2_1ew8a")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="party_member_name" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 23.0
+text = "[No Member]"
+horizontal_alignment = 1
+
+[node name="equipment_header" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 40.0
+offset_right = 256.0
+offset_bottom = 85.0
+text = "Equipment
+"
+horizontal_alignment = 1
+
+[node name="detail_gear_slot" parent="." instance=ExtResource("3_coh5j")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 256.0
+offset_right = 413.664
+offset_bottom = 99.2
+
+[node name="exit_gear_select" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 512.0
+offset_top = 72.0
+offset_right = 608.0
+offset_bottom = 112.0
+theme_override_font_sizes/font_size = 9
+text = "Deselect
+Slot"
+
+[node name="gear_slots" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_top = 24.0
+offset_right = 40.0
+offset_bottom = 64.0
+
+[node name="head_gear_slot" parent="gear_slots" instance=ExtResource("3_1ew8a")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 24.0
+offset_top = 96.0
+offset_right = 64.0
+offset_bottom = 136.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="body_gear_slot" parent="gear_slots" instance=ExtResource("3_1ew8a")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 24.0
+offset_top = 192.0
+offset_right = 64.0
+offset_bottom = 232.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="tool_primary_gear_slot" parent="gear_slots" instance=ExtResource("3_1ew8a")]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 184.0
+offset_top = 96.0
+offset_right = 224.0
+offset_bottom = 136.0
+
+[node name="tool_secondary_gear_slot" parent="gear_slots" instance=ExtResource("3_1ew8a")]
+visible = false
+layout_mode = 1
+offset_left = 192.0
+offset_top = 168.0
+offset_right = 192.0
+offset_bottom = 168.0
+
+[node name="consumable_gear_slot1" parent="gear_slots" instance=ExtResource("3_1ew8a")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 40.0
+offset_top = 320.0
+offset_right = 80.0
+offset_bottom = 360.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="consumable_gear_slot2" parent="gear_slots" instance=ExtResource("3_1ew8a")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 168.0
+offset_top = 320.0
+offset_right = 208.0
+offset_bottom = 360.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="consumable_gear_slot3" parent="gear_slots" instance=ExtResource("3_1ew8a")]
+visible = false
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 208.0
+offset_top = 352.0
+offset_right = 248.0
+offset_bottom = 392.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="details" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -352.0
+offset_top = -192.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="health_bar" parent="details" instance=ExtResource("5_p2lmu")]
+unique_name_in_owner = true
+block_start_offset = Vector2(128, 0)
+val_text_offset = Vector2(52, 0)
+
+[node name="temperature" type="Label" parent="details"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 32.0
+offset_right = 257.0
+offset_bottom = 56.0
+text = "Temperature: xx°C"
+
+[node name="stats" parent="details" instance=ExtResource("6_ydlf6")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -128.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_vertical = 0
+
+[node name="disable_rect" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.32549, 0.258824, 0.188235)
+
+[connection signal="pressed" from="exit_gear_select" to="." method="_on_exit_gear_select_pressed"]

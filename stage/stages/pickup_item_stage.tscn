@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://vqlmog2411m7"]
+
+[ext_resource type="PackedScene" uid="uid://b0si7bt6nilnq" path="res://stage/stage.tscn" id="1_v85n2"]
+[ext_resource type="Script" uid="uid://bg06ypoqno4v1" path="res://stage/stages/pickup_item_stage.gd" id="2_v85n2"]
+
+[node name="PickupItemStage" instance=ExtResource("1_v85n2")]
+script = ExtResource("2_v85n2")
+finish_on_substage = 2
+
+[connection signal="finished" from="." to="." method="_on_finished"]
+[connection signal="progressed" from="." to="." method="_on_progressed"]
+[connection signal="started" from="." to="." method="_on_started"]

@@ -1,9 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://c03l3jv5jiccp"]
-
-[ext_resource type="PackedScene" uid="uid://c4p01fbs67f8a" path="res://card/base/status_effect_card.tscn" id="1_fcm5t"]
-
-[node name="FeebleCard" instance=ExtResource("1_fcm5t")]
-status_effect_name = "feeble"
-card_name = "feeble Card"
-base_use_cost = 3
-buy_cost = 4

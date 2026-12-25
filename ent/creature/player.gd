@@ -3,10 +3,10 @@ extends Creature
 class_name Player
 
 ## Deck consisting of Cards player currently has equipped
-@onready var deck:Deck = %deck
+#@onready var deck:Deck = %deck
 
 ## Deck consisting of ALL player cards
-@onready var total_deck:Deck = %total_deck
+#@onready var total_deck:Deck = %total_deck
 
 @onready var combatant:PlayerCombatant = %combatant
 
@@ -37,10 +37,7 @@ var queued_facing_dirs:Array[Vector2] = []
 
 
 func _physics_process(delta: float) -> void:
-	# Shouldn't run during battles anyway but w/e
-	if not g.battle_manager:
-		g.time_since_last_battle += delta
-	
+
 		
 	super(delta)
 
@@ -149,8 +146,9 @@ func get_save_props() -> Array[String]:
 func get_save_custom_data() -> Dictionary:
 	var dat:Dictionary = super()
 	dat["player_level"] = combatant.level.level
-	dat["deck"] = deck.save_data()
-	dat["total_deck"] = total_deck.save_data()
+	#TODO readd for BV
+	#dat["deck"] = deck.save_data()
+	#dat["total_deck"] = total_deck.save_data()
 	dat["room_name"] = room.room_name
 	return dat
 	
@@ -168,8 +166,9 @@ func load_data_ready(dat:EntityData):
 	
 	var lvl:PlayerLevel = combatant.player_levels_dict[ cdat["player_level"] ]
 	lvl.set_as_current()
-	deck.load_data(cdat["deck"])
-	total_deck.load_data(cdat["total_deck"])
+	#TODO readd for BV
+	#deck.load_data(cdat["deck"])
+	#total_deck.load_data(cdat["total_deck"])
 	
 func _on_added_to_room(old_room:Room):
 	super(old_room)

@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://7lbr6ry84h0r"]
+
+[ext_resource type="PackedScene" uid="uid://dilolq0ew6bpb" path="res://order/order.tscn" id="1_k7wic"]
+[ext_resource type="Script" uid="uid://gxp6iqco4xu3" path="res://order/orders/exit_room_order.gd" id="2_k7wic"]
+
+[node name="ExitRoomOrder" instance=ExtResource("1_k7wic")]
+script = ExtResource("2_k7wic")
+order_name = "Exit Order"
+base_preferred_view_slot = 4
+alt_preferred_view_slots = Array[int]([7])
+preferred_view_slot_priority = -1.0
+
+[connection signal="executed" from="." to="." method="_on_executed"]

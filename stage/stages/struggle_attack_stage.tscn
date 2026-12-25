@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6imsgjgdyp0u"]
+
+[ext_resource type="PackedScene" uid="uid://c6bhs8js4sn8u" path="res://stage/stages/attack_stage.tscn" id="1_hpjl5"]
+[ext_resource type="Script" uid="uid://b46vfdm6kmxga" path="res://stage/stages/struggle_attack_stage.gd" id="2_nh460"]
+
+[node name="StruggleAttackStage" instance=ExtResource("1_hpjl5")]
+script = ExtResource("2_nh460")
+finish_on_substage = 4

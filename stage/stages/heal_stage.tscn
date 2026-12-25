@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://712ckpitr24i"]
+
+[ext_resource type="PackedScene" uid="uid://b0si7bt6nilnq" path="res://stage/stage.tscn" id="1_v7atq"]
+[ext_resource type="Script" uid="uid://bkeqt5l1w7c4" path="res://stage/stages/heal_stage.gd" id="2_v7atq"]
+
+[node name="HealStage" instance=ExtResource("1_v7atq")]
+script = ExtResource("2_v7atq")
+finish_on_substage = 3
+
+[connection signal="progressed" from="." to="." method="_on_progressed"]

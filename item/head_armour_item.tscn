@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c14nsk4x8q1fl"]
+
+[ext_resource type="PackedScene" uid="uid://di30hfnbukd3r" path="res://item/armour_item.tscn" id="1_yr61r"]
+[ext_resource type="Script" uid="uid://7jymomrgg7u5" path="res://item/head_armour_item.gd" id="2_yr61r"]
+
+[node name="HeadArmourItem" instance=ExtResource("1_yr61r")]
+script = ExtResource("2_yr61r")

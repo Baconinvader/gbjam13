@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://drpcqarjsb5u2"]
+
+[ext_resource type="PackedScene" uid="uid://ctlme3d48x60a" path="res://ent/creature/creature.tscn" id="1_e6di5"]
+[ext_resource type="Script" uid="uid://ntvpg6rwt8j" path="res://party_member.gd" id="2_milhe"]
+
+[node name="PartyMember" unique_id=432498816 instance=ExtResource("1_e6di5")]
+script = ExtResource("2_milhe")
+manual_combat_control = true
+base_damage = 1.0
+base_damage_type = 2

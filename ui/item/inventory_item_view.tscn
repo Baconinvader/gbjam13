@@ -1,0 +1,104 @@
+[gd_scene load_steps=5 format=3 uid="uid://cxclpc0hniqd3"]
+
+[ext_resource type="Script" uid="uid://chlpyvh3klb5b" path="res://ui/item/inventory_item_view.gd" id="1_e8e2r"]
+[ext_resource type="Texture2D" uid="uid://e4kih70q45vy" path="res://res/gfx/item/test_item1.tres" id="1_xjai8"]
+[ext_resource type="Texture2D" uid="uid://b6qhjmyc0hhaj" path="res://res/gfx/item/equip_icon.tres" id="2_e8e2r"]
+[ext_resource type="Texture2D" uid="uid://bcvmcifi1l0ew" path="res://res/gfx/order/order_base_bg.tres" id="2_t3rof"]
+
+[node name="InventoryItemView" type="Control"]
+custom_minimum_size = Vector2(196, 32)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 544.0
+offset_bottom = 40.0
+script = ExtResource("1_e8e2r")
+
+[node name="bg" type="NinePatchRect" parent="."]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_t3rof")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="icon" type="TextureRect" parent="."]
+show_behind_parent = true
+layout_mode = 2
+anchor_right = 0.054
+anchor_bottom = 1.0
+offset_right = -0.288002
+texture = ExtResource("1_xjai8")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="equipped_icon" type="TextureRect" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.376471)
+show_behind_parent = true
+layout_mode = 2
+offset_right = 32.0
+offset_bottom = 32.0
+texture = ExtResource("2_e8e2r")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="equipper" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+offset_left = 36.0
+offset_top = 4.0
+offset_right = 98.0
+offset_bottom = 28.0
+text = "[NE]"
+
+[node name="amount" type="Label" parent="."]
+layout_mode = 2
+offset_left = 288.0
+offset_top = 4.0
+offset_right = 350.0
+offset_bottom = 28.0
+text = "X99"
+
+[node name="item_name" type="Label" parent="."]
+layout_mode = 2
+offset_left = 88.0
+offset_top = 5.0
+offset_right = 202.0
+offset_bottom = 29.0
+text = "[NAME]"
+
+[node name="select_button" type="Button" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.768627)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -92.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Equip"
+
+[node name="use_button" type="Button" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.768627)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -152.0
+offset_right = -91.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Use"
+
+[connection signal="pressed" from="select_button" to="." method="_on_select_button_pressed"]
+[connection signal="pressed" from="use_button" to="." method="_on_use_button_pressed"]

@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2tpxef21kwvi"]
+
+[ext_resource type="PackedScene" uid="uid://d03u6tn5eui2x" path="res://ui/detail/entity_view.tscn" id="1_j4wgr"]
+[ext_resource type="Script" uid="uid://15et4nb542su" path="res://ui/detail/creature_view.gd" id="2_mw2ib"]
+[ext_resource type="PackedScene" uid="uid://dss5eqmgn5fwb" path="res://ui/health_bar.tscn" id="3_crcai"]
+
+[node name="CreatureView" instance=ExtResource("1_j4wgr")]
+script = ExtResource("2_mw2ib")
+has_footer = true
+
+[node name="footer" parent="." index="1"]
+z_index = 1
+offset_top = -96.0
+offset_right = -8.3999
+
+[node name="health_bar" parent="footer" index="0" instance=ExtResource("3_crcai")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -56.0
+offset_right = 8.0
+offset_bottom = -56.0
+grow_vertical = 0
+val_text_offset = Vector2(0, 24)
+max_update_ticks = 10
+
+[node name="entity_name" parent="footer" index="1"]
+offset_top = -88.0
+offset_bottom = -65.0

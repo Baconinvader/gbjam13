@@ -203,12 +203,12 @@ func _on_screen_removed(_screen:Screen):
 
 		
 func _on_text_box_dialogue_started(_res:DialogueResource):
-	if g.battle_manager: return
+	#if g.battle_manager: return
 	process_locks += 1
 
 	
 func _on_text_box_dialogue_ended(_res:DialogueResource):
-	if g.battle_manager: return
+	#if g.battle_manager: return
 	process_locks -= 1
 
 	

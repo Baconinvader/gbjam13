@@ -156,7 +156,9 @@ func _set_max_health(val:float):
 	var old_val:float = max_health
 	max_health = val
 	stat_changed.emit("max_health", old_val)
-		
+
+@export var base_defense:float = 0.0
+	
 	
 ## Last thing to damage this Entity
 var last_damage_source:Object = null
@@ -913,3 +915,42 @@ func _on_added_to_room(old_room: Room) -> void:
 		
 	if g.room and g.room == room:
 		encounter_count += 1
+
+#region Stage
+
+## If set, Entity will be destroyed through a die_stage when next possible
+var die_queued:bool = false
+
+## Basically a layer over get_stages that only calls get_stages under certain conditions
+func get_stages_with_check() -> Array[Stage]:
+	if room and room != g.party.current_room:
+		return []
+	
+	if die_queued:
+		var die_stage:DieStage = Stage.ms("die", {"target":self})
+		return [die_stage]
+		
+	if has_health and is_zero_approx(health):
+		return []
+		
+	var stages:Array[Stage] = get_stages()
+	if just_encountered:
+		just_encountered = false
+	return stages
+	
+## Get all the Stages this Entity wants to perform given the context
+func get_stages() -> Array[Stage]:
+	if room and room == g.party.current_room:
+		if not first_encountered:
+			set_deferred("first_encountered", true)
+	
+	var stages:Array[Stage] = []
+	
+	return stages
+	
+## Called via Room 
+## Override as required
+func update_stages():
+	pass
+	
+#endregion

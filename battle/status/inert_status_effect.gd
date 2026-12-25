@@ -1,3 +1,0 @@
-extends WearyStatusEffect
-
-class_name InertStatusEffect

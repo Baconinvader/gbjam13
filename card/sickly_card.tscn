@@ -1,9 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://c0tf8q0s2wu64"]
-
-[ext_resource type="PackedScene" uid="uid://c4p01fbs67f8a" path="res://card/base/status_effect_card.tscn" id="1_uahud"]
-
-[node name="SicklyCard" instance=ExtResource("1_uahud")]
-status_effect_name = "sickly"
-card_name = "Sickly Card"
-description = "Gives \"Sickly\" Effect"
-buy_cost = 4

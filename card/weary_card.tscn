@@ -1,9 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://dwu3c23o0rs2n"]
-
-[ext_resource type="PackedScene" uid="uid://c4p01fbs67f8a" path="res://card/base/status_effect_card.tscn" id="1_lm75u"]
-
-[node name="WearyCard" instance=ExtResource("1_lm75u")]
-status_effect_name = "weary"
-card_name = "Weary Card"
-base_use_cost = 2
-buy_cost = 4

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://duxyandeiixao"]
+
+[ext_resource type="PackedScene" uid="uid://dilolq0ew6bpb" path="res://order/order.tscn" id="1_vd50f"]
+[ext_resource type="Script" uid="uid://dlakmnwli5puv" path="res://order/orders/enter_room_order.gd" id="2_vd50f"]
+
+[node name="EnterRoomOrder" instance=ExtResource("1_vd50f")]
+script = ExtResource("2_vd50f")
+order_name = "Enter Order"
+base_preferred_view_slot = 4
+
+[connection signal="executed" from="." to="." method="_on_executed"]

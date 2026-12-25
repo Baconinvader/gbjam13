@@ -3,12 +3,11 @@ extends Entity
 class_name Pickup
 
 enum PickupCategory {
-	CARD = 1,
 	ITEM = 2,
 	MONEY = 3
 }
 
-@export var category:PickupCategory = PickupCategory.CARD
+@export var category:PickupCategory = PickupCategory.ITEM
 
 ## If set, actual pickup created via this
 @export var pickup_name:String = ""
@@ -23,8 +22,6 @@ func _set_static_sprite_override(val:Texture2D):
 
 ## Actual thing that will be given to the player
 var pickup:Node = null
-var pickup_card:Card:
-	get:return pickup as Card
 var pickup_item:Item:
 	get:return pickup as Item
 var pickup_amount:int:
@@ -41,8 +38,6 @@ func _ready() -> void:
 func create_pickup_from_name() -> Node:
 	var pickup_node:Node = null
 	match category:
-		PickupCategory.CARD:
-			pickup_node = Card.create_from_name(pickup_name)
 		PickupCategory.ITEM:
 			pickup_node = Item.from_data(pickup_name, 1)
 		PickupCategory.MONEY:
@@ -57,8 +52,6 @@ func get_pickup_texture() -> Texture2D:
 		return null
 	
 	match category:
-		PickupCategory.CARD:
-			return pickup_card.icon
 		PickupCategory.ITEM:
 			return pickup_item.tex
 		PickupCategory.MONEY:
@@ -70,9 +63,6 @@ func check_can_interact() -> bool:
 	if not pickup and category != PickupCategory.MONEY: return false
 	
 	match category:
-		PickupCategory.CARD:
-			if not pickup_card.can_add_to_deck(g.player.total_deck):
-				return false
 		PickupCategory.ITEM:
 			if not g.player.inventory.can_add_item(pickup_item):
 				return false
@@ -84,9 +74,6 @@ func interact():
 	super()
 	
 	match category:
-		PickupCategory.CARD:
-			Dlg.give_card(pickup_card)
-			Sound.play("pickup_alt")
 		PickupCategory.ITEM:
 			Dlg.give_item(pickup_item)
 			Sound.play("pickup")

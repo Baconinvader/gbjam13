@@ -1,8 +1,0 @@
-[gd_scene load_steps=3 format=3 uid="uid://crm77344h352y"]
-
-[ext_resource type="PackedScene" uid="uid://twh6tlpwmdbr" path="res://battle/phase/turn_phase.tscn" id="1_1lmb6"]
-[ext_resource type="Script" uid="uid://b3fj6fj3sbrny" path="res://battle/phase/player_choose_action_phase.gd" id="2_1lmb6"]
-
-[node name="PlayerChooseActionPhase" instance=ExtResource("1_1lmb6")]
-script = ExtResource("2_1lmb6")
-base_started_text = "A - Draw Cards\\nB - Recover LUCK\\nSELECT - Attempt Escape"

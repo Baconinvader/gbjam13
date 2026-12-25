@@ -24,12 +24,14 @@ var combatant:Combatant:set=_set_combatant
 func _set_combatant(val:Combatant):
 	combatant = val
 	if combatant:
-		if combatant is EnemyCombatant:
-			win_experience = combatant.win_experience + randf_range(0, combatant.win_experience_variance)
-			win_money = combatant.win_money + randf_range(0, combatant.win_money_variance)
+		pass
+		#TODO implement proper
+		#if combatant is EnemyCombatant:
+		#	win_experience = combatant.win_experience + randf_range(0, combatant.win_experience_variance)
+		#	win_money = combatant.win_money + randf_range(0, combatant.win_money_variance)
 			
-		else:
-			Err.warn("Unexpected non-enemy Combatant %s for Enemy %s" % [combatant, self])
+		#else:
+		#	Err.warn("Unexpected non-enemy Combatant %s for Enemy %s" % [combatant, self])
 	
 ## Money gained on winning
 var win_money:float

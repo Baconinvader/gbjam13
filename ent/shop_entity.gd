@@ -5,7 +5,7 @@ class_name ShopEntity
 ## Used to set up the ShopEntity Deck
 @export var cards_names_to_sell:Dictionary[String,int] = {}
 
-@onready var deck:Deck = %deck
+#@onready var deck:Deck = %deck
 
 
 @export var do_restore:bool = true
@@ -33,7 +33,7 @@ func interact():
 		
 	if not restored:
 		var shop_screen:ShopScreen = Screen.create_from_name("shop_screen")
-		shop_screen.deck = %deck
+		#shop_screen.deck = %deck
 		shop_screen.start()
 		
 		

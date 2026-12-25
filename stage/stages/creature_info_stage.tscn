@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://dpoaukc2amwjw"]
+
+[ext_resource type="PackedScene" uid="uid://b0si7bt6nilnq" path="res://stage/stage.tscn" id="1_62ej7"]
+[ext_resource type="Script" uid="uid://3k7prc5ppxwv" path="res://stage/stages/creature_info_stage.gd" id="2_62ej7"]
+
+[node name="CreatureInfoStage" instance=ExtResource("1_62ej7")]
+script = ExtResource("2_62ej7")
+priority = 5.0
+substage_names = Array[String](["ss1", "ss2", "ss3", "ss4", "ss5"])
+finish_on_no_substage_name = true
+finish_on_no_text = true

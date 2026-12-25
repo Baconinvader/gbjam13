@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3 uid="uid://dhg4tmwxtr6pm"]
+
+[ext_resource type="PackedScene" uid="uid://cxclpc0hniqd3" path="res://ui/item/inventory_item_view.tscn" id="1_1xmt5"]
+[ext_resource type="Script" uid="uid://cr6gixsmkxvo" path="res://ui/item/detailed_inventory_item_view.gd" id="2_7lrr3"]
+
+[node name="DetailedInventoryItemView" instance=ExtResource("1_1xmt5")]
+offset_bottom = 160.0
+script = ExtResource("2_7lrr3")
+
+[node name="details" type="Control" parent="." index="6"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_top = 48.0
+offset_right = 640.0
+offset_bottom = 176.0
+
+[node name="description" type="Label" parent="details" index="0"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 352.0
+offset_right = 672.0
+offset_bottom = 96.0
+text = "[NO DESCRIPTION NO DESCRTION"
+autowrap_mode = 2
+
+[node name="use_info" type="Label" parent="details" index="1"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 40.0
+offset_right = 352.0
+offset_bottom = 60.0
+text = "TYPE: [NOTYPE]
+CAN USE IN WORLD"
+autowrap_mode = 2
+
+[node name="ammunition_info" type="Label" parent="details" index="2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 68.0
+offset_right = 218.0
+offset_bottom = 91.0
+text = "[NOTYPE] xx/xx"
+
+[connection signal="item_inventory_only_changed" from="." to="." method="_on_item_inventory_only_changed"]

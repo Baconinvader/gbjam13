@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://d03u6tn5eui2x"]
+
+[ext_resource type="Script" uid="uid://cyau2yxo31aa6" path="res://ui/detail/entity_view.gd" id="1_dhqoa"]
+[ext_resource type="Texture2D" uid="uid://bjou8hbe3x044" path="res://res/gfx/ui/nine_patch_background.tres" id="2_sx048"]
+
+[node name="EntityView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dhqoa")
+
+[node name="tex" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="footer" type="NinePatchRect" parent="."]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.007
+anchor_bottom = 1.0
+offset_top = -160.0
+offset_right = -8.40015
+texture = ExtResource("2_sx048")
+patch_margin_left = 1
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
+
+[node name="entity_name" type="Label" parent="footer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -152.0
+offset_right = 128.0
+offset_bottom = -129.0
+grow_vertical = 0
+text = "[NOENT]"

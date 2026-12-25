@@ -1,7 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://kehfp0h2pvqk"]
-
-[ext_resource type="PackedScene" uid="uid://cxgowlp43bgo1" path="res://card/card.tscn" id="1_gu7b2"]
-
-[node name="Card" instance=ExtResource("1_gu7b2")]
-card_name = "Test Card 1"
-description = "desc1"

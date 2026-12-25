@@ -1,0 +1,96 @@
+[gd_scene load_steps=2 format=3 uid="uid://cbsksgw8445tg"]
+
+[ext_resource type="Script" uid="uid://4fvydun4d5u5" path="res://ui/detail/room_view.gd" id="1_tqqow"]
+
+[node name="RoomView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tqqow")
+
+[node name="scenary" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="fg" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="entity_views" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="room_name" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 2
+text = "[NOROOMNAME]"
+
+[node name="details" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.17
+anchor_bottom = 0.17
+offset_top = -8.0
+offset_right = 1200.0
+offset_bottom = 664.0
+text = "[NODETAILS]"
+
+[node name="stage_info" type="Label" parent="details"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = -88.0
+offset_right = 160.0
+offset_bottom = -65.0
+text = "[NOSTAGE]"
+
+[node name="small_entity_views_list_base" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 0.84
+offset_left = -144.0
+offset_right = 48.0
+offset_bottom = 224.0
+grow_horizontal = 0
+scale = Vector2(0.75, 0.75)
+horizontal_scroll_mode = 0
+
+[node name="small_entity_views_list" type="VBoxContainer" parent="small_entity_views_list_base"]
+unique_name_in_owner = true
+layout_mode = 2

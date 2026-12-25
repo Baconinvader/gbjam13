@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c2xmgcgq4hhu0"]
+
+[ext_resource type="Script" uid="uid://b3yoytjqrwhfq" path="res://battle/battle_handler.gd" id="1_nlbaq"]
+
+[node name="BattleHandler" type="Node" unique_id=2125266389]
+script = ExtResource("1_nlbaq")

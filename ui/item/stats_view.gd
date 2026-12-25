@@ -1,0 +1,74 @@
+extends Control
+
+class_name StatsView
+
+## Can either be an Item or a Creature
+@export var obj:Node:set=_set_obj
+func _set_obj(val:Node):
+	obj = val
+	update_info()
+	
+@export var defense_types_to_show:Array[g.DamageType] = [
+	g.DamageType.BLUNT,
+	g.DamageType.SHARP,
+	g.DamageType.ENERGY,
+	g.DamageType.FIRE,
+	g.DamageType.COLD
+]
+
+const DEFENSE_TYPE_ICONS:Dictionary[g.DamageType, Texture2D] = {
+	g.DamageType.BLUNT:preload("res://res/gfx/ui/icons/defense_icon_blunt.tres"),
+	g.DamageType.SHARP:preload("res://res/gfx/ui/icons/defense_icon_sharp.tres"),
+	g.DamageType.ENERGY:preload("res://res/gfx/ui/icons/defense_icon_energy.tres"),
+	g.DamageType.FIRE:preload("res://res/gfx/ui/icons/defense_icon_fire.tres"),
+	g.DamageType.COLD:preload("res://res/gfx/ui/icons/defense_icon_cold.tres")
+}
+
+var item:Item:
+	get: return obj as Item
+var creature:Creature:
+	get: return obj as Creature
+	
+	
+func update_info():
+	if not obj:
+		%stats_list.clear()
+		return
+		
+	%stats_list.clear()
+	
+	# Show damage
+	if creature:
+		var val_str:String
+		var icon:Texture2D = preload("res://res/gfx/ui/icons/damage_icon.tres")
+		if creature is PartyMember:
+			var dmg1:float = 0.0
+			var dmg2:float = 0.0
+			if creature.weapon_primary: dmg1 = creature.get_base_damage_for_weapon(creature.weapon_primary, null)
+			if creature.weapon_secondary: dmg2 = creature.get_base_damage_for_weapon(creature.weapon_secondary, null)
+			val_str = "DMG: %s / %s" % [dmg1, dmg2]
+		else:
+			val_str = "DMG: %s" % creature.base_damage
+			
+		%stats_list.add_item(val_str, icon, false)
+	
+	# Show defense
+	if (item is ArmourItem) or creature:
+		for type:g.DamageType in defense_types_to_show:
+			var icon:Texture2D = DEFENSE_TYPE_ICONS[type]
+			var type_name:String = g.DamageType.find_key(type).to_lower()
+			
+			var val:float = 0.0
+			if item:
+				var armour := item as ArmourItem
+				val = armour.get_defense(type)
+				
+			elif creature:
+				val = -creature.calculate_defense_from_damage(0.0, type)
+				
+			var val_str:String = "DEF [%s]: %s" % [type_name, val]
+				
+			%stats_list.add_item(val_str, icon, false)
+		
+		
+	

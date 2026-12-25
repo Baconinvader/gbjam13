@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://bt134ge71sufg"]
+
+[ext_resource type="PackedScene" uid="uid://c6bhs8js4sn8u" path="res://stage/stages/attack_stage.tscn" id="1_fewyr"]
+[ext_resource type="Script" uid="uid://cymus8m26gbj3" path="res://stage/stages/ranged_attack_stage.gd" id="2_q16vo"]
+
+[node name="RangedAttackStage" instance=ExtResource("1_fewyr")]
+script = ExtResource("2_q16vo")

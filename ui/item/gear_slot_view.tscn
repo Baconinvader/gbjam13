@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvvibxf4i837a"]
+
+[ext_resource type="Script" uid="uid://jwo3y4c4quag" path="res://ui/item/gear_slot_view.gd" id="1_s0tcr"]
+[ext_resource type="Texture2D" uid="uid://b2d7kgwycp82g" path="res://res/gfx/ui/party/gear_slot_bg.tres" id="2_wxcy0"]
+
+[node name="GearSlotView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s0tcr")
+
+[node name="bg" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_wxcy0")
+
+[node name="icon" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="item_name" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -24.0
+offset_top = 40.0
+offset_right = 64.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 8
+text = "[NG]"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="select_button" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="pressed" from="select_button" to="." method="_on_select_button_pressed"]

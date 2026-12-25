@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cchkfqgc47jwg"]
+
+[ext_resource type="PackedScene" uid="uid://b0si7bt6nilnq" path="res://stage/stage.tscn" id="1_ir14f"]
+[ext_resource type="Script" uid="uid://bnx3451whfbau" path="res://stage/stages/use_item_stage.gd" id="2_ir14f"]
+
+[node name="UseItemStage" instance=ExtResource("1_ir14f")]
+script = ExtResource("2_ir14f")
+finish_on_substage = 3
+
+[connection signal="finished" from="." to="." method="_on_finished"]
+[connection signal="progressed" from="." to="." method="_on_progressed"]

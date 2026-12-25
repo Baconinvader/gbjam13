@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bfrvwj47q3blh"]
+
+[ext_resource type="PackedScene" uid="uid://b0si7bt6nilnq" path="res://stage/stage.tscn" id="1_rahg5"]
+[ext_resource type="Script" uid="uid://cmrjousfovdfw" path="res://stage/stages/dialogue_stage.gd" id="2_tmhbu"]
+
+[node name="DialogueStage" instance=ExtResource("1_rahg5")]
+script = ExtResource("2_tmhbu")
+text = ""
+dlg_name = ""
+res = null
+finish_on_substage = 2
+use_dialogue_res = true
+
+[connection signal="progressed" from="." to="." method="_on_progressed"]
+[connection signal="started" from="." to="." method="_on_started"]
+[connection signal="started_early" from="." to="." method="_on_started_early"]

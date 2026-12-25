@@ -1,8 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://btpskuukyi8p2"]
+[gd_scene load_steps=3 format=3 uid="uid://b6dbc81bhcnpj"]
 
-[ext_resource type="PackedScene" uid="uid://1laa3a1bfnja" path="res://item/item.tscn" id="1_hcwju"]
-[ext_resource type="Texture2D" uid="uid://ni7xcc0ys23t" path="res://res/gfx/items/key_orange.tres" id="2_e1qyw"]
+[ext_resource type="PackedScene" uid="uid://1laa3a1bfnja" path="res://item/item.tscn" id="1_e1qyw"]
+[ext_resource type="Script" uid="uid://b8cbwp76gltnh" path="res://item/key_item.gd" id="2_e1qyw"]
 
-[node name="KeyItem" instance=ExtResource("1_hcwju")]
-item_name = "Key"
-tex = ExtResource("2_e1qyw")
+[node name="KeyItem" instance=ExtResource("1_e1qyw")]
+script = ExtResource("2_e1qyw")

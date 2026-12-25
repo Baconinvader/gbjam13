@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://xl3yegdnsknc"]
+
+[ext_resource type="Script" uid="uid://b5pngd6knsbvt" path="res://ent/loot_handler_component.gd" id="1_jp6er"]
+
+[node name="LootHandlerComponent" type="Node"]
+script = ExtResource("1_jp6er")
+min_items = 0
+max_items = 0

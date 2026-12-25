@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://ct34kw4edsqu3"]
+
+[ext_resource type="PackedScene" uid="uid://7lbr6ry84h0r" path="res://order/orders/exit_room_order.tscn" id="1_17cne"]
+[ext_resource type="Script" uid="uid://dl3hdfe0fgjss" path="res://order/orders/interact_order.gd" id="2_17cne"]
+
+[node name="InteractOrder" instance=ExtResource("1_17cne")]
+script = ExtResource("2_17cne")
+order_name = ""

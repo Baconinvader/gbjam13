@@ -1,0 +1,143 @@
+[gd_scene load_steps=4 format=3 uid="uid://ypfljgis6cog"]
+
+[ext_resource type="PackedScene" uid="uid://cvvibxf4i837a" path="res://ui/item/gear_slot_view.tscn" id="1_8hbhm"]
+[ext_resource type="Script" uid="uid://c2jgqbehp046q" path="res://ui/item/detail_gear_slot_view.gd" id="2_i33qt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i33qt"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[node name="DetailGearSlotView" instance=ExtResource("1_8hbhm")]
+custom_minimum_size = Vector2(320, 128)
+anchors_preset = -1
+anchor_right = 0.32
+anchor_bottom = 0.24
+offset_right = -3.05176e-05
+offset_bottom = -1.52588e-05
+grow_horizontal = 1
+grow_vertical = 1
+script = ExtResource("2_i33qt")
+
+[node name="bg_panel" type="Panel" parent="." index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_i33qt")
+
+[node name="bg" parent="." index="1"]
+offset_right = 64.0
+offset_bottom = 64.0
+
+[node name="icon" parent="." index="2"]
+offset_right = 64.0
+offset_bottom = 64.0
+
+[node name="gear_type" type="Label" parent="." index="3"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 64.0
+offset_right = 192.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 10
+text = "[NO TYPE]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="item_name" parent="." index="4"]
+offset_left = 64.0
+offset_top = 24.0
+offset_right = 192.0
+offset_bottom = 64.0
+text = "[NO ITEM NAME]"
+
+[node name="select_button" parent="." index="5"]
+offset_right = 64.0
+offset_bottom = 64.0
+
+[node name="clear_button" type="Button" parent="." index="6"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 72.0
+offset_right = 95.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 8
+text = "Clear
+Slot"
+
+[node name="use_button" type="Button" parent="." index="7"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 128.0
+offset_top = 72.0
+offset_right = 223.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 8
+text = "Use"
+text_overrun_behavior = 1
+
+[node name="description" type="Label" parent="." index="8"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_bottom = 64.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 9
+text = "[NODESC NODESC]"
+autowrap_mode = 2
+
+[node name="details" type="Control" parent="." index="9"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+offset_bottom = 1.52588e-05
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ammunition_info" type="Label" parent="details" index="0"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_right = 264.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 12
+text = "[NOTYPE] xx/xx"
+autowrap_mode = 2
+
+[node name="temperature_info" type="Label" parent="details" index="1"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.05176e-05
+offset_right = 264.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 12
+text = "Temp: XX.X°C"
+autowrap_mode = 2
+
+[node name="time_info" type="Label" parent="details" index="2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 24.0
+offset_right = 264.0
+offset_bottom = 47.0
+theme_override_font_sizes/font_size = 12
+text = "Turns: XX/XX"
+autowrap_mode = 2
+
+[connection signal="pressed" from="clear_button" to="." method="_on_clear_button_pressed"]
+[connection signal="pressed" from="use_button" to="." method="_on_use_button_pressed"]

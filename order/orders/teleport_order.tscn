@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://cwimnppcie7nw"]
+
+[ext_resource type="PackedScene" uid="uid://dilolq0ew6bpb" path="res://order/order.tscn" id="1_62yg0"]
+[ext_resource type="Script" uid="uid://crrmewqkkdhxf" path="res://order/orders/teleport_order.gd" id="2_62yg0"]
+
+[node name="TeleportOrder" instance=ExtResource("1_62yg0")]
+script = ExtResource("2_62yg0")
+
+[connection signal="executed" from="." to="." method="_on_executed"]

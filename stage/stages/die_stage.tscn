@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://c62p2tnvrn6y1"]
+
+[ext_resource type="PackedScene" uid="uid://b0si7bt6nilnq" path="res://stage/stage.tscn" id="1_xg823"]
+[ext_resource type="Script" uid="uid://d00wxem41qsjn" path="res://stage/stages/die_stage.gd" id="2_xg823"]
+
+[node name="DieStage" instance=ExtResource("1_xg823")]
+script = ExtResource("2_xg823")
+finish_on_substage = 2
+
+[connection signal="progressed" from="." to="." method="_on_progressed"]

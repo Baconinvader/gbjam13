@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://b2tjsehnwokld"]
-
-[ext_resource type="PackedScene" uid="uid://dwjjnwif5grwh" path="res://battle/combatant/enemy_combatant.tscn" id="1_8lnr7"]
-
-[node name="EnemyGhostCombatant" instance=ExtResource("1_8lnr7")]
-combatant_name = "Ghost"

@@ -2,4 +2,24 @@ Drillbot:
 	PTD
 	InteractTrigger
 	Tile Functions
-	
+	A-Star
+
+Move stage stuff from TF Entity to separate
+-get_stages
+-region Stages
+
+Update Combatant and make combat agnostic
+-and connect with stage manager
+
+merge defense and base_defence
+
+figure out and ensure update_stages() installed
+
+ChoicesStage and choices in general
+
+remove deck card view stuff
+remove luck
+
+ _on_text_box_dialogue_started/finished replace battle check with stage checj
+
+cdat["deck"]

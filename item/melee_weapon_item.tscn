@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bvdlqamyr6a6v"]
+
+[ext_resource type="PackedScene" uid="uid://cuf3p13v07en4" path="res://item/weapon_item.tscn" id="1_sv1ki"]
+[ext_resource type="Script" uid="uid://tn0orgbnl55h" path="res://item/melee_weapon_item.gd" id="2_nw5tl"]
+
+[node name="MeleeWeaponItem" instance=ExtResource("1_sv1ki")]
+script = ExtResource("2_nw5tl")
+effect_frames_name = "melee_damage_effect"
+use_sound_name = "item_use_melee"

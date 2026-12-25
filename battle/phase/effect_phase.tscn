@@ -1,9 +1,0 @@
-[gd_scene load_steps=3 format=3 uid="uid://c1yld7liyhpsl"]
-
-[ext_resource type="PackedScene" uid="uid://twh6tlpwmdbr" path="res://battle/phase/turn_phase.tscn" id="1_qij80"]
-[ext_resource type="Script" uid="uid://tnq6hxo2fh81" path="res://battle/phase/effect_phase.gd" id="2_qij80"]
-
-[node name="EffectPhase" instance=ExtResource("1_qij80")]
-script = ExtResource("2_qij80")
-
-[connection signal="ended" from="." to="." method="_on_ended"]

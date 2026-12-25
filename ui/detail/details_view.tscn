@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://w0vx26melsv5"]
+
+[ext_resource type="Script" uid="uid://ch8s3u0cv7w6p" path="res://ui/detail/details_view.gd" id="1_c1cjf"]
+[ext_resource type="PackedScene" uid="uid://cbsksgw8445tg" path="res://ui/detail/room_view.tscn" id="1_qissr"]
+[ext_resource type="Texture2D" uid="uid://c74vvslrdoi3v" path="res://res/gfx/detail_bg.png" id="2_vui6r"]
+[ext_resource type="PackedScene" uid="uid://do5282dvg7jlt" path="res://ui/world/world_view.tscn" id="4_7ke0i"]
+
+[node name="DetailsView" type="Control"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -544.0
+offset_bottom = -344.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c1cjf")
+
+[node name="bg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_vui6r")
+
+[node name="world_view" parent="." instance=ExtResource("4_7ke0i")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_bottom = -56.0
+viewport_size = Vector2(576, 505)
+
+[node name="room_view" parent="." instance=ExtResource("1_qissr")]
+unique_name_in_owner = true
+layout_mode = 1

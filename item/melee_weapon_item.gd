@@ -1,0 +1,3 @@
+extends WeaponItem
+
+class_name MeleeWeaponItem

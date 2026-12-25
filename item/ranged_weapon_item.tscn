@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dlhiko370h42l"]
+
+[ext_resource type="PackedScene" uid="uid://cuf3p13v07en4" path="res://item/weapon_item.tscn" id="1_utrn6"]
+[ext_resource type="Script" uid="uid://hp1hgin3o381" path="res://item/ranged_weapon_item.gd" id="2_1ns3f"]
+
+[node name="RangedWeaponItem" instance=ExtResource("1_utrn6")]
+script = ExtResource("2_1ns3f")
+ammo_type = 1
+max_ammunition = 10
+ammunition = -1
+max_shots_per_use = 1
+effect_frames_name = "ranged_damage_effect"
+use_sound_name = "item_use_ranged"

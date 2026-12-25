@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dcrhdydm456pg"]
+
+[ext_resource type="PackedScene" uid="uid://b0si7bt6nilnq" path="res://stage/stage.tscn" id="1_ph8s7"]
+[ext_resource type="Script" uid="uid://wscaj4nng2l" path="res://stage/stages/ammo_restore_stage.gd" id="2_ph8s7"]
+
+[node name="AmmoRestoreStage" instance=ExtResource("1_ph8s7")]
+script = ExtResource("2_ph8s7")
+
+[connection signal="progressed" from="." to="." method="_on_progressed"]

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3wj656206s6a"]
+
+[ext_resource type="PackedScene" uid="uid://dilolq0ew6bpb" path="res://order/order.tscn" id="1_ekc37"]
+[ext_resource type="Script" uid="uid://ctdisbyjc2n2h" path="res://order/orders/move_room_order.gd" id="2_ekc37"]
+
+[node name="MoveRoomOrder" instance=ExtResource("1_ekc37")]
+script = ExtResource("2_ekc37")
+
+[connection signal="executed" from="." to="." method="_on_executed"]

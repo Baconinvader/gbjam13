@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://dowocc1eou3n8"]
+
+[ext_resource type="PackedScene" uid="uid://b0si7bt6nilnq" path="res://stage/stage.tscn" id="1_unkj0"]
+[ext_resource type="Script" uid="uid://c2r8upmyttra8" path="res://stage/stages/search_stage.gd" id="2_unkj0"]
+
+[node name="SearchStage" instance=ExtResource("1_unkj0")]
+script = ExtResource("2_unkj0")
+priority = -5.0
+finish_on_substage = 3
+
+[connection signal="finished" from="." to="." method="_on_finished"]
+[connection signal="progressed" from="." to="." method="_on_progressed"]

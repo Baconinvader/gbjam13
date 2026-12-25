@@ -88,19 +88,6 @@ func talk_to_cat(convo_name:String):
 	queue_text(load("res://dlg/dlg_cat_%s.dialogue" % convo_name))
 signal cat_convo_ended(convo_name:String)
 	
-## Gives the player the specified Card and tells them
-func give_card(card:Card) -> String:
-	var current_named_cards:Array = g.player.total_deck.cards_dict.get(card.suit_card_name, [])
-	var old_card_count:int = current_named_cards.size()
-	var card_inc_text:String = "( %d -> %d )" % [old_card_count, old_card_count+1] 
-	
-	var text:String = "Got %s. %s" % [card.suit_card_name, card_inc_text]
-	
-	queue_text(text)
-	g.player.total_deck.try_add_card(card)
-	if not g.gs_flag("got_card"): Dlg.queue_text(load("res://dlg/dlg_get_card.dialogue"))
-	return text
-	
 ## Givers the player the specified Item and tells them
 func give_item(item:Item) -> String:
 	var old_item_count:int = g.player.inventory.amount_from_name(item.item_name)
@@ -124,30 +111,30 @@ func give_money(amount:float) -> String:
 	return text
 	
 ## Give the Player a certain amount of exp and level them up if required
-func give_exp(amount:float) -> String:
-	var text:String = "Got %d experience." % amount
-	g.player_combatant.change_experience(amount)
-	var new_levels:Array[PlayerLevel] = []
+#func give_exp(amount:float) -> String:
+#	var text:String = "Got %d experience." % amount
+#	g.player_combatant.change_experience(amount)
+#	var new_levels:Array[PlayerLevel] = []
 
-	while g.player_combatant.next_level and g.player_combatant.experience > g.player_combatant.next_level.exp_to_get:
-		g.player_combatant.next_level.apply()
-		text += "\n%s" % get_level_up_text(g.player_combatant.level)
+#	while g.player_combatant.next_level and g.player_combatant.experience > g.player_combatant.next_level.exp_to_get:
+#		g.player_combatant.next_level.apply()
+#		text += "\n%s" % get_level_up_text(g.player_combatant.level)
 			
-	if g.player_combatant.next_level:
-		var remaining:float = g.player_combatant.next_level.exp_to_get - g.player_combatant.experience
-		text += "\n%d to next level." % remaining
+#	if g.player_combatant.next_level:
+#		var remaining:float = g.player_combatant.next_level.exp_to_get - g.player_combatant.experience
+#		text += "\n%d to next level." % remaining
 			
-	queue_text(text)
-	return text
+#	queue_text(text)
+#	return text
 			
-func get_level_up_text(level:PlayerLevel) -> String:
-	var text:String = "Progressed to level %d." % [level.level]
-	var details = "HP:%d(%+d)\\nLUCK:%d(%+d)\\MAX CARDS:%d(%+d)" % [
-		g.player_combatant.max_health, level.max_health_inc,
-		g.player_combatant.max_luck, level.max_luck_inc,
-		g.player.deck.max_cards, level.max_deck_size_inc]
-	text += "\n%s" % details
-	return text
+#func get_level_up_text(level:PlayerLevel) -> String:
+#	var text:String = "Progressed to level %d." % [level.level]
+#	var details = "HP:%d(%+d)\\nLUCK:%d(%+d)\\MAX CARDS:%d(%+d)" % [
+#		g.player_combatant.max_health, level.max_health_inc,
+#		g.player_combatant.max_luck, level.max_luck_inc,
+#		g.player.deck.max_cards, level.max_deck_size_inc]
+#	text += "\n%s" % details
+#	return text
 			
 ## Restore all Player health
 func restore_health() -> String:

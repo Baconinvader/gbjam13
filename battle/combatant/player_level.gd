@@ -8,9 +8,6 @@ class_name PlayerLevel
 ## Amount to increase max_health by
 @export_range(0, 10, 1.0) var max_health_inc:int = 1
 
-## Amount to increase max_luck by
-@export_range(0, 10, 1.0) var max_luck_inc:int = 1
-
 ## Amount to increase deck size by
 @export_range(0, 20, 1.0) var max_deck_size_inc:int = 1
 
@@ -25,15 +22,11 @@ func apply():
 	g.player_combatant.max_health += max_health_inc
 	g.player_combatant.health = g.player_combatant.max_health
 	
-	g.player_combatant.max_luck += max_luck_inc
-	g.player.deck.max_cards += max_deck_size_inc
-	
+
 ## Make this the new level by summing up from all previous levels
 func set_as_current():
 	g.player_combatant.max_health = 0
-	g.player_combatant.max_luck = 0
-	g.player.deck.max_cards = 0
-	
+
 	for i in level:
 		if i == 0:
 			continue

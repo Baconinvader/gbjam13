@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5sk5wwip0kyg"]
+
+[ext_resource type="Script" uid="uid://c2vteq02p0unc" path="res://party/party.gd" id="1_2ytld"]
+[ext_resource type="PackedScene" uid="uid://d3rot7o0vpmxb" path="res://item/inventory.tscn" id="2_uwc6s"]
+
+[node name="Party" type="Node"]
+script = ExtResource("1_2ytld")
+
+[node name="members" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="inventory" parent="." instance=ExtResource("2_uwc6s")]
+unique_name_in_owner = true

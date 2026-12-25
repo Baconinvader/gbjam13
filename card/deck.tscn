@@ -1,9 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://bn1dlgqdt0vqn"]
-
-[ext_resource type="Script" uid="uid://biiru8576xolu" path="res://card/deck.gd" id="1_3dyb0"]
-
-[node name="Deck" type="Node"]
-script = ExtResource("1_3dyb0")
-
-[node name="card_nodes" type="Node" parent="."]
-unique_name_in_owner = true

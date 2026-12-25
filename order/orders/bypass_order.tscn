@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://mk28qqodp1a2"]
+
+[ext_resource type="PackedScene" uid="uid://dilolq0ew6bpb" path="res://order/order.tscn" id="1_bfmi7"]
+[ext_resource type="Script" uid="uid://cw88ycruna83l" path="res://order/orders/bypass_order.gd" id="2_bfmi7"]
+
+[node name="BypassOrder" instance=ExtResource("1_bfmi7")]
+script = ExtResource("2_bfmi7")
+base_preferred_view_slot = 4
+alt_preferred_view_slots = Array[int]([7, 6, 8])
+
+[connection signal="executed" from="." to="." method="_on_executed"]

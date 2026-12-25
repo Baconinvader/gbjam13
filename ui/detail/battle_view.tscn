@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cgplbuj1m88fj"]
+
+[ext_resource type="PackedScene" uid="uid://cbsksgw8445tg" path="res://ui/detail/room_view.tscn" id="1_1dmas"]
+[ext_resource type="Script" uid="uid://dkaovbawuf48c" path="res://ui/detail/battle_view.gd" id="2_gjqxx"]
+
+[node name="BattleView" unique_id=1816998221 instance=ExtResource("1_1dmas")]
+script = ExtResource("2_gjqxx")
+
+[node name="combatant_views_list_base" type="ScrollContainer" parent="." index="7" unique_id=953666755]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 0.84
+offset_left = -144.0
+offset_right = 48.0
+offset_bottom = 224.0
+grow_horizontal = 0
+scale = Vector2(0.75, 0.75)
+horizontal_scroll_mode = 0
+
+[node name="combatant_views_list" type="VBoxContainer" parent="combatant_views_list_base" index="0" unique_id=508950265]
+unique_name_in_owner = true
+layout_mode = 2

@@ -188,11 +188,11 @@ signal level_reset(old_level:Level)
 ### MANAGERS
 
 
-var battle_manager:BattleManager = null
-var battle_screen:BattleScreen:get=_get_battle_screen
-func _get_battle_screen() -> BattleScreen:
-	return g.current_screen as BattleScreen if  is_instance_valid(g.current_screen) else null
-var time_since_last_battle:float = 0.0
+#var battle_manager:BattleManager = null
+#var battle_screen:BattleScreen:get=_get_battle_screen
+#func _get_battle_screen() -> BattleScreen:
+#	return g.current_screen as BattleScreen if  is_instance_valid(g.current_screen) else null
+#var time_since_last_battle:float = 0.0
 
 #region Sound
 ## Emitted whenever any of the volume variables are changed
@@ -251,6 +251,16 @@ enum NameType {
 	ORDER,
 	ITEM,
 	ENEMY
+}
+
+## For damage calculations
+enum DamageType {
+	MISC,
+	BLUNT,
+	SHARP,
+	ENERGY,
+	FIRE,
+	COLD
 }
 
 

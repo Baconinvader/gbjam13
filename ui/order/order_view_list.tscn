@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxrtdjq741ggr"]
+
+[ext_resource type="Texture2D" uid="uid://cip5u0t1tihxy" path="res://res/gfx/order/order_list_bg.tres" id="1_0d8b8"]
+[ext_resource type="Script" uid="uid://brgau0jcda5jw" path="res://ui/order/order_view_list.gd" id="1_v83e5"]
+
+[node name="OrderViewList" type="Control"]
+custom_minimum_size = Vector2(576, 576)
+layout_mode = 3
+anchor_right = 0.48
+anchor_bottom = 0.71
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v83e5")
+
+[node name="bg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0d8b8")
+
+[node name="grid" type="GridContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3

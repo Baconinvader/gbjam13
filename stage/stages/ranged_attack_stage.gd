@@ -1,0 +1,3 @@
+extends AttackStage
+
+class_name RangedAttackStage

@@ -2,6 +2,11 @@ extends Entity
 
 class_name Creature
 
+## Base value used in calculate_damage_to, if not overridden
+@export var base_damage:float = 1.0
+## Base damage type used in calculate_damage_to, if not overriden
+@export var base_damage_type:g.DamageType = g.DamageType.SHARP
+
 ## How many tiles can be moved per second
 @export var move_speed_tiles:float = 3
 

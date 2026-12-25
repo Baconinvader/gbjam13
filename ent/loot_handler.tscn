@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d1xkkqgdflagb"]
+
+[ext_resource type="PackedScene" uid="uid://bdfrh7p5cwcqi" path="res://ent/entity.tscn" id="1_mcuh0"]
+[ext_resource type="Script" uid="uid://cje3euesjsws0" path="res://ent/loot_handler.gd" id="2_rc1to"]
+[ext_resource type="PackedScene" uid="uid://xl3yegdnsknc" path="res://ent/loot_handler_component.tscn" id="3_00puw"]
+
+[node name="LootHandler" instance=ExtResource("1_mcuh0")]
+script = ExtResource("2_rc1to")
+loot_chances = Dictionary[String, float]({})
+amounts = Dictionary[String, float]({})
+min_items = 0
+max_items = 0
+sure_items = Dictionary[String, float]({})
+rng_seed_override = -1
+search_text = ""
+entity_name = "Loot"
+tex = null
+
+[node name="loot_handler_component" parent="." index="0" instance=ExtResource("3_00puw")]
+unique_name_in_owner = true

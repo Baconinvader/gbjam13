@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dilolq0ew6bpb"]
+
+[ext_resource type="Script" uid="uid://bkcd074lnwk43" path="res://order/order.gd" id="1_8612q"]
+
+[node name="Order" type="Node"]
+script = ExtResource("1_8612q")

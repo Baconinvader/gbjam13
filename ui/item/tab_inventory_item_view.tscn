@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://df7i6e7ectudd"]
+
+[ext_resource type="PackedScene" uid="uid://cxclpc0hniqd3" path="res://ui/item/inventory_item_view.tscn" id="1_wdoaf"]
+
+[node name="TabInventoryItemView" instance=ExtResource("1_wdoaf")]
+custom_minimum_size = Vector2(672, 40)
+amount_text_offset = 64
+
+[node name="icon" parent="." index="1"]
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 36.0
+offset_bottom = 36.0
+
+[node name="amount" parent="." index="4"]
+offset_left = 312.0
+offset_top = 8.0
+offset_right = 441.0
+offset_bottom = 32.0
+
+[node name="select_button" parent="." index="6"]
+custom_minimum_size = Vector2(192, 40)
+offset_left = -224.0
+text = "View"
