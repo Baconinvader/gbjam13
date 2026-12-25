@@ -13,10 +13,7 @@ func update_player_action():
 	
 func interact():
 	super()
-	var last_convo:String = g.last_cat_convo
-	match last_convo:
-		"", "intro":
-			Dlg.talk_to_cat("intro") 
+	Dlg.talk_to_cat("intro") 
 
 func _on_cat_convo_ended(last_convo:String):
 	match last_convo:

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://df6rvks1x14c3"]
+
+[ext_resource type="Texture2D" uid="uid://dfjr7nt4ix8qw" path="res://res/gfx/ui/ui_text_box.png" id="1_1ekt6"]
+[ext_resource type="Script" uid="uid://xl3keqmn6dq" path="res://ui/patch_panel.gd" id="2_8ufsj"]
+[ext_resource type="Texture2D" uid="uid://b001bi8pkaysb" path="res://res/gfx/ui/checker_background_isolated.png" id="3_hmsxx"]
+
+[node name="PatchPanel" type="NinePatchRect" unique_id=183740354]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1ekt6")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+script = ExtResource("2_8ufsj")
+interior_tex = ExtResource("3_hmsxx")
+
+[node name="interior" type="TextureRect" parent="." unique_id=803475712]
+show_behind_parent = true
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_hmsxx")
+stretch_mode = 1

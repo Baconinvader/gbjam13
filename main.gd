@@ -19,6 +19,9 @@ var old_window_size:Vector2 = DisplayServer.window_get_size()
 func _ready():
 	g.main = self
 	
+	g.stage_manager = %stage_manager
+	g.order_manager = %order_manager
+	
 	g.terrain_info_list = []
 	g.terrain_info_dict = {}
 	
@@ -74,11 +77,7 @@ func _on_reset():
 	
 # Used to reparent the player to stop it from being freed
 func take_player():
-	print(get_node_or_null("player_temp") )
-	print(g.player.get_parent(), " ", $player_temp.is_node_ready() )
-	print($player_temp.is_node_ready())
 	if g.player.get_parent():
-		print(g.player.get_parent())
 		g.player.get_parent().remove_child(g.player)
 		$player_temp.add_child(g.player)
 		#g.player.owner = $player_temp

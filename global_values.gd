@@ -185,14 +185,20 @@ func _get_room() -> Room:
 ## Emitted whenever level set/reset
 signal level_reset(old_level:Level)
 	
-### MANAGERS
+#region Manager
 
+### MANAGERS
+var stage_manager:StageManager = null
+
+var order_manager:OrderManager = null
 
 #var battle_manager:BattleManager = null
 #var battle_screen:BattleScreen:get=_get_battle_screen
 #func _get_battle_screen() -> BattleScreen:
 #	return g.current_screen as BattleScreen if  is_instance_valid(g.current_screen) else null
 #var time_since_last_battle:float = 0.0
+
+#endregion
 
 #region Sound
 ## Emitted whenever any of the volume variables are changed
@@ -217,7 +223,7 @@ func _set_master_vol(val:float):
 		var old_val:float = master_vol
 		master_vol = val
 		vol_changed.emit("master", old_val)
-var music_vol:float = 1.0:set=_set_music_vol
+var music_vol:float = 0.1:set=_set_music_vol
 func _set_music_vol(val:float):
 	if music_vol != val:
 		var old_val:float = music_vol

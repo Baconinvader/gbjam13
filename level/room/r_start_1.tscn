@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c4xcq8a5fqeur" path="res://level/room.tscn" id="1_kjlbh"]
 [ext_resource type="PackedScene" uid="uid://ceuksiilpibcl" path="res://ent/sign_entity.tscn" id="4_iu8ob"]
+[ext_resource type="Resource" uid="uid://bb71mc36cfs5p" path="res://dlg/dlg_test.dialogue" id="4_rxca8"]
 [ext_resource type="PackedScene" uid="uid://cjota17bw3in4" path="res://ent/dialogue_trigger.tscn" id="10_7anlr"]
 [ext_resource type="PackedScene" uid="uid://utfa5pqki074" path="res://ent/creature/cat.tscn" id="11_6l5xy"]
 
@@ -18,17 +19,13 @@ tile_map_data = PackedByteArray("AAAJAAAAAAACAAYAAAAIAAAAAAABAAYAAAAJAAgAAAACAAg
 
 [node name="Cat" parent="entities" index="4" unique_id=1248063606 instance=ExtResource("11_6l5xy")]
 position = Vector2(88, 40)
+base_damage = 1.0
+base_damage_type = 2
 
 [node name="dlg1" parent="entities" index="5" unique_id=1924220036 node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("10_7anlr")]
 trigger_col_shape = NodePath("col2")
 solid = true
-interact_text = "
-Controls
-DPAD - Move\\nWASD or Arrow Keys
-A - Interact\\n\"Z\" or \",\"
-B - Back\\n\"X\" or \".\"
-Start - Menu\\n\"C\" or \"/\"
-Select - Misc\\n\"V\" or \" ' \""
+interact_dlg_resource = ExtResource("4_rxca8")
 
 [node name="col2" type="CollisionShape2D" parent="entities/dlg1" index="4" unique_id=2008729476]
 position = Vector2(80, 104)

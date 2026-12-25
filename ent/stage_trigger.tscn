@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c8xgmsupufkse"]
+
+[ext_resource type="PackedScene" uid="uid://cpg174j6tmis7" path="res://ent/trigger.tscn" id="1_018mh"]
+[ext_resource type="Script" uid="uid://cydwkxelhci4q" path="res://ent/stage_trigger.gd" id="2_018mh"]
+
+[node name="StageTrigger" unique_id=1584762175 instance=ExtResource("1_018mh")]
+script = ExtResource("2_018mh")
+debug_tile_colour = Color(0, 1, 0, 0.74902)
+trigger_type = 0

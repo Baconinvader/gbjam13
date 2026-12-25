@@ -19,7 +19,11 @@ ChoicesStage and choices in general
 
 remove deck card view stuff
 remove luck
+-and luck bar
 
  _on_text_box_dialogue_started/finished replace battle check with stage checj
+
+battle test ent fix
+
 
 cdat["deck"]
