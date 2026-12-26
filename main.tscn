@@ -41,6 +41,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="StageManager" parent="." unique_id=988622279 instance=ExtResource("5_lquwl")]
+[node name="stage_manager" parent="." unique_id=988622279 instance=ExtResource("5_lquwl")]
+unique_name_in_owner = true
 
-[node name="OrderManager" parent="." unique_id=499026826 instance=ExtResource("6_7mycd")]
+[node name="order_manager" parent="." unique_id=499026826 instance=ExtResource("6_7mycd")]
+unique_name_in_owner = true

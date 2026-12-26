@@ -2,7 +2,7 @@ extends Node
 
 class_name Item
 
-const ITEM_BASE_PATH:String = "res://item/"
+const ITEM_BASE_PATH:String = "res://item/items/"
 
 ## Item categories,
 ## keep somewhat synced with GearSlot.GearType

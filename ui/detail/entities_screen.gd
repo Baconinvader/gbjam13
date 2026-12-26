@@ -1,6 +1,6 @@
 extends Control
 
-class_name RoomView
+class_name EntitiesScreen
 
 ## Speed at which the small entity views changed it's scroll
 var small_view_scroll_speed:float = 400.0
@@ -61,7 +61,7 @@ func get_view(entity:Entity) -> EntityView:
 func add_entity(entity:Entity) -> EntityView:
 	var existing_view:EntityView = get_view(entity)
 	if existing_view:
-		Err.warn("EntityView %s already exiss for %s" % [existing_view, entity])
+		Err.warn("EntityView %s already exists for %s" % [existing_view, entity])
 		return existing_view
 		
 	var new_view:EntityView

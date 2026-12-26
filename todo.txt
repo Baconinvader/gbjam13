@@ -23,7 +23,19 @@ remove luck
 
  _on_text_box_dialogue_started/finished replace battle check with stage checj
 
-battle test ent fix
+battle:
+-battle test ent fix
+-investigate battle_handler and merge with entities_screen
+-do_battle in enemy.gd
 
+"true_boss_start":
+			var battle_screen:BattleScreen = Screen.create_from_name("battle_screen")
+			
+			var cat_combatant:Combatant = Combatant.create_from_name("true_cat_enemy_combatant")
+			
+			battle_screen.setup_combatants([cat_combatant])
+			battle_screen.start()
+			g.battle_manager.ended.connect(_on_battle_manager_true_cat_ended, CONNECT_ONE_SHOT)
+	
 
 cdat["deck"]

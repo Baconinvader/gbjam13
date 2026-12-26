@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://cbsksgw8445tg"]
+[gd_scene format=3 uid="uid://cbsksgw8445tg"]
 
-[ext_resource type="Script" uid="uid://4fvydun4d5u5" path="res://ui/detail/room_view.gd" id="1_tqqow"]
+[ext_resource type="Script" uid="uid://4fvydun4d5u5" path="res://ui/detail/entities_screen.gd" id="1_tqqow"]
 
-[node name="RoomView" type="Control"]
+[node name="EntitiesScreen" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

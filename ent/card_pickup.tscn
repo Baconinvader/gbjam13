@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://ckwvalmle5ava"]
+[gd_scene format=3 uid="uid://b5d8nebr1w8wt"]
 
 [ext_resource type="PackedScene" uid="uid://djuaxgfwg7o80" path="res://ent/pickup.tscn" id="1_i67dk"]
 [ext_resource type="SpriteFrames" uid="uid://6wlbsvke48s7" path="res://res/gfx/card/card_world_frames.tres" id="3_rwl36"]
 
-[node name="CardPickup" instance=ExtResource("1_i67dk")]
+[node name="Pickup" unique_id=1505947893 instance=ExtResource("1_i67dk")]
 pickup_name = "med_damage_card"
 
 [node name="static_sprite" parent="." index="0"]

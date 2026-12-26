@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://di30hfnbukd3r"]
 
 [ext_resource type="PackedScene" uid="uid://1laa3a1bfnja" path="res://item/item.tscn" id="1_oeawt"]
-[ext_resource type="Script" uid="uid://cq6sk4yqhjbmn" path="res://item/armour_item.gd" id="2_cdmhi"]
+[ext_resource type="Script" uid="uid://be46oti8s0mm6" path="res://item/items/armour_item.gd" id="2_cdmhi"]
 
 [node name="ArmourItem" instance=ExtResource("1_oeawt")]
 script = ExtResource("2_cdmhi")

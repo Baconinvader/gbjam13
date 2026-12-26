@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cuf3p13v07en4"]
 
 [ext_resource type="PackedScene" uid="uid://1laa3a1bfnja" path="res://item/item.tscn" id="1_7td7w"]
-[ext_resource type="Script" uid="uid://bi6gso1tghinx" path="res://item/weapon_item.gd" id="2_7vbbo"]
+[ext_resource type="Script" uid="uid://cuxnap5xxdn1e" path="res://item/items/melee_weapon_item.gd" id="2_7vbbo"]
 
 [node name="WeaponItem" instance=ExtResource("1_7td7w")]
 script = ExtResource("2_7vbbo")

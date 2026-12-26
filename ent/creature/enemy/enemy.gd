@@ -341,10 +341,12 @@ func start_battle() -> bool:
 			
 ## Actually start the card RPG battle thing
 func do_battle():
-	var battle_screen:BattleScreen = Screen.create_from_name("battle_screen")
-	battle_screen.setup_combatants([combatant])
-	battle_screen.start()
-	g.battle_manager.ended.connect(_on_battle_manager_ended, CONNECT_ONE_SHOT)
+	pass
+	#TODO implement using custom EntitiesScreen
+	#var battle_screen:BattleScreen = Screen.create_from_name("battle_screen")
+	#battle_screen.setup_combatants([combatant])
+	#battle_screen.start()
+	#g.battle_manager.ended.connect(_on_battle_manager_ended, CONNECT_ONE_SHOT)
 	
 func _on_battle_manager_ended(winner:String):
 	attacking = false

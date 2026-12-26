@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dlhiko370h42l"]
 
-[ext_resource type="PackedScene" uid="uid://cuf3p13v07en4" path="res://item/weapon_item.tscn" id="1_utrn6"]
-[ext_resource type="Script" uid="uid://hp1hgin3o381" path="res://item/ranged_weapon_item.gd" id="2_1ns3f"]
+[ext_resource type="PackedScene" uid="uid://cuf3p13v07en4" path="res://item/items/weapon_item.tscn" id="1_utrn6"]
+[ext_resource type="Script" uid="uid://ds2e0m5nqq6ja" path="res://item/items/ranged_weapon_item.gd" id="2_1ns3f"]
 
 [node name="RangedWeaponItem" instance=ExtResource("1_utrn6")]
 script = ExtResource("2_1ns3f")

@@ -1,9 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://w0vx26melsv5"]
+[gd_scene format=3 uid="uid://w0vx26melsv5"]
 
 [ext_resource type="Script" uid="uid://ch8s3u0cv7w6p" path="res://ui/detail/details_view.gd" id="1_c1cjf"]
-[ext_resource type="PackedScene" uid="uid://cbsksgw8445tg" path="res://ui/detail/room_view.tscn" id="1_qissr"]
-[ext_resource type="Texture2D" uid="uid://c74vvslrdoi3v" path="res://res/gfx/detail_bg.png" id="2_vui6r"]
-[ext_resource type="PackedScene" uid="uid://do5282dvg7jlt" path="res://ui/world/world_view.tscn" id="4_7ke0i"]
+[ext_resource type="PackedScene" uid="uid://cbsksgw8445tg" path="res://ui/detail/entities_screen.tscn" id="1_qissr"]
+[ext_resource type="Texture2D" path="res://res/gfx/detail_bg.png" id="2_vui6r"]
+[ext_resource type="PackedScene" path="res://ui/world/world_view.tscn" id="4_7ke0i"]
 
 [node name="DetailsView" type="Control"]
 custom_minimum_size = Vector2(256, 256)
