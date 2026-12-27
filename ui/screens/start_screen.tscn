@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://bu3hn47t5bulr"]
+[gd_scene format=3 uid="uid://bu3hn47t5bulr"]
 
 [ext_resource type="PackedScene" uid="uid://cs325ktusplbh" path="res://ui/screens/screen.tscn" id="1_0gvs3"]
 [ext_resource type="Script" uid="uid://cklrqqou3060v" path="res://ui/screens/start_screen.gd" id="2_jtwnf"]
@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dduro1ip88hti" path="res://res/gfx/ui/actions/action_icon_start.tres" id="4_jfnbo"]
 [ext_resource type="PackedScene" uid="uid://3ja6cuf6kne7" path="res://ui/start_settings_list.tscn" id="4_ln2g4"]
 
-[node name="StartScreen" instance=ExtResource("1_0gvs3")]
+[node name="StartScreen" unique_id=863555943 instance=ExtResource("1_0gvs3")]
 script = ExtResource("2_jtwnf")
 exit_action = ""
 music_name = "battle3"
@@ -19,13 +19,14 @@ texture = ExtResource("3_jfnbo")
 [node name="background" parent="." index="1"]
 visible = false
 
-[node name="files" parent="." index="3" instance=ExtResource("4_ln2g4")]
+[node name="files" parent="." index="3" unique_id=1181307559 instance=ExtResource("4_ln2g4")]
+layout_mode = 0
 offset_left = 25.0
 offset_top = 76.0
 offset_right = 169.0
 offset_bottom = 141.0
 
-[node name="start_prompt" type="TextureRect" parent="." index="4"]
+[node name="start_prompt" type="TextureRect" parent="." index="4" unique_id=350781022]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -37,7 +38,7 @@ grow_vertical = 2
 texture = ExtResource("4_jfnbo")
 stretch_mode = 2
 
-[node name="footer" type="Label" parent="." index="5"]
+[node name="footer" type="Label" parent="." index="5" unique_id=1746453434]
 layout_mode = 0
 offset_top = 126.0
 offset_right = 160.0

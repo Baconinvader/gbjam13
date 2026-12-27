@@ -4,6 +4,30 @@ class_name Screen
 
 const SCREEN_BASE_PATH:String = "res://ui/screens/"
 
+## If set, main game paused while this Screen is active.
+## Checked in main
+@export var disable_game_processing:bool = true
+
+## If set, Screens behind this Screen while this Screen is active.
+## Checked in main
+@export var disable_screen_processing:bool = false
+
+## If set, next button initially disabled and then set enabled on the next frame
+@export var prevent_immediate_next_press:bool = true
+
+## If set, game and game_ui nodes hidden when this Screen is active
+@export var hide_game_ui:bool = true
+
+## If set, this screen will automatically exit if other Screens
+## with trigger_leave_if_new_screen_added added
+@export var leave_if_new_screen_added:bool = false
+
+## Causes leave_if_new_screen_added Screens to leave when this Screen added
+@export var trigger_leave_if_new_screen_added:bool = true
+
+## If set, allows PauseScreen to be added while on this screen
+@export var can_pause:bool = true
+
 ## Action to use to exit the screen, if any
 @export var exit_action:String = "start"
 
@@ -14,6 +38,12 @@ const SCREEN_BASE_PATH:String = "res://ui/screens/"
 @export var exit_sound_name:String = "screen_exit"
 
 @export var free_on_save_loaded:bool = true
+
+
+## Emitted when leaving begins
+signal leaving(screen:Screen)
+## Emitted when leaving finished
+signal left(screen:Screen)
 
 ## Whether this Screen is g.current_screen
 var current:bool = false:set=_set_current
@@ -37,6 +67,7 @@ func _ready() -> void:
 	
 	
 func _exit_tree() -> void:
+	leaving.emit(self)
 	if g.current_screen == self:
 		
 		current = false
@@ -48,19 +79,19 @@ func _exit_tree() -> void:
 			g.current_screen = new_current
 		else:
 			g.current_screen = null
+		left.emit(self)
 	elif current:
 		Err.err("current set for Screen %s, but current_screen was %s" % [self, g.current_screen])
 		
-## Add to correct part of Main tree
-func start(deferred:bool=false):
+## Add to correct part of Main tree,
+## prefer to call via Main.start_screen
+func start(_deferred:bool=false):
 	#if g.main.screen_base_node.get_child_count():
 	#	Err.warn("Attempted to add Screeen %s, but main already had a Screen child" % self)
-
-		
-	if deferred:
-		g.main.screen_base_node.add_child.call_deferred(self)
-	else:
-		g.main.screen_base_node.add_child(self)
+	#if deferred:
+	#	g.main.screen_base_node.add_child.call_deferred(self)
+	#else:
+	#	g.main.screen_base_node.add_child(self)
 		
 	g.save_loaded.connect(_on_save_loaded)
 	
@@ -86,18 +117,6 @@ func make_text_effect(text:String, colour_index:G.PaletteColour, pos:Vector2, pa
 	return Effect.make_text_effect(text, colour_index, pos, parent if parent else %effects, move_vec, lifetime)
 
 	
-
-## Create a Screen node from name
-static func create_from_name(screen_name:String) -> Screen:
-	var screen_path:String = "%s%s.tscn" % [SCREEN_BASE_PATH, screen_name]
-	if not ResourceLoader.exists(screen_path):
-		Err.err("No Screen found with path %s " % screen_path)
-		return
-		
-	var screen_scene:PackedScene = load(screen_path)
-	var screen_node:Screen = screen_scene.instantiate()
-	
-	return screen_node
 	
 func _input(ev: InputEvent) -> void:
 	if current and exit_action and ev.is_action_pressed(exit_action):

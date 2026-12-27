@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bjd27figfbq36"]
+
+[ext_resource type="PackedScene" uid="uid://cbsksgw8445tg" path="res://ui/screens/actors_screen.tscn" id="1_7tdgt"]
+[ext_resource type="Script" uid="uid://go466bp2sxl1" path="res://test_actors_screen.gd" id="2_2j1fc"]
+[ext_resource type="Texture2D" uid="uid://bajvf0wnmqv2b" path="res://res/gfx/screens/entities_empty_bg.png" id="3_2j1fc"]
+
+[node name="TestActorsScreen" unique_id=1447535763 instance=ExtResource("1_7tdgt")]
+script = ExtResource("2_2j1fc")
+
+[node name="bg" parent="." index="1" unique_id=262877003]
+texture = ExtResource("3_2j1fc")
+
+[node name="room_name" parent="." index="4" unique_id=490395736]
+offset_left = 208.0
+offset_top = 24.0
+offset_right = 286.0
+offset_bottom = 47.0
+
+[node name="stage_info" parent="details" parent_id_path=PackedInt32Array(2113155017) index="0" unique_id=776417563]
+offset_left = 207.0
+offset_top = -16.48
+offset_right = 367.0
+offset_bottom = 6.5200005

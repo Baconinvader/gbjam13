@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b7ynesq8a3idr"]
+
+[ext_resource type="PackedScene" uid="uid://cbsksgw8445tg" path="res://ui/screens/actors_screen.tscn" id="1_n0qp0"]
+[ext_resource type="Script" uid="uid://nqndv1gqlcck" path="res://ui/screens/room_actors_screen.gd" id="2_v2ese"]
+
+[node name="RoomActorsScreen" unique_id=1106817551 instance=ExtResource("1_n0qp0")]
+script = ExtResource("2_v2ese")

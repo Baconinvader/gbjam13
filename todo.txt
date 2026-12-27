@@ -29,7 +29,7 @@ battle:
 -do_battle in enemy.gd
 
 "true_boss_start":
-			var battle_screen:BattleScreen = Screen.create_from_name("battle_screen")
+			var battle_screen:BattleScreen = g.main.start_screen(load("res://ui/screens/battle_screen")
 			
 			var cat_combatant:Combatant = Combatant.create_from_name("true_cat_enemy_combatant")
 			
@@ -39,3 +39,5 @@ battle:
 	
 
 cdat["deck"]
+
+Error.gd update from DBD for ed err

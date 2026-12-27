@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cbsksgw8445tg"]
 
-[ext_resource type="Script" uid="uid://4fvydun4d5u5" path="res://ui/detail/entities_screen.gd" id="1_tqqow"]
+[ext_resource type="Script" uid="uid://4fvydun4d5u5" path="res://ui/screens/actors_screen.gd" id="1_tqqow"]
 
-[node name="EntitiesScreen" type="Control"]
+[node name="ActorsScreen" type="Control" unique_id=1647782069]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_tqqow")
 
-[node name="scenary" type="TextureRect" parent="."]
+[node name="scenary" type="TextureRect" parent="." unique_id=2074272889]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -20,7 +20,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="bg" type="TextureRect" parent="."]
+[node name="bg" type="TextureRect" parent="." unique_id=262877003]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -29,7 +29,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="fg" type="TextureRect" parent="."]
+[node name="fg" type="TextureRect" parent="." unique_id=1824798644]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -38,7 +38,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="entity_views" type="Control" parent="."]
+[node name="actor_views" type="Control" parent="." unique_id=275383658]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -47,7 +47,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="room_name" type="Label" parent="."]
+[node name="room_name" type="Label" parent="." unique_id=490395736]
 unique_name_in_owner = true
 layout_mode = 0
 offset_right = 40.0
@@ -58,7 +58,7 @@ theme_override_constants/shadow_offset_y = 2
 theme_override_constants/shadow_outline_size = 2
 text = "[NOROOMNAME]"
 
-[node name="details" type="Label" parent="."]
+[node name="details" type="Label" parent="." unique_id=2113155017]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -69,7 +69,7 @@ offset_right = 1200.0
 offset_bottom = 664.0
 text = "[NODETAILS]"
 
-[node name="stage_info" type="Label" parent="details"]
+[node name="stage_info" type="Label" parent="details" unique_id=776417563]
 unique_name_in_owner = true
 layout_mode = 0
 offset_top = -88.0
@@ -77,7 +77,7 @@ offset_right = 160.0
 offset_bottom = -65.0
 text = "[NOSTAGE]"
 
-[node name="small_entity_views_list_base" type="ScrollContainer" parent="."]
+[node name="small_actor_views_list_base" type="ScrollContainer" parent="." unique_id=1499282037]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -91,6 +91,6 @@ grow_horizontal = 0
 scale = Vector2(0.75, 0.75)
 horizontal_scroll_mode = 0
 
-[node name="small_entity_views_list" type="VBoxContainer" parent="small_entity_views_list_base"]
+[node name="small_actor_views_list" type="VBoxContainer" parent="small_actor_views_list_base" unique_id=538245245]
 unique_name_in_owner = true
 layout_mode = 2

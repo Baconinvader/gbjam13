@@ -28,9 +28,7 @@ func _on_down_exit_pressed() -> void:
 
 
 func _on_left_status_pressed() -> void:
-	var screen:StatusScreen = Screen.create_from_name("status_screen")
-	screen.start()
+	var screen:StatusScreen = g.main.start_screen(load("res://ui/screens/status_screen.tscn"))
 
 func _on_right_settings_pressed() -> void:
-	var screen:SettingsScreen = Screen.create_from_name("settings_screen")
-	screen.start()
+	var screen:SettingsScreen = g.main.start_screen(load("res://ui/screens/settings_screen.tscn"))

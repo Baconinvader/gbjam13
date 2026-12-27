@@ -1,0 +1,3 @@
+extends ActorsScreen
+
+class_name TestActorsScreen

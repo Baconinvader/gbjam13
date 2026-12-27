@@ -13,6 +13,5 @@ func _input(ev: InputEvent) -> void:
 		
 		queue_free()
 		get_viewport().set_input_as_handled()
-		var start_screen:StartScreen = Screen.create_from_name("start_screen")
-		start_screen.start()
+		var start_screen:StartScreen = g.main.start_screen(load("res://ui/screens/start_screen.tscn"))
 		
