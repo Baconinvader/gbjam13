@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://rb63iogj4lh6"]
+
+[ext_resource type="PackedScene" uid="uid://cc2px2usawia3" path="res://battle/combatant/combatant.tscn" id="1_mg0en"]
+[ext_resource type="Script" uid="uid://ntvpg6rwt8j" path="res://actors/party_member.gd" id="2_ul0cx"]
+[ext_resource type="PackedScene" uid="uid://g7flsn3two6i" path="res://item/gear_slot.tscn" id="3_t8dth"]
+
+[node name="PartyMember" unique_id=921522507 instance=ExtResource("1_mg0en")]
+script = ExtResource("2_ul0cx")
+manual_combat_control = true
+
+[node name="gear_slots" type="Node" parent="." index="1" unique_id=227938822]
+unique_name_in_owner = true
+
+[node name="head_gear_slot" parent="gear_slots" index="0" unique_id=212208530 instance=ExtResource("3_t8dth")]
+unique_name_in_owner = true
+gear_type = 4
+
+[node name="body_gear_slot" parent="gear_slots" index="1" unique_id=1457831334 instance=ExtResource("3_t8dth")]
+unique_name_in_owner = true
+gear_type = 5
+
+[node name="tool_primary_gear_slot" parent="gear_slots" index="2" unique_id=576571188 instance=ExtResource("3_t8dth")]
+unique_name_in_owner = true
+gear_type = 6
+
+[node name="tool_secondary_gear_slot" parent="gear_slots" index="3" unique_id=950739705 instance=ExtResource("3_t8dth")]
+unique_name_in_owner = true
+gear_type = 7
+
+[node name="consumable_gear_slot1" parent="gear_slots" index="4" unique_id=1344813613 instance=ExtResource("3_t8dth")]
+unique_name_in_owner = true
+
+[node name="consumable_gear_slot2" parent="gear_slots" index="5" unique_id=462469008 instance=ExtResource("3_t8dth")]
+unique_name_in_owner = true
+
+[node name="consumable_gear_slot3" parent="gear_slots" index="6" unique_id=110934233 instance=ExtResource("3_t8dth")]
+unique_name_in_owner = true

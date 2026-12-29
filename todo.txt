@@ -15,6 +15,8 @@ merge defense and base_defence
 
 figure out and ensure update_stages() installed
 
+rework stage adding from room/level to only occur if set in ActorsScreen 
+
 ChoicesStage and choices in general
 
 remove deck card view stuff
@@ -41,3 +43,7 @@ battle:
 cdat["deck"]
 
 Error.gd update from DBD for ed err
+
+party fix/remove other party members
+
+globals.gd inputs checking improvement system

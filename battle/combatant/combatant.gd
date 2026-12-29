@@ -1,4 +1,4 @@
-extends Node
+extends EntityActor
 
 class_name Combatant
 
@@ -6,7 +6,6 @@ const COMBATANT_BASE_PATH:String = "res://battle/combatant/"
 @export var combatant_icon_base_path:String = "res://res/gfx/ent/enemy/battle_icons/"
 @export var combatant_small_icon_base_path:String = "res://res/gfx/ent/enemy/"
 
-@export var combatant_name:String = "Combatant"
 
 ## If set, overrides the default icon
 @export var icon_override:Texture2D=null:set=_set_icon_override
@@ -58,20 +57,6 @@ func get_default_icon(small:bool=false) -> Texture2D:
 	return combatant_icon
 
 
-@export_range(0,20,1.0) var max_health:float = 2.0:set=_set_max_health
-func _set_max_health(val:float):
-	max_health = val
-	health = minf(health,max_health)
-
-var health:float = max_health:set=_set_health
-func _set_health(val:float):
-	var old_val:float = health
-	health = val
-	if health <= 0.0:
-		die()
-## Emitted whenever health value set
-signal health_set(old_health:float)
-
 ## Added to damage
 @export_range(0,10,1.0) var base_damage:float = 1.0
 var damage:float:get=_get_damage
@@ -108,12 +93,6 @@ func _ready() -> void:
 	old_owner = get_parent()
 	reset()
 
-#TODO make work with TF Stage manager
-## Phases used in this Combatant's turn, set via add_turn_phase/add_named_turn_phase
-## When list depleted, turn ends
-#var turn_phases:Array[TurnPhase] = []
-
-#var current_phase:TurnPhase = null
 
 ## StatusEffect objects currently applied to Combatant
 ## Use add_status_effect to add to list
@@ -130,16 +109,36 @@ signal status_effects_changed(added_status_effect:StatusEffect, removed_status_e
 ## update views
 signal status_effect_turns_changed(old_turns:int)
 
-func die():
-	# Phases removed in _on_battle_manager_combatant_removed
-	info_updated.emit()
-	died.emit(self)
-signal died(combatant:Combatant)
 
-func change_health(amount:float):
-	info_updated.emit()
-	health += amount
-	health = clampf(health, 0.0, max_health)
+
+
+
+## Do some damage to this Actor
+func take_damage(amount:float, effect_name:String=""):
+	health = maxf(health-amount, 0.0)
+	damage_taken.emit(amount, effect_name)
+	if is_equal_approx(health, 0.0):
+		die_queued = true
+		if g.stage_manager.current_stage:
+			g.stage_manager.current_stage.mcs("die", {"target":self})
+	
+signal damage_taken(amount:float, effect_name:String)
+	
+## Recover some health
+func heal(amount:float, effect_name:String):
+	health = minf(health+amount, max_health)
+	healed.emit(amount, effect_name)
+
+signal healed(amount:float, effect_name:String)
+
+## Get the amount of damage RESISTED from an attack,
+## override as required, make sure to call in calculate_damage_to
+func calculate_defense_from_damage(amount:float, type:g.DamageType, source:Object=null) -> float:
+	return minf(base_defense, amount)
+
+
+
+
 
 ## Amount of damage this Combatant would take from a given resource
 func calc_damage(amount:float, cause:Object=null):
@@ -160,7 +159,7 @@ func do_damage(amount:float, cause:Object=null):
 func reset():
 	health = max_health
 
-
+#TODO make work with BV stage
 signal turn_started(combatant:Combatant)
 signal turn_ended(combatant:Combatant)
 

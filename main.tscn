@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://b2t86eaqlwqex"]
 
 [ext_resource type="Script" uid="uid://daw6og0ajkwd5" path="res://main.gd" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://dk45pxn2u3m55" path="res://ui/main_text_box.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://di17b3okwajux" path="res://ui/ui/main_text_box.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://b5sk5wwip0kyg" path="res://party/party.tscn" id="2_272bh"]
 [ext_resource type="Material" uid="uid://cjucmvb7ak5e1" path="res://res/post_process.tres" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bji7jdyo8twgt" path="res://ui/player_hud.tscn" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://dah5x6nutewff" path="res://stage/stage_manager.tscn" id="5_lquwl"]
@@ -10,9 +11,13 @@
 [node name="Main" type="Node" unique_id=599451124]
 script = ExtResource("1_0xm2m")
 
+[node name="party" parent="." unique_id=974878729 instance=ExtResource("2_272bh")]
+unique_name_in_owner = true
+
 [node name="player_temp" type="Node" parent="." unique_id=589629712]
 
 [node name="game" type="CanvasLayer" parent="." unique_id=1310348235]
+unique_name_in_owner = true
 
 [node name="ui" type="CanvasLayer" parent="." unique_id=918945099]
 
@@ -22,6 +27,7 @@ offset_bottom = 0.0
 grow_vertical = 1
 
 [node name="screen" type="Node" parent="ui" unique_id=204819333]
+unique_name_in_owner = true
 
 [node name="main_text_box" parent="ui" unique_id=560143769 instance=ExtResource("2_1bvp3")]
 unique_name_in_owner = true

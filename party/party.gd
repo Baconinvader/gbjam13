@@ -43,24 +43,6 @@ var last_room:Room = null
 ## Emitted when current_room is set
 signal current_room_set(old_room:Room)
 
-## Which Room we are overtop of in the overworld
-var world_room:Room:set=_set_world_room
-func _set_world_room(val:Room):
-	var old_val:Room = world_room
-	world_room = val
-	if old_val != world_room:
-		last_world_room = old_val
-		if world_room.move_to_sound_name:
-			Sound.play(world_room.move_to_sound_name)
-		
-	if world_room:
-		world_room.uncovered = true
-	world_room_set.emit(old_val)
-	
-signal world_room_set(old_room:Room)
-
-## The Room we were overtop of before the current room
-var last_world_room:Room = null
 
 ## Shared Inventory for this Party
 @onready var inventory:Inventory = %inventory
@@ -118,30 +100,13 @@ func put_in_room(room:Room):
 		if member.get_parent():
 			member.remove_child(member)
 			
-		room.add_entity(member)
+		room.add_entity(member.entity)
 		
 ## Get Orders when no Stage, called by OrderManager
 func get_base_orders() -> Array[Order]:
 	var order_list:Array[Order] = []
 	return order_list
 		
-## Make a Move/Teleport order for a given Room
-func make_connection_order(con_room:Room, from_room:Room) -> Order:
-	
-	var dir:Vector2i = from_room.connections.find_key(con_room)
-	var con_type:Room.ConnectionType = from_room.connection_types.get(dir, Room.ConnectionType.MOVE)
-	match con_type:
-		Room.ConnectionType.MOVE:
-	
-			var move_order:MoveOrder = Order.mo("move", {"dir":dir})
-			return move_order
-			
-		Room.ConnectionType.TELEPORT:
-			var teleport_order:TeleportOrder = Order.mo("teleport", {"room":con_room})
-			return teleport_order
-			
-	Err.err("Unable to create connection order for %s -> %s" % [from_room, con_room])
-	return null
 		
 func _ready():
 	
@@ -149,21 +114,21 @@ func _ready():
 	#inventory.try_add_item_data("test_item2", 3)
 	#inventory.try_add_item_data("test_item3", 5)
 	
-	inventory.try_add_item_data("survival_knife_item", 1)
-	inventory.try_add_item_data("axe_item", 1)
-	inventory.try_add_item_data("handgun_item", 1)
+	#inventory.try_add_item_data("survival_knife_item", 1)
+	#inventory.try_add_item_data("axe_item", 1)
+	#inventory.try_add_item_data("handgun_item", 1)
 	#inventory.try_add_item_data("assault_rifle_item", 1)
 	
-	inventory.try_add_item_data("basic_winter_coat_item", 1)
-	inventory.try_add_item_data("basic_winter_hat_item", 1)
+	#inventory.try_add_item_data("basic_winter_coat_item", 1)
+	#inventory.try_add_item_data("basic_winter_hat_item", 1)
 	
-	inventory.try_add_item_data("medkit_item", 1)
+	#inventory.try_add_item_data("medkit_item", 1)
 	
 	#inventory.try_add_item_data("lab_elevator_keycard_item", 2)
 	
-	inventory.try_add_item_data("blowtorch_item", 2)
-	inventory.try_add_item_data("flare_item", 2)
-	inventory.try_add_item_data("grenade_item", 2)
+	#inventory.try_add_item_data("blowtorch_item", 2)
+	#inventory.try_add_item_data("flare_item", 2)
+	#inventory.try_add_item_data("grenade_item", 2)
 	
 	g.level_reset.connect(_on_level_reset)
 	
@@ -178,12 +143,8 @@ func _on_level_reset(old_level:Level):
 	
 	g.level.room = null
 	
-func _on_level_room_set(old_room:Room):
-	_current_room = g.level.room
-	if g.level.room:
-		world_room = g.level.room
-	elif old_room:
-		world_room = old_room
+func _on_level_room_set(_old_room:Room):
+	pass
 		
 # Setup/reset party members
 func setup_members():
@@ -194,6 +155,9 @@ func setup_members():
 		
 	# Setup Party Members
 	var pm_data_list:Array[Dictionary] = [
+	{
+		"entity_name":"Player"
+	},
 	{
 		"entity_name":"Tomas"
 	},
@@ -206,7 +170,11 @@ func setup_members():
 	]
 	
 	for pm_data:Dictionary[String,Variant] in pm_data_list:
-		var pm:PartyMember = load("res://ent/creature/party/party_member.tscn").instantiate()
+		var pm:PartyMember
+		if pm_data == pm_data_list[0]:
+			pm = load("res://actors/player_party_member.tscn").instantiate()
+		else:
+			pm = load("res://actors/party_member.tscn").instantiate()
 		for prop_name:String in pm_data:
 			var prop_val = pm_data[prop_name]
 			pm.set(prop_name, prop_val)

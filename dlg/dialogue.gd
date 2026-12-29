@@ -2,6 +2,8 @@ extends Node
 
 class_name Dialogue
 
+const DIALOGUE_RESOURCE_BASE_PATH:String = "res://dlg/"
+
 ## Queue of texts to show when global text box becomes available
 var text_queue:Array[DialogueResource] = []:set=_set_text_queue
 func _set_text_queue(val:Array[DialogueResource]):
@@ -12,28 +14,56 @@ func _set_text_queue(val:Array[DialogueResource]):
 			set_text(text_queue.pop_front())
 
 ## Converts text to DialogueResource if it's a String or keeps it if it already is one
-func as_res(text) -> DialogueResource:
-	var text_resource:DialogueResource
+func as_res(text, progress_on_finish:bool = false, progress_on_line_finish:bool = false) -> GameDialogueResource:
+	var text_resource:GameDialogueResource
 	if text is String:
 		# Convert to resource
-		text_resource = DialogueManager.create_resource_from_text("~ st\n%s" % text)
+		text_resource = create_resource_from_text("~ st\n%s" % text, progress_on_finish, progress_on_finish)
 	else:
-		text_resource = text
+		var ng_res := text as DialogueResource
+		if not ng_res:
+			Err.err("Dialogue.as_res text parameter %s has invaid type" % text)
+			return
+			
+		text_resource = GameDialogueResource.create_from_res(ng_res)
+
 	return text_resource
+	
+	
+## Generate a dialogue resource on the fly from some text
+func create_resource_from_text(text: String,  progress_on_finish:bool = false,  progress_on_line_finish:bool = false) -> Resource:
+	var result: DMCompilerResult = DMCompiler.compile_string(text, "")
+
+	if result.errors.size() > 0:
+		printerr(DMConstants.translate(&"runtime.errors").format({ count = result.errors.size() }))
+		for error in result.errors:
+			printerr(DMConstants.translate(&"runtime.error_detail").format({
+				line = error.line_number + 1,
+				message = DMConstants.get_error_message(error.error)
+			}))
+		assert(false, DMConstants.translate(&"runtime.errors_see_details").format({ count = result.errors.size() }))
+
+	var resource: GameDialogueResource = GameDialogueResource.new()
+	resource.using_states = result.using_states
+	resource.titles = result.titles
+	resource.first_title = result.first_title
+	resource.character_names = result.character_names
+	resource.lines = result.lines
+	resource.raw_text = text
+	
+	resource.progress_on_finish = progress_on_line_finish
+	resource.progress_on_finish = progress_on_finish
+
+	return resource
 
 class GameState:
-	var player_name:String = g.player_name
+	var test:String = ""
 
 ## Set the global text box text
-func set_text(text):
+func set_text(text, progress_on_finish:bool=false, progress_on_line_finish:bool=false):
 	#print("setting: ",text)
-	Sound.play("talk")
-	var text_resource = as_res(text)
+	var text_resource = as_res(text, progress_on_finish, progress_on_line_finish)
 	
-
-	g.player.queued_facing_dirs.clear()
-			
-		
 	g.text_box.start(text_resource, "", [GameState.new()])
 	
 	# Since g.text_box not set on _ready
@@ -51,6 +81,8 @@ func _on_text_box_dialogue_ended(res:DialogueResource):
 	#	panic_tween.tween_interval(2.0)
 	#	panic_tween.tween_callback(_on_panic_tween_ended)
 	
+
+	
 var waiting_for_end:DialogueResource = null
 func _on_panic_tween_ended():
 	if waiting_for_end:
@@ -61,15 +93,14 @@ func _on_finished_waiting_for_input(res:DialogueResource):
 	#print("finished ",res," ",res.resource_path if res else "---")
 	waiting_for_end = null
 	if res:
-		if "dlg_cat_" in res.resource_path:
-			cat_convo_ended.emit(g.last_cat_convo)
-		
+		pass
 	if text_queue:
 		set_text(text_queue.pop_front())
 	
 ## Setup some text to be set in the global text box once it becomes available
 func queue_text(text):
-	if text_queue or g.text_box.resource:
+	var tb_res:DialogueResource = g.text_box.resource
+	if text_queue or tb_res:
 		text_queue.append( as_res(text) )
 	else:
 		set_text( as_res(text) )
@@ -82,12 +113,22 @@ func queue_tut_text(flag_key:String, text):
 		return
 	queue_text(text)
 	
-## Starts dialogue with THE FELINE
-func talk_to_cat(convo_name:String):
-	g.last_cat_convo = convo_name
-	queue_text(load("res://dlg/dlg_cat_%s.dialogue" % convo_name))
-signal cat_convo_ended(convo_name:String)
-	
+## Get the DialogueResource with a given name in base path
+func load_dlg_res(dlg_name:String) -> DialogueResource:
+	if ResourceLoader.exists(dlg_name):
+		return load(dlg_name)
+			
+	for ext:String in ["", "dialogue", "dlg"]:
+		var name_with_ext:String = dlg_name + (".%s" % ext if ext else "")
+		var path:String = DIALOGUE_RESOURCE_BASE_PATH + name_with_ext
+		if ResourceLoader.exists(path): return load(path)
+			
+		path = name_with_ext
+		if ResourceLoader.exists(path): return load(path)
+			
+	Err.err("Cannot find dialogue with name \"%s\"" % dlg_name)
+	return null
+
 ## Givers the player the specified Item and tells them
 func give_item(item:Item) -> String:
 	var old_item_count:int = g.player.inventory.amount_from_name(item.item_name)
@@ -113,15 +154,15 @@ func give_money(amount:float) -> String:
 ## Give the Player a certain amount of exp and level them up if required
 #func give_exp(amount:float) -> String:
 #	var text:String = "Got %d experience." % amount
-#	g.player_combatant.change_experience(amount)
+#	g.player_party_member.change_experience(amount)
 #	var new_levels:Array[PlayerLevel] = []
 
-#	while g.player_combatant.next_level and g.player_combatant.experience > g.player_combatant.next_level.exp_to_get:
-#		g.player_combatant.next_level.apply()
-#		text += "\n%s" % get_level_up_text(g.player_combatant.level)
+#	while g.player_party_member.next_level and g.player_party_member.experience > g.player_party_member.next_level.exp_to_get:
+#		g.player_party_member.next_level.apply()
+#		text += "\n%s" % get_level_up_text(g.player_party_member.level)
 			
-#	if g.player_combatant.next_level:
-#		var remaining:float = g.player_combatant.next_level.exp_to_get - g.player_combatant.experience
+#	if g.player_party_member.next_level:
+#		var remaining:float = g.player_party_member.next_level.exp_to_get - g.player_party_member.experience
 #		text += "\n%d to next level." % remaining
 			
 #	queue_text(text)
@@ -130,8 +171,8 @@ func give_money(amount:float) -> String:
 #func get_level_up_text(level:PlayerLevel) -> String:
 #	var text:String = "Progressed to level %d." % [level.level]
 #	var details = "HP:%d(%+d)\\nLUCK:%d(%+d)\\MAX CARDS:%d(%+d)" % [
-#		g.player_combatant.max_health, level.max_health_inc,
-#		g.player_combatant.max_luck, level.max_luck_inc,
+#		g.player_party_member.max_health, level.max_health_inc,
+#		g.player_party_member.max_luck, level.max_luck_inc,
 #		g.player.deck.max_cards, level.max_deck_size_inc]
 #	text += "\n%s" % details
 #	return text
@@ -139,14 +180,14 @@ func give_money(amount:float) -> String:
 ## Restore all Player health
 func restore_health() -> String:
 	var text:String = "HP fully restored."
-	g.player_combatant.change_health(g.player_combatant.max_health - g.player_combatant.health)
+	g.player_party_member.change_health(g.player_party_member.max_health - g.player_party_member.health)
 	queue_text(text)
 	return text
 	
 ## Restore all Player luck
 func restore_luck() -> String:
 	var text:String = "LUCK fully restored."
-	g.player_combatant.change_luck(g.player_combatant.max_luck - g.player_combatant.luck)
+	g.player_party_member.change_luck(g.player_party_member.max_luck - g.player_party_member.luck)
 	queue_text(text)
 	return text
 	
@@ -175,4 +216,3 @@ func try_open_door(door:Door) -> String:
 		
 	queue_text(text)
 	return text
-		

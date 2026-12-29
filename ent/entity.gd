@@ -254,6 +254,8 @@ func _set_tile_marker_pos(val:Vector2):
 ## Position of entity in tile space
 var tile_pos:Vector2i:get=_get_tile_pos,set=_set_tile_pos
 func _get_tile_pos() -> Vector2i:
+	if not room:
+		return Vector2i(-1,-1)
 	return room.tile_pos(position + tile_marker_node.position if tile_marker_node else get_node("tile_marker").position)
 func _set_tile_pos(val:Vector2i):
 	var old_val = tile_pos
@@ -269,6 +271,8 @@ var current_tile_pos:Vector2i = Vector2i.ZERO
 ## Information about the PerTileInfo this Entity is currently on
 var per_tile_data:PerTileData:get=_get_per_tile_data
 func _get_per_tile_data() -> PerTileData:
+	if not room:
+		return null
 	return room.get_per_tile_data(tile_pos)
 
 
@@ -317,6 +321,8 @@ func _set_facing_tile_pos(val:Vector2i):
 		
 var facing_entity:Entity:get=_get_facing_entity
 func _get_facing_entity() -> Entity:
+	if not room:
+		return null
 	# self added in ignore due to covering_tiles
 	return room.get_entity_at(facing_tile_pos, [self])	
 

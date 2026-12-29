@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bdfrh7p5cwcqi"]
+
+[ext_resource type="Script" uid="uid://cxj2hd1bxbaq2" path="res://actors/actor.gd" id="1_ve1yd"]
+
+[node name="Actor" type="Node" unique_id=1482415244]
+script = ExtResource("1_ve1yd")
+
+[connection signal="added_to_room" from="." to="." method="_on_added_to_room"]

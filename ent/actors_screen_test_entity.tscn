@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dmbaq75og14ur"]
+
+[ext_resource type="PackedScene" uid="uid://2mtiw8sovb1g" path="res://ent/entity.tscn" id="1_8ta1t"]
+[ext_resource type="Script" uid="uid://c1slkytnv8j04" path="res://ent/actors_screen_text_entity.gd" id="2_8ta1t"]
+[ext_resource type="Texture2D" uid="uid://bpwvywk48yioo" path="res://res/gfx/ent/test_ent_num1.tres" id="3_gry8y"]
+
+[node name="ActorsScreenTestEntity" unique_id=2096467422 instance=ExtResource("1_8ta1t")]
+script = ExtResource("2_8ta1t")
+remove_unused_sprite = null
+entity_name = null
+solid = null
+interactable = true
+interact_text = null
+show_drop_shadow = null
+max_health = null
+base_defense = null
+die_immediately = null
+move_sound_names = null
+damage_sound_name = null
+destroy_sound_name = null
+default_damage_type = null
+damage_effect_time = null
+damage_effect_colour = null
+do_save = null
+emit_tile_changed_on_room_set = null
+encounter_sound_name = null
+die_sound_name = null
+
+[node name="static_sprite" parent="." index="0"]
+texture = ExtResource("3_gry8y")

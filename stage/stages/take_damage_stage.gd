@@ -13,7 +13,7 @@ var source:Entity = null
 ## Set this to override source text in get_text()
 var source_name:String = ""
 
-## If set, name of Effect used on EntityView
+## If set, name of Effect used on ActorView
 var effect_name:String = ""
 
 ## If set, name of sound to play

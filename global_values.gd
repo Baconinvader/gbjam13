@@ -7,12 +7,12 @@ const CUR:String = "$"
 
 
 var player:Player = null
-var player_combatant:get=_get_player_combatant
-func _get_player_combatant() -> PlayerCombatant:
-	return player.combatant if player else null
+var player_party_member:get=_get_player_party_member
+func _get_player_party_member() -> PlayerPartyMember:
+	return player.party_member if player else null
 var player_name:String:get=_get_player_name
 func _get_player_name() -> String:
-	return player.combatant.combatant_name if player else "[Player]"
+	return player.party_member.combatant_name if player else "[Player]"
 	
 signal player_ready(val:Player)
 ## Emitted via g.player.finish_die via DLg
@@ -54,8 +54,7 @@ var text_box:TextBox:
 	get:
 		return main.text_box
 
-#var order_view_list:OrderViewList = null
-#var world_view:WorldView = null
+var order_view_list:OrderViewList = null
 
 var current_screen:Screen = null:set=_set_current_screen
 func _set_current_screen(val:Screen):
@@ -185,12 +184,20 @@ func _get_room() -> Room:
 ## Emitted whenever level set/reset
 signal level_reset(old_level:Level)
 	
+#region Actors
+
+var party:Party = null
+
+#endregion
+	
 #region Manager
 
-### MANAGERS
+### MANAGERS 
 var stage_manager:StageManager = null
 
 var order_manager:OrderManager = null
+
+
 
 #var battle_manager:BattleManager = null
 #var battle_screen:BattleScreen:get=_get_battle_screen

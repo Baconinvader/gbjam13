@@ -9,7 +9,7 @@ var attacker:Creature
 ## If set -1.0, damage calculated automatically
 var amount:float = -1.0
 
-## If set, name of Effect used to on EntityView
+## If set, name of Effect used to on ActorView
 var effect_name:String = ""
 
 ## Sounds to choose between for take damage stage

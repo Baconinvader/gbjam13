@@ -4,7 +4,7 @@ class_name BattleTestEntity
 
 func interact():
 	super()
-	#var battle_screen:BattleScreen = Screen.create_from_name("battle_screen")
+	#var battle_screen:BattleScreen = g.main.start_screen(load("res://ui/screens/battle_screen.tscn"))
 	
 	#var en1 = EnemyCombatant.create_from_name("enemy_ghost_combatant")
 	

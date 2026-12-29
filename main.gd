@@ -22,6 +22,9 @@ func _ready():
 	g.stage_manager = %stage_manager
 	g.order_manager = %order_manager
 	
+	g.party = %party
+	g.party.setup_members()
+	
 	g.terrain_info_list = []
 	g.terrain_info_dict = {}
 	
@@ -41,14 +44,10 @@ func _ready():
 	
 	Settings.load_settings()
 	
-	#var win_screen:WinScreen = Screen.create_from_name("win_screen")
-	#win_screen.start()
-	
 	g.main_ready.emit()
 	g.is_main_ready = true
 
-	var start_screen:StartScreen = Screen.create_from_name("start_screen")
-	start_screen.start()
+	var start_screen:StartScreen = g.main.start_screen(load("res://ui/screens/start_screen.tscn"))
 	
 	var mat:ShaderMaterial = %pp_rect.material
 	
@@ -57,6 +56,90 @@ func _ready():
 		var vec4:Vector4 = Vector4(col.r, col.g, col.b, col.a)
 		mat.set_shader_parameter("out_colour%d" % (i+1), vec4)
 	#text_box.start(load("res://dlg/dlg_test.dialogue"), "start")
+	
+	
+# Start a new screen e.g. transition screen
+func start_screen(screen_scene:PackedScene, deferred:bool=false) -> Screen:
+	var screen:Screen = screen_scene.instantiate()
+	screen.left.connect(_on_screen_left, CONNECT_ONE_SHOT)
+	
+	
+	if screen.trigger_leave_if_new_screen_added:
+		var screen_children:Array[Node] = screen_base_node.get_children()
+		var existing_screen:Screen
+		for child:Node in screen_children:
+			existing_screen = child as Screen
+			if not existing_screen:
+				continue
+			elif existing_screen.leave_if_new_screen_added:
+				if deferred:
+					existing_screen.leave_screen.call_deferred()
+				else:
+					existing_screen.leave_screen()
+				
+	if deferred:
+		screen_base_node.add_child.call_deferred(screen)
+	else:
+		screen_base_node.add_child(screen)
+
+	screen.start(deferred)
+	
+	if deferred:
+		update_screens.call_deferred()
+	else:
+		update_screens()
+	return screen
+	
+func _on_screen_left(screen:Screen):
+	update_screens(screen)
+	
+## Handle any side-effects that occur as a result of screens being added/removed
+func update_screens(ending_screen:Screen=null):
+	var rem_screen_count:int = 0
+	var do_pause_game:bool = false
+	var do_pause_screen:bool = false
+	var do_hide_game_ui:bool = false
+
+	var reversed_children:Array[Node] = screen_base_node.get_children()
+	reversed_children.reverse()
+	for node:Node in reversed_children:
+		if node.is_queued_for_deletion():
+			continue
+		var screen_node := node as Screen
+		if not screen_node:
+			continue
+		
+		if screen_node == ending_screen:
+			continue
+
+
+		# If do_pause_screen set by a Screen in front, disable Screens behind
+		rem_screen_count += 1
+		if do_pause_screen:
+			screen_node.process_mode = Node.PROCESS_MODE_DISABLED
+		else:
+			screen_node.process_mode = Node.PROCESS_MODE_INHERIT
+		
+		if screen_node.disable_game_processing:
+			do_pause_screen = true
+		if screen_node.disable_screen_processing:
+			do_pause_game = true
+		if screen_node.hide_game_ui:
+			do_hide_game_ui = true
+		
+		
+	if do_pause_game:
+		%game.process_mode = Node.PROCESS_MODE_DISABLED
+	else:
+		%game.process_mode = Node.PROCESS_MODE_INHERIT
+		
+
+	if not do_hide_game_ui:
+		%game.visible = true
+	else:
+		%game.visible = false
+
+	
 	
 func _on_reset():
 	

@@ -5,15 +5,13 @@ class_name Cat
 
 func _ready() -> void:
 	super()
-	Dlg.cat_convo_ended.connect(_on_cat_convo_ended)
-	
+
 func update_player_action():
 	if g.player:
 		facing_tile_pos = g.player.current_tile_pos
 	
 func interact():
 	super()
-	Dlg.talk_to_cat("intro") 
 
 func _on_cat_convo_ended(last_convo:String):
 	match last_convo:

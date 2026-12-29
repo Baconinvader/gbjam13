@@ -8,7 +8,7 @@ class_name WeaponItem
 @export var damage_type:g.DamageType = g.DamageType.BLUNT
 
 
-func get_use_priority(user:Entity) -> float:
+func get_use_priority(user:Actor) -> float:
 	if super(user) < 0.0: return -1.0
 	if not user.room: return -1.0
 	
@@ -27,7 +27,7 @@ func get_base_damage(_target:Entity) -> float:
 	return base_damage
 	
 	
-func on_use(user:Entity, stage:Stage):
+func on_use(user:Actor, stage:Stage):
 	var party_member := user as PartyMember
 	
 	

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dungk4h6busji"]
+
+[ext_resource type="PackedScene" uid="uid://bdfrh7p5cwcqi" path="res://actors/actor.tscn" id="1_3b4rr"]
+[ext_resource type="Script" uid="uid://b148ycfmqkepc" path="res://actors/entity_actor.gd" id="2_ahtjg"]
+
+[node name="EntityActor" unique_id=1103667113 instance=ExtResource("1_3b4rr")]
+script = ExtResource("2_ahtjg")

@@ -3,7 +3,7 @@
 {{g.player_name}}: !
 {{g.cat_name}}: If I didn't know any better, I'd say you were following me.
 {{g.cat_name}}: Anyhow, it appears you could still make use of my assistance
-if g.player_combatant.health < g.player_combatant.max_health:
+if g.player_party_member.health < g.player_party_member.max_health:
 	{{g.cat_name}}: You look a tad injured.
 	{{g.player_name}}: You could say that.
 	{{g.cat_name}}: And I do.

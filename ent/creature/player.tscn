@@ -1,38 +1,26 @@
-[gd_scene load_steps=7 format=3 uid="uid://cafgra2nabmmu"]
+[gd_scene format=3 uid="uid://cafgra2nabmmu"]
 
 [ext_resource type="PackedScene" uid="uid://ctlme3d48x60a" path="res://ent/creature/creature.tscn" id="1_y71ti"]
 [ext_resource type="Script" uid="uid://dp36kg6i204a8" path="res://ent/creature/player.gd" id="2_h2so8"]
 [ext_resource type="Texture2D" uid="uid://bxry8ljd6pblk" path="res://res/gfx/ent/test_player_static.tres" id="3_dr785"]
-[ext_resource type="PackedScene" uid="uid://bn1dlgqdt0vqn" path="res://card/deck.tscn" id="4_oxhjj"]
-[ext_resource type="PackedScene" uid="uid://0qmidhmw74vg" path="res://battle/combatant/player_combatant.tscn" id="5_3h16s"]
+[ext_resource type="PackedScene" uid="uid://fn0s8fm2aeyn" path="res://actors/player_party_member.tscn" id="5_3h16s"]
 [ext_resource type="PackedScene" uid="uid://d3rot7o0vpmxb" path="res://item/inventory.tscn" id="6_nbwpb"]
 
-[node name="Player" instance=ExtResource("1_y71ti")]
+[node name="Player" unique_id=688406679 instance=ExtResource("1_y71ti")]
 script = ExtResource("2_h2so8")
-starting_money = 0.0
+starting_money = 1000.0
+base_damage = 1.0
+base_damage_type = 2
 move_speed_tiles = 3.5
 move_sound_names = Array[String](["footstep_1", "footstep_2", "footstep_3", "footstep_4"])
 
 [node name="static_sprite" parent="." index="0"]
 texture = ExtResource("3_dr785")
 
-[node name="deck" parent="." index="4" instance=ExtResource("4_oxhjj")]
-unique_name_in_owner = true
-process_mode = 3
-deck_name = "Curr. Deck"
-max_cards = 20
-start_card_names = Array[String](["small_heal_card", "small_heal_card", "small_luck_restore_card", "small_luck_restore_card", "small_damage_card", "small_damage_card", "small_damage_card", "small_damage_card", "med_damage_card", "med_damage_card", "small_luck_restore_card", "small_luck_restore_card"])
-
-[node name="total_deck" parent="." index="5" instance=ExtResource("4_oxhjj")]
-unique_name_in_owner = true
-process_mode = 3
-deck_name = "Full Deck"
-start_card_names = Array[String](["med_heal_card", "med_luck_restore_card", "med_damage_card", "med_damage_card", "big_damage_card", "sickly_card", "weary_card", "feeble_card", "inert_card", "fresh_card", "peppy_card", "serene_card"])
-
-[node name="combatant" parent="." index="6" instance=ExtResource("5_3h16s")]
+[node name="combatant" parent="." index="5" unique_id=520823585 instance=ExtResource("5_3h16s")]
 unique_name_in_owner = true
 
-[node name="inventory" parent="." index="7" instance=ExtResource("6_nbwpb")]
+[node name="inventory" parent="." index="6" unique_id=1353950315 instance=ExtResource("6_nbwpb")]
 unique_name_in_owner = true
 
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]

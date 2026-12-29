@@ -24,7 +24,7 @@ offset_left = 8.0
 offset_top = 27.0
 offset_right = 8.0
 offset_bottom = 27.0
-global_node = "player_combatant"
+global_node = "player_party_member"
 show_val = true
 show_max_val = true
 

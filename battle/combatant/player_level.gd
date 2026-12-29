@@ -16,24 +16,24 @@ class_name PlayerLevel
 
 ## Make this this new level the Player has reached
 func apply():
-	g.player_combatant.level = self
-	g.player_combatant.experience -= exp_to_get
+	g.player_party_member.level = self
+	g.player_party_member.experience -= exp_to_get
 	
-	g.player_combatant.max_health += max_health_inc
-	g.player_combatant.health = g.player_combatant.max_health
+	g.player_party_member.max_health += max_health_inc
+	g.player_party_member.health = g.player_party_member.max_health
 	
 
 ## Make this the new level by summing up from all previous levels
 func set_as_current():
-	g.player_combatant.max_health = 0
+	g.player_party_member.max_health = 0
 
 	for i in level:
 		if i == 0:
 			continue
-		var prev_level:PlayerLevel = g.player_combatant.player_levels_dict[i]
+		var prev_level:PlayerLevel = g.player_party_member.player_levels_dict[i]
 		prev_level.apply()
 	apply()
 	
-	g.player_combatant.experience = 0
+	g.player_party_member.experience = 0
 	
 	

@@ -73,8 +73,6 @@ var is_being_used:bool = false
 ## Whether this Item can be used in exploration
 @export var usable:bool = false
 
-## Whether this Item can be used manually in overworld
-@export var world_usable:bool = false
 
 ## Default text to use when showing use info
 @export var default_use_string:String = "Use Item"
@@ -112,11 +110,8 @@ signal use_time_left_set(old_val:int)
 @export var use_ended_sound_name:String = ""
 
 
-## Last Entity to use this Item. Set automatically on use()
-var last_user:Entity = null
-
-## Whether this Item was last used inside a Room or outside
-var last_used_in_world:bool = false
+## Last Actor to use this Item. Set automatically on use()
+var last_user:Actor = null
 
 
 ## Emitted when inventory changed
@@ -144,7 +139,7 @@ func _set_gear_slot(val:GearSlot):
 signal gear_slot_set(old_val:GearSlot)
 	
 	
-var equipper:Entity:
+var equipper:Actor:
 	get:
 		if not gear_slot: return null
 		return gear_slot.party_member
@@ -335,7 +330,7 @@ func on_add_to(inventory:Inventory):
 ## Consume some of this item, e.g. when item used
 ## Does NOT call use
 ## Override as required, or modify consume_amount
-func consume(_user:Entity):
+func consume(_user:Actor):
 	change_amount(-consume_amount)
 	
 ## Whether or not the Item can be put into a GearSlot
@@ -350,7 +345,7 @@ func can_equip_to_slot(slot:GearSlot) -> bool:
 
 	
 ## Whether or not the Item can be used
-func can_use(user:Entity) -> bool:
+func can_use(user:Actor) -> bool:
 	if get_use_priority(user) < 0.0:
 		return false
 		
@@ -375,7 +370,7 @@ func can_use(user:Entity) -> bool:
 ## Used to determine which Item should be used by Creature,
 ## override as required (especially if overriding consume).
 ## Return < 0.0 for no use, 1.0 for default
-func get_use_priority(user:Entity) -> float:
+func get_use_priority(user:Actor) -> float:
 	if not usable:
 		return -1.0
 	if amount - consume_amount < 0:
@@ -393,17 +388,13 @@ func _on_use_stage_finished(stage:Stage):
 		## Avoid consuming on stage end
 		pass
 	else:
-		end_use(stage.entity)
+		end_use(stage.actor)
 	#consume(stage.entity)
 	
 ## Use the item
-func use(user:Entity, stage:Stage):
+func use(user:Actor, stage:Stage):
 	last_user = user
-	if last_user.room:
-		last_used_in_world = false
-	else:
-		last_used_in_world = true
-		
+
 	play_use_sound(use_sound_name)
 		
 	is_being_used = true
@@ -422,13 +413,13 @@ func play_use_sound(sound_name:String):
 
 ## Called when Item used
 ## SHOULD override (prefer overriding this over use)
-func on_use(user:Entity, stage:Stage):
+func on_use(user:Actor, stage:Stage):
 	pass
 	#end_use(user)
 	
 ## Call this when the item is finished being used (e.g. all effects done)
 ## NOT called automatically (except via ItemUseStage)
-func end_use(user:Entity):
+func end_use(user:Actor):
 	is_being_used = false
 	use_ended.emit(self, user)
 	play_use_sound(use_ended_sound_name)
@@ -443,18 +434,6 @@ func update_stages():
 func update_equipped_stages():
 	pass
 
-## Called via Room whenever the room is world Room and stages are set
-func update_world_stages():
-	if use_time_left:
-		use_time_left -= 1
-		if not use_time_left:
-			end_use(last_user)
-			
-	if is_equipped: update_equipped_world_stages()
-	
-## Like update_world_stages, but only called if is_equipped == true
-func update_equipped_world_stages():
-	pass
 	
 ## Called via get_stages() on equipper, regardless of whether used or not
 func get_stages() -> Array[Stage]:

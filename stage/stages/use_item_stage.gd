@@ -23,7 +23,7 @@ func get_text() -> String:
 func _on_progressed(_stage: Stage) -> void:
 	match substage:
 		2:
-			item.use(entity, self)
+			item.use(actor, self)
 
 
 func _on_finished(_stage:Stage) -> void:

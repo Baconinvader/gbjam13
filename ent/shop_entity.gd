@@ -24,15 +24,15 @@ func interact():
 		restored = true
 	
 	if do_restore and not restored:
-		if g.player_combatant.health < g.player_combatant.max_health:
+		if g.player_party_member.health < g.player_party_member.max_health:
 			Dlg.restore_health()
 			restored = true
-		if g.player_combatant.luck < g.player_combatant.max_luck:
+		if g.player_party_member.luck < g.player_party_member.max_luck:
 			Dlg.restore_luck()
 			restored = true
 		
 	if not restored:
-		var shop_screen:ShopScreen = Screen.create_from_name("shop_screen")
+		var shop_screen:ShopScreen = g.main.start_screen(load("res://ui/screens/shop_screen.tscn"))
 		#shop_screen.deck = %deck
 		shop_screen.start()
 		

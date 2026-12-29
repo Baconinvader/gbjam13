@@ -7,7 +7,7 @@ class_name AmmunitionItem
 @export var restore_amount:int = 10
 
 ## Get the best RangedWeaponItem to restore using this Item, if any
-func get_best_weapon(user:Entity) -> RangedWeaponItem:
+func get_best_weapon(user:Actor) -> RangedWeaponItem:
 	var party_member := user as PartyMember
 	var weapon:RangedWeaponItem = null
 	
@@ -25,7 +25,7 @@ func get_best_weapon(user:Entity) -> RangedWeaponItem:
 			
 	return weapon
 
-func get_use_priority(user:Entity) -> float:
+func get_use_priority(user:Actor) -> float:
 	if super(user) < 0.0: return -1.0
 	
 	var weapon:RangedWeaponItem = get_best_weapon(user)
@@ -36,7 +36,7 @@ func get_use_priority(user:Entity) -> float:
 	return float(ammo_diff)
 
 		
-func on_use(user:Entity, stage:Stage):
+func on_use(user:Actor, stage:Stage):
 	var weapon:RangedWeaponItem = get_best_weapon(user)
 	Stage.qcs(stage, self, "ammo_restore", {"item":weapon, "amount":restore_amount}, true)
 	

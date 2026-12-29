@@ -8,12 +8,12 @@ class_name Player
 ## Deck consisting of ALL player cards
 #@onready var total_deck:Deck = %total_deck
 
-@onready var combatant:PlayerCombatant = %combatant
+@onready var party_member:PlayerPartyMember = g.party.members[0]
 
 @onready var inventory:Inventory = %inventory
 
 ## Total money player has
-@export var starting_money = 0.0
+@export var starting_money:float = 0.0
 var money:float = 0.0
 func change_money(amount:float):
 	money += amount
@@ -93,19 +93,18 @@ func _input(ev: InputEvent) -> void:
 	
 	
 	if ev.is_action_pressed("start"):
-		var pause_screen:PauseScreen = Screen.create_from_name("pause_screen")
-		pause_screen.start()
+		var pause_screen:PauseScreen = g.main.start_screen(load("res://ui/screens/pause_screen.tscn"))
 	else:
 		
-		if ev.is_action_pressed("debug"):
+		if InputMap.has_action("debug") and ev.is_action_pressed("debug"):
 			if not g.battle_manager:
 				die()
 			else:
 				g.battle_manager.end()
 		
-		if ev.is_action_pressed("debug_save"):
+		if InputMap.has_action("debug_save") and ev.is_action_pressed("debug_save"):
 			Save.save_to_file("test_save1")
-		elif ev.is_action_pressed("debug_load"):
+		elif InputMap.has_action("debug_load") and  ev.is_action_pressed("debug_load"):
 			Save.load_from_file("test_save1")
 		
 func _ready() -> void:
@@ -118,12 +117,11 @@ func die(cause:Object=null):
 
 func finish_die():
 	g.player_died.emit()
-	var gameover_screen:GameoverScreen = Screen.create_from_name("gameover_screen")
-	gameover_screen.start()
+	var gameover_screen:GameoverScreen = g.main.start_screen(load("res://ui/screens/gameover_screen.tscn"))
 	
 func _on_reset():
 	# Reset level
-	combatant.player_levels_dict[1].set_as_current()
+	party_member.player_levels_dict[1].set_as_current()
 	inventory.clear()
 	money = starting_money
 	
@@ -145,7 +143,7 @@ func get_save_props() -> Array[String]:
 
 func get_save_custom_data() -> Dictionary:
 	var dat:Dictionary = super()
-	dat["player_level"] = combatant.level.level
+	dat["player_level"] = party_member.level.level
 	#TODO readd for BV
 	#dat["deck"] = deck.save_data()
 	#dat["total_deck"] = total_deck.save_data()
@@ -164,7 +162,7 @@ func load_data_ready(dat:EntityData):
 	super(dat)
 	var cdat:Dictionary = dat.custom_data
 	
-	var lvl:PlayerLevel = combatant.player_levels_dict[ cdat["player_level"] ]
+	var lvl:PlayerLevel = party_member.player_levels_dict[ cdat["player_level"] ]
 	lvl.set_as_current()
 	#TODO readd for BV
 	#deck.load_data(cdat["deck"])

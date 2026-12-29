@@ -2,7 +2,7 @@ extends Control
 
 class_name DetailsView
 
-@onready var entities_screen_node:EntitiesScreen = %entities_screen
+@onready var entities_screen_node:ActorsScreen = %entities_screen
 
 func _ready():
 	g.main_ready.connect(_on_main_ready)

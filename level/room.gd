@@ -51,15 +51,14 @@ func get_pretty_name() -> String:
 ## If set, music to play when Room entered
 @export var music_name:String = "ambient1"
 
-## If set, sound played when this Room is moved to (in the world)
-@export var move_to_sound_name:String = "move1"
-
+## If set, sound played when this room is moved into (i.e set as current)
+@export var move_into_sound_name:String = "enter_room"
 
 
 @export_category("Texture")
 
 ## Background texture to display
-@export var bg_tex:Texture2D = preload("res://res/gfx/room/detail_room.png")
+@export var bg_tex:Texture2D = preload("res://res/gfx/room/room_empty_bg.png")
 
 
 ## Get FG tex based on current context (i.e. flags)
@@ -68,7 +67,7 @@ func get_current_bg_tex()-> Texture2D:
 	return bg_tex
 
 ## Foreground texture to display
-@export var fg_tex:Texture2D = preload("res://res/gfx/room/foreground_dark.png")
+@export var fg_tex:Texture2D = null
 
 ## Get FG tex based on current context (i.e. flags)
 ## Override as required
@@ -698,6 +697,37 @@ func update_connections():
 	
 	connections = new_connections
 	update_debug()
+	
+## Get all the Stages that the Entities in this room can perform
+func get_stages() -> Array[Stage]:
+	var stages:Array[Stage] = []
+	
+	# Do this instead of just iterating over Entities to handle new Entities added if required
+	#var e_cpy:Array[Entity]
+	#var ents:Array[Entity] = entities.duplicate()
+	#while ents:
+	#	e_cpy = entities.duplicate()
+	#	for ent:Entity in ents:
+	#		var ent_stage:Array[Stage] = ent.get_stages_with_check()
+
+			# Auto-set obj
+	#		for stage:Stage in ent_stage:
+	#			if not stage.obj: stage.obj = ent
+	#		stages.append_array(ent_stage)
+		
+		# If new Entities added, go through and add stages for new Entities
+	#	ents.clear()
+	#	for ent:Entity in entities:
+	#		if not ent in e_cpy:
+	#			ents.append(ent)
+
+	return stages
+
+## Updated when stages set and we are current_room,
+## not called by signal
+## Override as required
+func update_stages():
+	pass
 
 func _ready() -> void:
 	g.reset.connect(_on_reset)
@@ -796,6 +826,8 @@ func get_entity_at(tp:Vector2i, ignore:Array[Entity]=[], solid_only:bool=false) 
 	#var seg:LevelSegments.Segment = segments_node.get_segment_for_tile_pos_ng(tp)
 	# get_tree().get_nodes_in_group("entities")
 	var ptd:PerTileData = get_per_tile_data(tp)
+	if not ptd:
+		return null
 	for entity:Entity in ptd.entities:
 		if entity in ignore or (solid_only and not entity.solid):
 			continue

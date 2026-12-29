@@ -34,7 +34,7 @@ Settings="*res://settings.tscn"
 
 [dialogue_manager]
 
-runtime/balloon_path="res://ui/text_box.tscn"
+runtime/balloon_path="res://ui/ui/text_box.tscn"
 
 [display]
 

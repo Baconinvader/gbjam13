@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://di17b3okwajux"]
+
+[ext_resource type="PackedScene" uid="uid://cwi6b6tmnbw2n" path="res://ui/ui/text_box.tscn" id="1_dkg5h"]
+[ext_resource type="Script" uid="uid://c3dk4tb0k44sc" path="res://ui/ui/main_text_box.gd" id="2_6wgg7"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_6wgg7"]
+device = -1
+keycode = 4194325
+
+[sub_resource type="Shortcut" id="Shortcut_3n0j1"]
+events = [SubResource("InputEventKey_6wgg7")]
+
+[node name="MainTextBox" instance=ExtResource("1_dkg5h")]
+script = ExtResource("2_6wgg7")
+next_button_enabled = true
+ff_seconds_per_step = 0.01
+ff_seconds_per_pause_step = 0.1
+show_character_in_text = true
+
+[node name="history" type="Control" parent="." index="0"]
+anchors_preset = 0
+offset_top = -344.0
+offset_right = 576.0
+offset_bottom = -128.0
+
+[node name="text_container" type="MarginContainer" parent="history" index="0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.148
+offset_bottom = 0.0319977
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="history/text_container" index="0"]
+clip_children = 2
+layout_mode = 2
+mouse_filter = 1
+
+[node name="history_label" type="RichTextLabel" parent="history/text_container/PanelContainer" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+scroll_following = true
+
+[node name="Balloon" parent="." index="1"]
+custom_minimum_size = Vector2(512, 64)
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 0.0
+offset_top = -64.0
+offset_right = 1216.0
+offset_bottom = 0.0
+
+[node name="text_container" parent="Balloon" index="0"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+offset_right = 704.0
+offset_bottom = 0.0
+grow_vertical = 0
+
+[node name="CharacterLabel" parent="Balloon" index="1"]
+offset_top = 248.0
+offset_right = 368.0
+offset_bottom = 294.0
+
+[node name="ResponsesMenu" parent="Balloon" index="2"]
+offset_left = 320.0
+offset_top = -84.0
+offset_right = 480.0
+offset_bottom = -32.0
+
+[node name="ResponseExample" parent="Balloon/ResponsesMenu" index="0"]
+visible = false
+
+[node name="buttons" type="Control" parent="Balloon" index="3"]
+layout_mode = 1
+anchor_top = -0.5
+anchor_bottom = -0.5
+offset_left = 728.0
+offset_right = 728.0
+
+[node name="next_button" type="Button" parent="Balloon/buttons" index="0"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 216.0
+offset_bottom = 96.0
+text = "Next"
+
+[node name="fast_forward_button" type="Button" parent="Balloon/buttons" index="1"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 216.0
+offset_right = 344.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 32
+action_mode = 0
+shortcut = SubResource("Shortcut_3n0j1")
+text = ">>"
+
+[node name="clear_history_button" type="Button" parent="Balloon/buttons" index="2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 344.0
+offset_right = 472.0
+offset_bottom = 96.0
+text = "Clear
+"
+
+[connection signal="dialogue_ended" from="." to="." method="_on_dialogue_ended"]
+[connection signal="dialogue_line_set" from="." to="." method="_on_dialogue_line_set"]
+[connection signal="started_waiting_for_input" from="." to="." method="_on_started_waiting_for_input"]
+[connection signal="finished_typing" from="Balloon/text_container/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/DialogueLabel" to="." method="_on_dialogue_label_finished_typing"]
+[connection signal="started_typing" from="Balloon/text_container/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/DialogueLabel" to="." method="_on_dialogue_label_started_typing"]
+[connection signal="pressed" from="Balloon/buttons/next_button" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="Balloon/buttons/fast_forward_button" to="." method="_on_fast_forward_button_pressed"]
+[connection signal="pressed" from="Balloon/buttons/clear_history_button" to="." method="_on_clear_history_button_pressed"]

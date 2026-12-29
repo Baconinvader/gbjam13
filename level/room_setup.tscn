@@ -1,8 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://ba8dpd0t8qwdw"]
+[gd_scene format=3 uid="uid://ba8dpd0t8qwdw"]
 
 [ext_resource type="Texture2D" uid="uid://d0jo5i08oep51" path="res://res/gfx/int/int_room.tres" id="1_2bwha"]
 [ext_resource type="Script" uid="uid://dj0lakil4vgg7" path="res://level/room_setup.gd" id="1_f13eh"]
-[ext_resource type="Texture2D" uid="uid://c4yy38gdeo7w" path="res://res/gfx/room/detail_room.png" id="3_s5ihv"]
+[ext_resource type="Texture2D" uid="uid://sdhho6fm20r2" path="res://res/gfx/room/room_empty_bg.png" id="3_s5ihv"]
 
 [node name="RoomSetup" type="Node2D"]
 script = ExtResource("1_f13eh")

@@ -30,7 +30,7 @@ static func create_save() -> SaveData:
 	var ts_segs:PackedStringArray = ts.split(":")
 	var hr:String = ts_segs[0].pad_zeros(2)
 	var min:String = ts_segs[1].pad_zeros(2)
-	var info:String = "%s:%s Lvl:%d, Keys:%d" % [hr, min, g.player_combatant.level.level, g.player.inventory.amount_from_name("Key")]
+	var info:String = "%s:%s Lvl:%d, Keys:%d" % [hr, min, g.player_party_member.level.level, g.player.inventory.amount_from_name("Key")]
 	new_save.info = info
 	
 	return new_save

@@ -43,11 +43,11 @@ func apply():
 	Sound.play("damage")
 	Effect.make_effect("damage_effect", position, null)
 	if not is_zero_approx(damage):
-		g.player_combatant.do_damage(damage, self)
-		if g.player_combatant.health <= 0:
+		g.player_party_member.do_damage(damage, self)
+		if g.player_party_member.health <= 0:
 			g.player.finish_die()
 	if not is_zero_approx(luck_decrease):
-		g.player_combatant.change_luck(-luck_decrease)
+		g.player_party_member.change_luck(-luck_decrease)
 	if destroy_on_apply:
 		destroy()
 

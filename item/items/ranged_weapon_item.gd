@@ -39,7 +39,7 @@ func get_ammunition_details() -> String:
 	"%d shot" % max_shots_per_use if max_shots_per_use == 1 else "%d shots" % max_shots_per_use]
 	return ammo_str
 
-func get_use_priority(user:Entity) -> float:
+func get_use_priority(user:Actor) -> float:
 	var base:float = super(user)
 	if base < 0.0: return base
 	if ammunition <= 0:

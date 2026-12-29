@@ -339,13 +339,12 @@ func start_battle() -> bool:
 	do_battle()
 	return true
 			
-## Actually start the card RPG battle thing
+## Actually start RPG battle thing
 func do_battle():
 	pass
-	#TODO implement using custom EntitiesScreen
-	#var battle_screen:BattleScreen = Screen.create_from_name("battle_screen")
+	#TODO implement using custom ActorsScreen
+	#var battle_screen:BattleScreen = g.main.start_screen(load("res://ui/screens/battle_screen.tscn"))
 	#battle_screen.setup_combatants([combatant])
-	#battle_screen.start()
 	#g.battle_manager.ended.connect(_on_battle_manager_ended, CONNECT_ONE_SHOT)
 	
 func _on_battle_manager_ended(winner:String):

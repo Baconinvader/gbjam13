@@ -142,10 +142,12 @@ var parent:Stage = null
 
 ## Object that is responsible for creating this Stage, if any
 var obj:Node = null
+var actor:Actor:
+	get: return obj as Actor if is_instance_valid(obj) else null
 var entity:Entity:
-	get: return obj as Entity if is_instance_valid(obj) else null
+	get: return obj.entity as Entity if (is_instance_valid(obj) and obj is EntityActor) else null
 var creature:Creature:
-	get: return obj as Creature if is_instance_valid(obj) else null
+	get: return obj.creature as Creature if (is_instance_valid(obj) and obj is EntityActor) else null
 var room:Room:
 	get: return obj as Room if is_instance_valid(obj) else null
 
