@@ -16,16 +16,16 @@ signal selected_changed(old_selected:Item)
 @export var max_items:int = 12
 @onready var items_node:Node = $items
 
-## Entity this Inventory is part of, if any
-@export var entity:Entity:get=_get_entity,set=_set_entity
+## Actor this Inventory is part of, if any
+@export var actor:Actor:get=_get_actor,set=_set_actor
 ## Used for overriding
-var _entity:Entity = null
-func _get_entity() -> Entity:
-	if _entity:
-		return _entity
+var _actor:Actor = null
+func _get_actor() -> Actor:
+	if _actor:
+		return _actor
 	# Attempt to get automatically
 	var parent_node:Node = get_parent()
-	while parent_node and not parent_node is Entity:
+	while parent_node and not parent_node is Actor:
 		parent_node = parent_node.get_parent()
 	if parent_node:
 		return parent_node
@@ -65,8 +65,8 @@ func _set_selected_index(val:int):
 	#if val >
 	selected_item = items[val]
 		
-func _set_entity(val:Entity):
-	_entity = val
+func _set_actor(val:Actor):
+	_actor = val
 
 ## Get a item name String for each Item in this Inventory
 func get_item_names() -> Array[String]:

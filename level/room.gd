@@ -226,6 +226,17 @@ func _get_entities() -> Array[Entity]:
 ## Cached version of entities
 var c_entities:Array[Entity] = []
 
+## Get all EntityActors objects in Room
+var actors:Array[EntityActor]:get=_get_actors
+func _get_actors() -> Array[EntityActor]:
+	var actor_list:Array[EntityActor] = []
+	for entity:Entity in entities:
+		if entity.actor:
+			actor_list.append(entity.actor)
+	return actor_list
+## Cached version of Actors
+var c_actors:Array[EntityActor] = []
+
 var creatures:Array[Creature]:get=_get_creatures
 func _get_creatures() -> Array[Creature]:
 	var c_list:Array[Creature] = []
@@ -323,6 +334,8 @@ signal enabled_set()
 ## Emitted whenever entities modified
 signal entities_changed(added:Array, removed:Array)
 
+## Emitted whenever actors modified
+signal actors_changed(added:Array, removed:Array)
 
 		
 ## Play the music for this room, if any
@@ -555,10 +568,6 @@ func reset_health(tile_map:TileMapLayer):
 ## Add an Entity to the correct layer on the Room
 ## If do_set_tile_pos set, Entity tile pos is set to set_pos
 func add_entity(entity:Entity, do_set_tile_pos:bool=false, set_pos:Vector2i=Vector2i.ZERO):
-	if entity is Player:
-		pass
-		
-	
 	var old_entity_room:Room = entity.room
 	
 	if entity.room == self:
@@ -601,6 +610,11 @@ func add_entity(entity:Entity, do_set_tile_pos:bool=false, set_pos:Vector2i=Vect
 	
 	c_entities.append(entity)
 	entities_changed.emit([entity], [])
+	
+	var actor:EntityActor = entity.actor
+	if actor:
+		c_actors.append(actor)
+	actors_changed.emit([actor], [])
 		
 
 ## Remove an Entity from the Room,
@@ -628,10 +642,16 @@ func remove_entity(entity:Entity):
 		var i:int = c_entities.find(entity)
 		if i != -1:
 			c_entities.remove_at(i)
-		pass
 	else:
 		c_entities.erase(entity)
 	entities_changed.emit([], [entity])
+	
+	if entity.actor:
+		remove_actor(entity.actor)
+		
+func remove_actor(actor:EntityActor):
+	c_actors.erase(actor)
+	actors_changed.emit([], [actor])
 
 ## Is a single tile available for setting
 func is_tile_free(pos:Vector2i) -> bool:

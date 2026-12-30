@@ -309,7 +309,7 @@ func update_details():
 		
 	var text_colour:Color = Color.WHITE
 	if inventory and inventory.entity:
-		if item.usable and not item.can_use(inventory.entity):
+		if item.usable and not item.can_use(inventory.actor):
 			text_colour = Color.RED
 	
 	amount_colour = text_colour

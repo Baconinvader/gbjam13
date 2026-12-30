@@ -1,7 +1,7 @@
-[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://c0rui6tst5510"]
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://e4kih70q45vy"]
 
-[ext_resource type="Texture2D" uid="uid://ny7eyjo5n1ct" path="res://res/gfx/ss_items.png" id="1_vp25y"]
+[ext_resource type="Texture2D" uid="uid://d04y8j2ykvppn" path="res://res/gfx/ss_items.png" id="1_e3fap"]
 
 [resource]
-atlas = ExtResource("1_vp25y")
-region = Rect2(0, 0, 16, 16)
+atlas = ExtResource("1_e3fap")
+region = Rect2(32, 0, 32, 32)

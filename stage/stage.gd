@@ -421,11 +421,11 @@ static func ms(new_stage_name:String, kwargs:Dictionary[String,Variant]={}) -> S
 	if not ResourceLoader.exists(scene_path):
 		scene_path = g.scene_path_from_name(new_stage_name+"_stage", g.NameType.STAGE)
 	if not ResourceLoader.exists(scene_path):
-		scene_path = g.scene_path_from_name(new_stage_name.to_snake_case(), g.NameType.ORDER)
+		scene_path = g.scene_path_from_name(new_stage_name.to_snake_case(), g.NameType.STAGE)
 	if not ResourceLoader.exists(scene_path):
-		scene_path = g.scene_path_from_name(new_stage_name.to_snake_case()+"_stage", g.NameType.ORDER)
+		scene_path = g.scene_path_from_name(new_stage_name.to_snake_case()+"_stage", g.NameType.STAGE)
 	
-
+	print(scene_path)
 	new_stage = load(scene_path).instantiate()
 	#new_stage.stage_name = new_stage_name
 		

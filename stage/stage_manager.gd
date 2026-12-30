@@ -66,7 +66,7 @@ var queued_new_stages:Array[Stage] = []
 
 ## Get all the stages Entities want to do
 func get_new_stages() -> Array[Stage]:
-	var diff = time - last_stage_time
+	var diff:float = time - last_stage_time
 	last_stage_time = time
 	
 	var stages:Array[Stage] = []
@@ -84,6 +84,9 @@ func get_new_stages() -> Array[Stage]:
 	else:
 		if g.level:
 			stages += g.level.get_stages()
+			
+		if g.current_screen is ActorsScreen:
+			stages += g.current_screen.get_stages()
 		
 	return stages
 	

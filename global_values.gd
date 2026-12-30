@@ -88,6 +88,9 @@ const WW:int = 160
 const WH:int = 144
 const START_WINDOW_SCALE:float = 5.0
 
+## Whether or not to apply post process and HUD colouring
+const PALETTE_ENABLED:bool = false
+
 enum PaletteColour {
 	DARK_PURPLE = 0,
 	PURPLE = 1,
@@ -104,6 +107,9 @@ var palette:Array[Color] = [
 ]:set=_set_palette
 func _set_palette(val:Array[Color]):
 	palette = val
+	if not PALETTE_ENABLED:
+		return
+		
 	#var theme:Theme = ProjectSettings.get_setting("gui/theme/custom")
 	var def_theme:Theme = ThemeDB.get_project_theme()
 	var tb_theme:Theme = load("res://res/text_box_theme.tres")
@@ -121,6 +127,8 @@ func apply_palette_to_theme(theme:Theme,
 	font_colour_index:PaletteColour=PaletteColour.DARK_PURPLE,
 	font_outline_colour_index:PaletteColour=PaletteColour.PURPLE):
 	
+	if not PALETTE_ENABLED:
+		Err.warn("apply_palette_to_theme called when palette not enabled")
 	for tn:String in theme.get_type_list(): #["Label", "RichTextLabel", "Button", "MarginContainer", "PanelContainer"]:
 			# Label
 			theme.set_color("font_color", tn, palette[font_colour_index])
@@ -284,6 +292,10 @@ func scene_path_from_name(node_name:String, node_type:NameType) -> String:
 			base = Item.ITEM_BASE_PATH
 		NameType.ENEMY:
 			base = Enemy.ENEMY_BASE_PATH
+		NameType.STAGE:
+			base = Stage.BASE_STAGE_PATH
+		NameType.ORDER:
+			base = Order.BASE_ORDER_PATH
 	
 	var scene_path:String = "%s%s.tscn" % [base, node_name]
 	

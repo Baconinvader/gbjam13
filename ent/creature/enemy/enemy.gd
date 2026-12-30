@@ -418,7 +418,9 @@ func _on_added_to_room(old_room:Room):
 	if old_room:
 		old_room.enabled_set.disconnect(_on_room_enabled_set)
 	if room:
-		room.enabled_set.connect(_on_room_enabled_set)
+		if not room.enabled_set.is_connected(_on_room_enabled_set):
+			room.enabled_set.connect(_on_room_enabled_set)
+
 
 func _on_room_enabled_set():
 	if room.enabled:

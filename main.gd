@@ -49,13 +49,14 @@ func _ready():
 
 	var start_screen:StartScreen = g.main.start_screen(load("res://ui/screens/start_screen.tscn"))
 	
-	var mat:ShaderMaterial = %pp_rect.material
-	
-	for i in 4:
-		var col:Color = g.get_palette_colour(i)
-		var vec4:Vector4 = Vector4(col.r, col.g, col.b, col.a)
-		mat.set_shader_parameter("out_colour%d" % (i+1), vec4)
-	#text_box.start(load("res://dlg/dlg_test.dialogue"), "start")
+	if g.PALETTE_ENABLED:
+		var mat:ShaderMaterial = %pp_rect.material
+		if mat:
+			for i in 4:
+				var col:Color = g.get_palette_colour(i)
+				var vec4:Vector4 = Vector4(col.r, col.g, col.b, col.a)
+				mat.set_shader_parameter("out_colour%d" % (i+1), vec4)
+			#text_box.start(load("res://dlg/dlg_test.dialogue"), "start")
 	
 	
 # Start a new screen e.g. transition screen

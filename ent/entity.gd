@@ -23,6 +23,12 @@ func get_pretty_name() -> String:
 	return entity_name.capitalize()
 
 
+@export_category("Actor")
+
+## EntityActor associated with this Entity, if any.
+## (Assume we can only have one for now)
+## Set via EntityActor
+var actor:EntityActor = null
 	 
 		
 ## Whether this Entity is considerd solid

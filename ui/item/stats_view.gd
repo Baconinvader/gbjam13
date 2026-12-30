@@ -2,7 +2,7 @@ extends Control
 
 class_name StatsView
 
-## Can either be an Item or a Creature
+## Can either be an Item or a Combatant
 @export var obj:Node:set=_set_obj
 func _set_obj(val:Node):
 	obj = val
@@ -26,8 +26,8 @@ const DEFENSE_TYPE_ICONS:Dictionary[g.DamageType, Texture2D] = {
 
 var item:Item:
 	get: return obj as Item
-var creature:Creature:
-	get: return obj as Creature
+var combatant:Combatant:
+	get: return obj as Combatant
 	
 	
 func update_info():
@@ -38,22 +38,22 @@ func update_info():
 	%stats_list.clear()
 	
 	# Show damage
-	if creature:
+	if combatant:
 		var val_str:String
 		var icon:Texture2D = preload("res://res/gfx/ui/icons/damage_icon.tres")
-		if creature is PartyMember:
+		if combatant is PartyMember:
 			var dmg1:float = 0.0
 			var dmg2:float = 0.0
-			if creature.weapon_primary: dmg1 = creature.get_base_damage_for_weapon(creature.weapon_primary, null)
-			if creature.weapon_secondary: dmg2 = creature.get_base_damage_for_weapon(creature.weapon_secondary, null)
+			if combatant.weapon_primary: dmg1 = combatant.get_base_damage_for_weapon(combatant.weapon_primary, null)
+			if combatant.weapon_secondary: dmg2 = combatant.get_base_damage_for_weapon(combatant.weapon_secondary, null)
 			val_str = "DMG: %s / %s" % [dmg1, dmg2]
 		else:
-			val_str = "DMG: %s" % creature.base_damage
+			val_str = "DMG: %s" % combatant.base_damage
 			
 		%stats_list.add_item(val_str, icon, false)
 	
 	# Show defense
-	if (item is ArmourItem) or creature:
+	if (item is ArmourItem) or combatant:
 		for type:g.DamageType in defense_types_to_show:
 			var icon:Texture2D = DEFENSE_TYPE_ICONS[type]
 			var type_name:String = g.DamageType.find_key(type).to_lower()
@@ -63,8 +63,8 @@ func update_info():
 				var armour := item as ArmourItem
 				val = armour.get_defense(type)
 				
-			elif creature:
-				val = -creature.calculate_defense_from_damage(0.0, type)
+			elif combatant:
+				val = -combatant.calculate_defense_from_damage(0.0, type)
 				
 			var val_str:String = "DEF [%s]: %s" % [type_name, val]
 				

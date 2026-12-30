@@ -112,6 +112,7 @@ func set_small_views_scroll(val:float):
 
 
 func _ready() -> void:
+	super()
 	setup.call_deferred()
 	
 func setup():
@@ -196,4 +197,9 @@ func update_info():
 func update_details(det_string:String = "\n"):
 	%details.text = det_string
 		
+func get_stages() -> Array[Stage]:
+	var stages:Array[Stage] = []
+	for actor:Actor in actors:
+		stages += actor.get_stages()
+	return stages
 	

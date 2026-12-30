@@ -63,8 +63,7 @@ func update_info():
 	%room_name.text = room.pretty_name
 	
 	# Ensure our views are up to date
-	# Use c_entities as an Entity may be exitING Room entities node
-	entities = room.c_entities
+	actors.assign(room.c_actors)
 	super()
 	
 func update_details(det_string:String = "\n"):
@@ -72,8 +71,8 @@ func update_details(det_string:String = "\n"):
 		det_string += "> "
 	det_string += "%s\n" % room.room_name
 	
-	for ent:Entity in entities:
-		if g.stage_manager.current_stage and g.stage_manager.current_stage.entity == ent:
+	for actor:Actor in actors:
+		if g.stage_manager.current_stage and g.stage_manager.current_stage.actor == actor:
 			det_string += "> "
-		det_string += "%s\n" % ent.entity_name
+		det_string += "%s\n" % actor.actor_name
 	super(det_string)

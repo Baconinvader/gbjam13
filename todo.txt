@@ -46,4 +46,8 @@ Error.gd update from DBD for ed err
 
 party fix/remove other party members
 
-globals.gd inputs checking improvement system
+re-add palette system (see "if mat:" in main, and set post process rect shader)
+
+DRILLBOT:
+-globals.gd inputs checking improvement system
+-ASTAR

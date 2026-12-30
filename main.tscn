@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://b2t86eaqlwqex"]
 
 [ext_resource type="Script" uid="uid://daw6og0ajkwd5" path="res://main.gd" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://di17b3okwajux" path="res://ui/ui/main_text_box.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dk45pxn2u3m55" path="res://ui/ui/main_text_box.tscn" id="2_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://b5sk5wwip0kyg" path="res://party/party.tscn" id="2_272bh"]
-[ext_resource type="Material" uid="uid://cjucmvb7ak5e1" path="res://res/post_process.tres" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bji7jdyo8twgt" path="res://ui/player_hud.tscn" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://dah5x6nutewff" path="res://stage/stage_manager.tscn" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://cevupcxmtvqgd" path="res://order/order_manager.tscn" id="6_7mycd"]
@@ -31,16 +30,23 @@ unique_name_in_owner = true
 
 [node name="main_text_box" parent="ui" unique_id=560143769 instance=ExtResource("2_1bvp3")]
 unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -26.0
+offset_bottom = -26.0
+grow_vertical = 0
+scale = Vector2(0.25, 0.25)
 
 [node name="post_process" type="CanvasLayer" parent="." unique_id=1799711287]
 unique_name_in_owner = true
 layer = 2
+visible = false
 follow_viewport_enabled = true
 
 [node name="pp_rect" type="ColorRect" parent="post_process" unique_id=997955480]
 unique_name_in_owner = true
 visible = false
-material = ExtResource("2_h2yge")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
