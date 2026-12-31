@@ -21,7 +21,7 @@ func get_use_priority(user:Actor) -> float:
 	return 1.0
 
 ## Base damage that wil be done to the specified target,
-## before applying defense, etc.
+## before applying defence, etc.
 ## Override as required
 func get_base_damage(_target:Entity) -> float:
 	return base_damage

@@ -43,18 +43,18 @@ var weapon_secondary:WeaponItem:
 		return item as WeaponItem
 
 ## Get base damage reduction for a given type
-func get_defense_for_type(type:g.DamageType) -> float:
-	var def_sum:float = base_defense
+func get_defence_for_type(type:g.DamageType) -> float:
+	var def_sum:float = base_defence
 	for item:Item in gear:
 		var armour := item as ArmourItem
 		if not armour:continue
 		
-		var def:float = armour.get_defense(type)
+		var def:float = armour.get_defence(type)
 		def_sum += def
 	return def_sum
 			
-func calculate_defense_from_damage(amount:float, type:g.DamageType, source:Object=null) -> float:
-	return minf(get_defense_for_type(type), amount)
+func calculate_defence_from_damage(amount:float, type:g.DamageType, source:Object=null) -> float:
+	return minf(get_defence_for_type(type), amount)
 	
 
 	
@@ -73,7 +73,7 @@ func calculate_damage_to(target:Entity) -> float:
 		
 	var type:g.DamageType = attack_item.damage_type
 	var dmg:float = get_base_damage_for_weapon(attack_item, target)
-	var def:float = target.calculate_defense_from_damage(dmg, type, self)
+	var def:float = target.calculate_defence_from_damage(dmg, type, self)
 	return dmg-def
 
 ## Make sure to actually set the correct values from this in get_stages()

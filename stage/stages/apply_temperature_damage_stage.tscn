@@ -37,10 +37,10 @@ func _on_started_late(stage: Stage) -> void:
 	var dmg_mod:float
 	if creature.temperature <= -1.0: # Cold damage
 		base = floorf(-creature.temperature)
-		dmg_mod = -creature.calculate_defense_from_damage(dmg_base, g.DamageType.COLD, self)
+		dmg_mod = -creature.calculate_defence_from_damage(dmg_base, g.DamageType.COLD, self)
 	elif creature.temperature >= 1.0: # Heat damage
 		base = floorf(creature.temperature)
-		dmg_mod = -creature.calculate_defense_from_damage(dmg_base, g.DamageType.FIRE, self)
+		dmg_mod = -creature.calculate_defence_from_damage(dmg_base, g.DamageType.FIRE, self)
 	else:
 		base = 0.0
 		dmg_mod = 0.0

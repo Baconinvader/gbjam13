@@ -66,12 +66,11 @@ func _get_damage() -> float:
 	return maxf(0.0,dmg)
 	
 ## Subtracted from damage
-@export_range(0,5,1.0) var base_defence:float = 0.0
 var defence:float:get=_get_base_defence
 func _get_base_defence() -> float:
 	var def:float = base_defence
 	for eff:StatusEffect in status_effects: def = eff.modify_defence(def)
-	return def # You CAN have neg defense
+	return def # You CAN have neg defence
 	
 @export_range(0,1,0.05) var base_accuracy:float = 1.0
 ## Chance of an attack being successful
@@ -133,8 +132,8 @@ signal healed(amount:float, effect_name:String)
 
 ## Get the amount of damage RESISTED from an attack,
 ## override as required, make sure to call in calculate_damage_to
-func calculate_defense_from_damage(amount:float, type:g.DamageType, source:Object=null) -> float:
-	return minf(base_defense, amount)
+func calculate_defence_from_damage(amount:float, type:g.DamageType, source:Object=null) -> float:
+	return minf(base_defence, amount)
 
 
 

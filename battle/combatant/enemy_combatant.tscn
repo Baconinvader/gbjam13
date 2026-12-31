@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c1hf4c3wnbv17"]
+
+[ext_resource type="PackedScene" uid="uid://cc2px2usawia3" path="res://battle/combatant/combatant.tscn" id="1_j7yu2"]
+[ext_resource type="Script" uid="uid://dopgpuruyafmr" path="res://battle/combatant/enemy_combatant.gd" id="2_pyvlp"]
+
+[node name="EnemyCombatant" unique_id=504853595 instance=ExtResource("1_j7yu2")]
+script = ExtResource("2_pyvlp")

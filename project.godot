@@ -38,10 +38,10 @@ runtime/balloon_path="res://ui/ui/text_box.tscn"
 
 [display]
 
-window/size/viewport_width=160
-window/size/viewport_height=144
-window/size/window_width_override=640
-window/size/window_height_override=576
+window/size/viewport_width=800
+window/size/viewport_height=720
+window/size/window_width_override=800
+window/size/window_height_override=720
 window/stretch/mode="viewport"
 
 [dotnet]

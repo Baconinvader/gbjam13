@@ -5,12 +5,12 @@
 
 [node name="ArmourItem" instance=ExtResource("1_oeawt")]
 script = ExtResource("2_cdmhi")
-base_defense = 1.0
-type_defense = Dictionary[int, float]({
+base_defence = 1.0
+type_defence = Dictionary[int, float]({
 1: 0.0,
 2: 0.0,
 3: 0.0,
 4: 0.0,
 5: 0.0
 })
-temperature_change_defense_mult = 0.25
+temperature_change_defence_mult = 0.25

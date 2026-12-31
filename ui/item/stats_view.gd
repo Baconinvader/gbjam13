@@ -8,7 +8,7 @@ func _set_obj(val:Node):
 	obj = val
 	update_info()
 	
-@export var defense_types_to_show:Array[g.DamageType] = [
+@export var defence_types_to_show:Array[g.DamageType] = [
 	g.DamageType.BLUNT,
 	g.DamageType.SHARP,
 	g.DamageType.ENERGY,
@@ -16,12 +16,12 @@ func _set_obj(val:Node):
 	g.DamageType.COLD
 ]
 
-const DEFENSE_TYPE_ICONS:Dictionary[g.DamageType, Texture2D] = {
-	g.DamageType.BLUNT:preload("res://res/gfx/ui/icons/defense_icon_blunt.tres"),
-	g.DamageType.SHARP:preload("res://res/gfx/ui/icons/defense_icon_sharp.tres"),
-	g.DamageType.ENERGY:preload("res://res/gfx/ui/icons/defense_icon_energy.tres"),
-	g.DamageType.FIRE:preload("res://res/gfx/ui/icons/defense_icon_fire.tres"),
-	g.DamageType.COLD:preload("res://res/gfx/ui/icons/defense_icon_cold.tres")
+const defence_TYPE_ICONS:Dictionary[g.DamageType, Texture2D] = {
+	g.DamageType.BLUNT:preload("res://res/gfx/ui/icons/defence_icon_blunt.tres"),
+	g.DamageType.SHARP:preload("res://res/gfx/ui/icons/defence_icon_sharp.tres"),
+	g.DamageType.ENERGY:preload("res://res/gfx/ui/icons/defence_icon_energy.tres"),
+	g.DamageType.FIRE:preload("res://res/gfx/ui/icons/defence_icon_fire.tres"),
+	g.DamageType.COLD:preload("res://res/gfx/ui/icons/defence_icon_cold.tres")
 }
 
 var item:Item:
@@ -52,19 +52,19 @@ func update_info():
 			
 		%stats_list.add_item(val_str, icon, false)
 	
-	# Show defense
+	# Show defence
 	if (item is ArmourItem) or combatant:
-		for type:g.DamageType in defense_types_to_show:
-			var icon:Texture2D = DEFENSE_TYPE_ICONS[type]
+		for type:g.DamageType in defence_types_to_show:
+			var icon:Texture2D = defence_TYPE_ICONS[type]
 			var type_name:String = g.DamageType.find_key(type).to_lower()
 			
 			var val:float = 0.0
 			if item:
 				var armour := item as ArmourItem
-				val = armour.get_defense(type)
+				val = armour.get_defence(type)
 				
 			elif combatant:
-				val = -combatant.calculate_defense_from_damage(0.0, type)
+				val = -combatant.calculate_defence_from_damage(0.0, type)
 				
 			var val_str:String = "DEF [%s]: %s" % [type_name, val]
 				

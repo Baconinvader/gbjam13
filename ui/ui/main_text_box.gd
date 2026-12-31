@@ -257,7 +257,7 @@ func fast_forward():
 
 ## Add a new line to the history
 func add_to_history(val:String):
-	if g.current_screen: return
+	#if g.current_screen: return
 	history_lines.append(val)
 	
 	var line:String = "\n" + val

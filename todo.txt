@@ -11,7 +11,7 @@ Move stage stuff from TF Entity to separate
 Update Combatant and make combat agnostic
 -and connect with stage manager
 
-merge defense and base_defence
+merge defence and base_defence
 
 figure out and ensure update_stages() installed
 

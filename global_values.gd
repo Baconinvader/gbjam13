@@ -196,6 +196,15 @@ signal level_reset(old_level:Level)
 
 var party:Party = null
 
+## Whether or not we should be currently handling stages
+var using_stages:bool:
+	get():
+		if g.current_screen is ActorsScreen:
+			return true
+		elif g.stage_manager.stage_list:
+			return true
+		return false
+		
 #endregion
 	
 #region Manager

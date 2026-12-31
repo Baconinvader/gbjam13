@@ -29,7 +29,11 @@ func get_pretty_name() -> String:
 ## (Assume we can only have one for now)
 ## Set via EntityActor
 var actor:EntityActor = null
-	 
+
+## Typed version of actor
+var combatant:Combatant:
+	get:
+		return actor as Combatant if actor is Combatant else null
 		
 ## Whether this Entity is considerd solid
 @export var solid:bool=true
@@ -156,25 +160,58 @@ signal start_died(entity:Entity, cause:Object)
 ## Emitted when die method called
 signal died(entity:Entity, cause:Object)
 
-# Max health of entity, set to -1 for no health system
-@export var max_health:float = -1.0:set=_set_max_health
+## Internal health system used if EntityActor not set
+@export var _max_health:float = -1.0
+## Max health of Entity, set to -1 for no health system
+var max_health:float = -1.0:get=_get_max_health,set=_set_max_health
+func _get_max_health() -> float:
+	return combatant.max_health if combatant else _max_health
 func _set_max_health(val:float):
-	var old_val:float = max_health
-	max_health = val
-	stat_changed.emit("max_health", old_val)
+	if combatant:
+		combatant.health = val
+	else:
+		var old_val:float = max_health
+		max_health = val
+		stat_changed.emit("max_health", old_val)
 
-@export var base_defense:float = 0.0
-	
+## Internal health system used if EntityActor not set
+@export var _base_defence:float = 0.0
+
+var base_defence:float:get=_get_base_defence,set=_set_base_defence
+func _get_base_defence() -> float:
+	if combatant:
+		return combatant.base_defence
+	else:
+		return _base_defence
+func _set_base_defence(val:float):
+	if combatant:
+		combatant.base_defence = val
+	else:
+		_base_defence = val
+
+var defence:float:get=_get_defence
+func _get_defence() -> float:
+	if combatant:
+		return combatant.defence
+	else:
+		return base_defence
 	
 ## Last thing to damage this Entity
 var last_damage_source:Object = null
-	
-@onready var health:float = max_health:set=_set_health
+
+## Internal health system used if EntityActor not set
+var _health:float = -1.0
+var health:float = max_health:get=_get_health,set=_set_health
+func _get_health() -> float:
+	return combatant.health if combatant else _health
 func _set_health(val:float):
-	health = clampf(val, 0.0, max_health)
-	if has_health:
-		if health <= 0:
-			start_die_action()
+	if combatant:
+		combatant.health = val
+	else:
+		_health = clampf(val, 0.0, max_health)
+		if has_health:
+			if _health <= 0:
+				start_die_action()
 			
 ## Create a new DieAction if turn manager has a current_action
 ## Otherwise, call start_die directly
@@ -223,9 +260,6 @@ func _get_has_health() -> bool:
 		return false
 	else:
 		return true
-
-## Damage reduction, subtracts from amount on do_damage
-var defense:float=0
 
 
 ## Sounds to choose between when movement occurs, if any
@@ -574,12 +608,15 @@ func interact():
 		Dlg.queue_text(interact_text if interact_text else interact_dlg_resource)
 	
 ## Damage this Entity and set it's damage source
-## Returns the actual amount of damage done after damage model/defense applied
+## Returns the actual amount of damage done after damage model/defence applied
 func do_damage(amount:float, source:Object=null) -> float:
-	if damage_model:
-		amount = damage_model.modify_damage(amount, source)
-	amount -= defense
-	amount = maxf(amount, 0.0)
+	if combatant:
+		amount = combatant.do_damage(amount, source)
+	else:
+		if damage_model:
+			amount = damage_model.modify_damage(amount, source)
+		amount -= base_defence
+		amount = maxf(amount, 0.0)
 	
 	if source:
 		last_damage_source = source

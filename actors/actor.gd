@@ -90,7 +90,7 @@ func change_health(amount:float, cause:Object=null):
 ## Whether this Actor should be considered to have a health system or not
 var has_health:
 	get: return true if max_health > 0.0 else false
-@export var base_defense:float = 0.0
+@export_range(0,5,1.0) var base_defence:float = 0.0
 	
 	
 ## If set, Actor will be destroyed through a die_stage when next possible
