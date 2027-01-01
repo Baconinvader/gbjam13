@@ -24,56 +24,48 @@ func _set_small_view_scroll_vertical_float(val:float):
 
 
 		
-## Get all ActorViews
-var actor_views:Array[ActorView]:get=_get_actor_views
-func _get_actor_views() -> Array[ActorView]:
-	var view_list:Array[ActorView] = []
-	for child:Node in %actor_views.get_children():
-		var view := child as ActorView
-		if not view or view.is_queued_for_deletion(): continue
-		view_list.append(view)
+## All ActorViews in dict form, modified via add_view
+var actor_views_dict:Dictionary[Actor,Array] = {}
+## All ActorViews in list form, modified via add_view
+var actor_views:Array[ActorView] = []
 
-	return view_list
-	
-## Get all ActorViews in small_actor_views_list
-var small_actor_views:Array[ActorView]:get=_get_small_actor_views
-func _get_small_actor_views() -> Array[ActorView]:
-	var view_list:Array[ActorView] = []
-	for child:Node in %small_actor_views_list.get_children():
-		var view := child as ActorView
-		if not view or view.is_queued_for_deletion(): continue
-		view_list.append(view)
+## Return the (first) ActorView for an Actor
+func get_view(obj:Actor) -> ActorView:
+	return actor_views_dict.get(obj,[null])[0]
 
-	return view_list
-	
-## Get the ActorView for an Actor, if one exists
-func get_view(actor:Actor) -> ActorView:
-	var c_views:Array[ActorView] = actor_views
-	for view:ActorView in c_views:
-		if view.actor == actor:
-			return view
-	return null
-		
-## Add an ActorView for an Actor, calls place_actor_view
-func add_actor_view(actor:Actor) -> ActorView:
-	var existing_view:ActorView = get_view(actor)
+## Add an ActorView for a given Actor, calls add_actor_view for each view
+func add_actor(actor:Actor) -> Array[ActorView]:
+	var new_views:Array[ActorView] = []
+	var existing_view:ActorView = actor_views_dict.get(actor)
 	if existing_view:
 		Err.warn("ActorView %s already exists for %s" % [existing_view, actor])
-		return existing_view
+		return [existing_view]
 		
 	var actor_view:ActorView
 	if actor is EntityActor and actor.entity is Creature:
 		actor_view = load("res://ui/detail/creature_view.tscn").instantiate()
+		actor_view.actor = actor
+		add_actor_view(actor_view)
+		new_views.append(actor_view)
 		
 		var small_view:SmallCreatureActorView = load("res://ui/detail/small_creature_view.tscn").instantiate()
 		small_view.actor = actor
-		small_view.name = "small_view_%s" % [actor._to_string()]
-		place_actor_view(small_view)
+		add_actor_view(small_view)
+		new_views.append(small_view)
 	else:
 		actor_view = load("res://ui/detail/actor_view.tscn").instantiate()
+		actor_view.actor = actor
+		add_actor_view(actor_view)
+		new_views.append(actor_view)
+	return new_views
 		
-	actor_view.actor = actor
-	actor_view.name = "view_%s" % [actor._to_string()]
+## Add an ActorView to listed views, calls place_actor_view
+func add_actor_view(actor_view:ActorView) -> ActorView:
+	var actor_view_name:String = ""
+	if actor_view.is_small:
+		actor_view_name += "small_"
+	actor_view_name += "view_%s" % [actor_view.actor._to_string()]
+	actor_view.name = actor_view_name
 	place_actor_view(actor_view)
 	return actor_view
 		
@@ -129,11 +121,6 @@ func _on_stage_started(stage:Stage):
 	update_details()
 	
 
-## SHow all actors
-func show_all():
-	%actor_views.visible = true
-	for view:ActorView in actor_views:
-		view.visible = true
 
 ## Update shown nodes to only show footer/details for single object
 func show_detail_for_actor(actor:Actor):
@@ -178,9 +165,7 @@ func update_info():
 	
 	# Use c_actors as an Actor
 	var c_actors:Array[Actor] = actors
-	var c_views:Array[ActorView] = actor_views
-	var c_small_views:Array[ActorView] =  small_actor_views
-	
+
 	var actors_to_add:Array[Actor] = []
 	for actor:Actor in c_actors:
 		var view = get_view(actor)
@@ -188,7 +173,7 @@ func update_info():
 			actors_to_add.append(actor)
 	
 	var views_to_remove:Array[ActorView] = []
-	for view:ActorView in c_views + c_small_views:
+	for view:ActorView in actor_views:
 		if not view.actor or not is_instance_valid(view.actor) or \
 		view.actor.is_queued_for_deletion() or not view.actor in c_actors:
 			# Bit of a hack
@@ -200,7 +185,7 @@ func update_info():
 			
 			
 	for actor:Actor in actors_to_add:
-		add_actor_view(actor)
+		add_actor(actor)
 	for view:ActorView in views_to_remove:
 		view.queue_free()
 		

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cb37ejvjdvt6n"]
+
+[ext_resource type="PackedScene" uid="uid://vyhge5cem8t4" path="res://ui/battle/party_member_view_list.tscn" id="1_x4jm8"]
+[ext_resource type="PackedScene" uid="uid://d0qj0ua0wec06" path="res://ui/battle/battle_party_member_view.tscn" id="2_n5qyg"]
+
+[node name="BattlePartyMemberViewList" unique_id=279831809 instance=ExtResource("1_x4jm8")]
+combatant_view_scene = ExtResource("2_n5qyg")
+
+[node name="bg_panel" type="Panel" parent="." index="0" unique_id=1673028866]
+modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

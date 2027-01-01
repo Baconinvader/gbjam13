@@ -72,8 +72,8 @@ func _ready() -> void:
 func update_info():
 	if not actor:
 		%tex.texture = null
-		%header_actor_name.text = "[NOACT]"
-		%footer_actor_name.text = "[NOACT]"
+		$header/header_actor_name.text = "[NOACT]"
+		$footer/footer_actor_name.text = "[NOACT]"
 		return
 		
 	%tex.texture = actor.tex
@@ -83,10 +83,10 @@ func update_info():
 		$tex.texture = actor.small_tex
 	
 	if "pretty_name" in actor:
-		%footer_actor_name.text = actor.pretty_name
+		$footer/footer_actor_name.text = actor.pretty_name
 	else:
-		%footer_actor_name.text = actor.actor_name + ("_%d" % actor.actor_id)
-	%header_actor_name.text = %footer_actor_name.text
+		$footer/footer_actor_name.text = actor.actor_name + ("_%d" % actor.actor_id)
+	$header/header_actor_name.text = $footer/footer_actor_name.text
 		
 	if show_footer and has_footer:
 		%footer.visible = true

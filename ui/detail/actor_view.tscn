@@ -38,7 +38,6 @@ patch_margin_right = 1
 patch_margin_bottom = 1
 
 [node name="footer_actor_name" type="Label" parent="footer" unique_id=1249892485]
-unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -48,7 +47,7 @@ offset_top = -152.0
 offset_right = 128.0
 offset_bottom = -129.0
 grow_vertical = 0
-text = "[NOENT]"
+text = "[NOACT]"
 
 [node name="header" type="NinePatchRect" parent="." unique_id=1819054117]
 unique_name_in_owner = true
@@ -65,8 +64,7 @@ patch_margin_right = 1
 patch_margin_bottom = 1
 
 [node name="header_actor_name" type="Label" parent="header" unique_id=1970162939]
-unique_name_in_owner = true
 layout_mode = 1
 offset_right = 120.0
 offset_bottom = 23.0
-text = "[NOENT]"
+text = "[NOACT]"

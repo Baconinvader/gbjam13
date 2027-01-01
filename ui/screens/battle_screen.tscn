@@ -4,16 +4,33 @@
 [ext_resource type="Script" uid="uid://4yifqa5k5650" path="res://ui/screens/battle_screen.gd" id="2_dg66r"]
 [ext_resource type="PackedScene" uid="uid://c2xmgcgq4hhu0" path="res://battle/battle_handler.tscn" id="3_3u2nh"]
 [ext_resource type="PackedScene" uid="uid://d0nsdpkpkgmwj" path="res://ui/battle/enemy_actor_view_list.tscn" id="3_082eu"]
+[ext_resource type="PackedScene" uid="uid://cb37ejvjdvt6n" path="res://ui/battle/battle_party_member_view_list.tscn" id="4_o1t0g"]
 
 [node name="BattleScreen" unique_id=1647782069 instance=ExtResource("1_xcnns")]
 script = ExtResource("2_dg66r")
 
-[node name="small_actor_views_list_base" parent="." index="6" unique_id=1499282037]
+[node name="actor_views" parent="." index="3" unique_id=275383658]
 visible = false
 
-[node name="enemy_views_list" parent="." index="7" unique_id=279831809 instance=ExtResource("3_082eu")]
+[node name="small_actor_views_list_base" parent="." index="5" unique_id=1499282037]
+visible = false
+
+[node name="enemy_views_list" parent="." index="6" unique_id=279831809 instance=ExtResource("3_082eu")]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = 10
+anchor_bottom = 0.0
+offset_top = 192.0
+offset_bottom = 384.0
+grow_vertical = 1
+
+[node name="party_member_views_list" parent="." index="7" unique_id=2043853685 instance=ExtResource("4_o1t0g")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+offset_top = -208.0
+grow_vertical = 0
 
 [node name="battle_handler" parent="." index="8" unique_id=2125266389 instance=ExtResource("3_3u2nh")]
 unique_name_in_owner = true

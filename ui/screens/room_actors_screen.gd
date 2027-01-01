@@ -33,10 +33,7 @@ func _on_stage_started(stage:Stage):
 	
 	super(stage)
 
-func show_all():
-	if not room: return
-	super()
-	
+
 func show_obj(obj:Object):
 	if not room: return
 	super(obj)

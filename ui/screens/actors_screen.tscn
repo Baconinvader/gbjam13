@@ -47,17 +47,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="room_name" type="Label" parent="." unique_id=490395736]
-unique_name_in_owner = true
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-theme_override_constants/shadow_outline_size = 2
-text = "[NOROOMNAME]"
-
 [node name="details" type="Label" parent="." unique_id=2113155017]
 unique_name_in_owner = true
 layout_mode = 1

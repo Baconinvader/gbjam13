@@ -47,19 +47,29 @@ func _set__current(val:Combatant):
 func _get_current() -> Combatant:
 	return _current
 func _set_current(val:Combatant):
+	var old_current:Combatant = _current
+	var old_current_index:int = _current_index
 	_current = val
 	_current_index = combatants.find(_current)
-	current_set.emit()
+	handle_current_set(old_current, old_current_index)
 		
 var current_index:int:get=_get_current_index,set=_set_current_index
 var _current_index:int = -1
 func _get_current_index() -> int:
 	return _current_index
 func _set_current_index(val:int):
+	var old_current:Combatant = _current
+	var old_current_index:int = _current_index
 	_current_index = val
 	_current = combatants[_current_index] if _current_index != -1 else null
-	current_set.emit()
-signal current_set()
+	handle_current_set(old_current, old_current_index)
+signal current_set(old_current:Combatant, old_current_index:int)
+
+## Do any side effects relating to setting/
+func handle_current_set(old_current:Combatant, old_current_index:int):
+	if old_current:
+		first_turn = true
+	current_set.emit(old_current, old_current_index)
 			
 ## Shortcut to first Combatant who doesn't share a side
 var current_opponent:Combatant:get=_get_first_opponent
@@ -138,6 +148,8 @@ signal ended(winning_side:String)
 	
 ## Call to actually start the battle
 func start():
+	first_turn = true
+	
 	# Start music
 	for combatant:Combatant in combatants:
 		var enemy_combatant:EnemyCombatant = combatant as EnemyCombatant
@@ -169,7 +181,9 @@ signal started()
 	
 
 func _ready() -> void:
+	first_turn = true
 	g.stage_manager.stage_started.connect(_on_stage_manager_stage_started)
+	
 	
 func _on_stage_manager_stage_started(stage:Stage):
 	# See if we need to change turn

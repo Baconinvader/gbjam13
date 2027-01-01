@@ -1,14 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://b3wlwh4dqrskg"]
+[gd_scene format=3 uid="uid://b3wlwh4dqrskg"]
 
 [ext_resource type="PackedScene" uid="uid://cs325ktusplbh" path="res://ui/screens/screen.tscn" id="1_lln4m"]
 [ext_resource type="Script" uid="uid://dpp5uydfjgooi" path="res://ui/screens/status_screen.gd" id="2_i6v2x"]
 [ext_resource type="PackedScene" uid="uid://dss5eqmgn5fwb" path="res://ui/health_bar.tscn" id="3_3lqyb"]
-[ext_resource type="PackedScene" uid="uid://drfid6w8v6fdi" path="res://ui/luck_bar.tscn" id="4_pw5a4"]
 
-[node name="StatusScreen" instance=ExtResource("1_lln4m")]
+[node name="StatusScreen" unique_id=551534655 instance=ExtResource("1_lln4m")]
 script = ExtResource("2_i6v2x")
 
-[node name="header" type="Label" parent="." index="2"]
+[node name="header" type="Label" parent="." index="2" unique_id=1551325349]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 2.0
@@ -19,7 +18,8 @@ text = "PLAYER NAME"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="health" parent="." index="3" instance=ExtResource("3_3lqyb")]
+[node name="health" parent="." index="3" unique_id=1428675969 instance=ExtResource("3_3lqyb")]
+layout_mode = 0
 offset_left = 8.0
 offset_top = 27.0
 offset_right = 8.0
@@ -28,33 +28,7 @@ global_node = "player_party_member"
 show_val = true
 show_max_val = true
 
-[node name="luck" parent="." index="4" instance=ExtResource("4_pw5a4")]
-offset_left = 8.0
-offset_top = 49.0
-offset_right = 8.0
-offset_bottom = 49.0
-show_val = true
-show_max_val = true
-
-[node name="deck_size" type="Label" parent="." index="5"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 8.0
-offset_top = 75.0
-offset_right = 127.0
-offset_bottom = 124.0
-text = "Deck Size:99/99"
-
-[node name="cards_owned" type="Label" parent="." index="6"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 8.0
-offset_top = 90.0
-offset_right = 133.0
-offset_bottom = 113.0
-text = "Cards Owned:999"
-
-[node name="keys" type="Label" parent="." index="7"]
+[node name="keys" type="Label" parent="." index="4" unique_id=360911671]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -63,7 +37,7 @@ offset_right = 133.0
 offset_bottom = 143.0
 text = "Keys: 9"
 
-[node name="level" type="Label" parent="." index="8"]
+[node name="level" type="Label" parent="." index="5" unique_id=1817351755]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -72,7 +46,7 @@ offset_right = 133.0
 offset_bottom = 127.0
 text = "Level: 10 (100 to next)"
 
-[node name="money" type="Label" parent="." index="9"]
+[node name="money" type="Label" parent="." index="6" unique_id=1978025237]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 64.0
@@ -81,10 +55,10 @@ offset_right = 189.0
 offset_bottom = 143.0
 text = "Money: $999"
 
-[node name="effects" parent="." index="10"]
+[node name="effects" parent="." index="7"]
 visible = false
 
-[node name="footer" type="Label" parent="." index="11"]
+[node name="footer" type="Label" parent="." index="8" unique_id=1097802783]
 layout_mode = 0
 offset_top = 126.0
 offset_right = 160.0
