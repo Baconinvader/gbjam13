@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://8ehomo4h6g8k"]
+
+[ext_resource type="PackedScene" uid="uid://d03u6tn5eui2x" path="res://ui/detail/actor_view.tscn" id="1_gver3"]
+[ext_resource type="Script" uid="uid://bb66ihpsh0fr5" path="res://ui/battle/combatant_actor_view.gd" id="2_kgwtf"]
+[ext_resource type="PackedScene" uid="uid://ddjfgkiw3rb6b" path="res://ui/battle/status_effects/status_effect_list_view.tscn" id="4_ultp1"]
+[ext_resource type="PackedScene" uid="uid://dss5eqmgn5fwb" path="res://ui/health_bar.tscn" id="5_524k1"]
+
+[node name="CombatantActorView" unique_id=1268305912 instance=ExtResource("1_gver3")]
+anchors_preset = -1
+anchor_right = 0.41000003
+anchor_bottom = 0.4
+offset_right = -8.0000305
+script = ExtResource("2_kgwtf")
+show_name = true
+show_health_bar = true
+show_header = true
+has_header = true
+
+[node name="footer" parent="." index="1" unique_id=1538517045]
+visible = false
+
+[node name="name" type="Label" parent="header" parent_id_path=PackedInt32Array(1819054117) index="1" unique_id=1350398073]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+text = "name"
+horizontal_alignment = 1
+
+[node name="status_effects" parent="header" parent_id_path=PackedInt32Array(1819054117) index="2" unique_id=28959396 instance=ExtResource("4_ultp1")]
+unique_name_in_owner = true
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -6.0
+offset_top = 5.0
+offset_right = 74.0
+offset_bottom = 53.0
+grow_horizontal = 1
+grow_vertical = 1
+horizontal = false
+
+[node name="health_bar" parent="header" parent_id_path=PackedInt32Array(1819054117) index="3" unique_id=416550980 instance=ExtResource("5_524k1")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 46.0
+offset_right = 96.0
+offset_bottom = 62.0
+block_start_offset = Vector2(48, 1.45519e-11)
+show_val = true
+show_max_val = true
+val_text_offset = Vector2(20, 1.45519e-11)

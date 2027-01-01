@@ -2,7 +2,7 @@ extends Stage
 
 class_name HealStage
 
-var target:Entity
+var target:Actor
 
 var amount:float = 0.0
 

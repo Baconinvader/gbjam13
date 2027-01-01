@@ -215,6 +215,7 @@ func _set_health(val:float):
 			
 ## Create a new DieAction if turn manager has a current_action
 ## Otherwise, call start_die directly
+## TODO make work with BV
 func start_die_action(do_override_cause:bool=false, override_cause:Object=null):
 	#var last_action:Action = turn_manager.current_action
 	#if last_action:

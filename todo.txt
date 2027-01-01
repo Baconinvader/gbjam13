@@ -47,6 +47,9 @@ Error.gd update from DBD for ed err
 party fix/remove other party members
 
 re-add palette system (see "if mat:" in main, and set post process rect shader)
+-make highlight not use palette in combatant_actor_view_list
+
+change CreatureInfoStage to CombatantInfoStage
 
 DRILLBOT:
 -globals.gd inputs checking improvement system

@@ -1,7 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://cvvibxf4i837a"]
+[gd_scene format=3 uid="uid://cvvibxf4i837a"]
 
 [ext_resource type="Script" uid="uid://jwo3y4c4quag" path="res://ui/item/gear_slot_view.gd" id="1_s0tcr"]
-[ext_resource type="Texture2D" uid="uid://b2d7kgwycp82g" path="res://res/gfx/ui/party/gear_slot_bg.tres" id="2_wxcy0"]
+[ext_resource type="Texture2D" uid="uid://b2d7kgwycp82g" path="res://res/gfx/ui/gear_slot_bg.tres" id="2_wxcy0"]
 
 [node name="GearSlotView" type="Control"]
 layout_mode = 3

@@ -23,7 +23,7 @@ func get_use_priority(user:Actor) -> float:
 ## Base damage that wil be done to the specified target,
 ## before applying defence, etc.
 ## Override as required
-func get_base_damage(_target:Entity) -> float:
+func get_base_damage(_target:Actor) -> float:
 	return base_damage
 	
 	
@@ -31,7 +31,7 @@ func on_use(user:Actor, stage:Stage):
 	var party_member := user as PartyMember
 	
 	
-	var target:Creature = party_member.pick_attack_target()
+	var target:Actor = party_member.pick_attack_target()
 	if target:
 		party_member.attack_item = self
 		
@@ -40,7 +40,7 @@ func on_use(user:Actor, stage:Stage):
 		stage.queue_child_stage(attack_stage)
 		
 ## Create the actual Attack etc stages for this WeaponItem
-func add_attack_stages(user:PartyMember, target:Creature, stage:Stage) -> Array[Stage]:
+func add_attack_stages(user:Actor, target:Actor, stage:Stage) -> Array[Stage]:
 	var stages:Array[Stage] = []
 	
 	# For e.g. GrenadeItem

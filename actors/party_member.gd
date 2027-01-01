@@ -59,14 +59,14 @@ func calculate_defence_from_damage(amount:float, type:g.DamageType, source:Objec
 
 	
 ## Get the base damage for a given weapon with any modifiers added
-func get_base_damage_for_weapon(weapon:WeaponItem, target:Entity) -> float:
+func get_base_damage_for_weapon(weapon:WeaponItem, target:Actor) -> float:
 	var dmg_sum:float = weapon.get_base_damage(target)
 	return dmg_sum
 	
 
 ## Set this in get_stages so it's state can be used
 var attack_item:WeaponItem
-func calculate_damage_to(target:Entity) -> float:
+func calculate_damage_to(target:Actor) -> float:
 	if not attack_item:
 		Err.err("%s tried to calculate damage with null attack_item" % self)
 		return 0.0
@@ -75,6 +75,8 @@ func calculate_damage_to(target:Entity) -> float:
 	var dmg:float = get_base_damage_for_weapon(attack_item, target)
 	var def:float = target.calculate_defence_from_damage(dmg, type, self)
 	return dmg-def
+
+	
 
 ## Make sure to actually set the correct values from this in get_stages()
 func pick_attack_item() -> WeaponItem:
@@ -88,8 +90,8 @@ func pick_attack_item() -> WeaponItem:
 	return item
 		
 ## Pick item to set attack_item to
-func pick_attack_target() -> Creature:
-	var enemies:Array[Enemy] = room.enemies
+func pick_attack_target() -> Combatant:
+	var enemies:Array[EnemyCombatant] = battle_handler.enemies
 	if not enemies: return null
 	return enemies.pick_random()
 	
@@ -104,7 +106,6 @@ func get_stages() -> Array[Stage]:
 	
 	# See if there are any Items we can use, and priority
 	var usable_items:Dictionary[Item, float] = {}
-	var temperature_items:Array[Item] = []
 	for item:Item in gear:
 		if item.can_use(self):
 			var priority:float = item.get_use_priority(self)
@@ -130,18 +131,18 @@ func get_stages() -> Array[Stage]:
 					choice_pretty_names[stage_names.size()-1] = "Use %s" % use_item.pretty_name
 			i += 1
 	else:
-		var enemies:Array[Enemy] = room.enemies
+		
+		var enemies:Array[EnemyCombatant] = battle_handler.enemies
 		if enemies:
-			#var weakest_enemy:Enemy = enemies[0]
-			#for enemy:Enemy in enemies:
-			#	if enemy.max_health < weakest_enemy:
-			#		weakest_enemy
-			var target:Creature = pick_attack_target()
+			var target:Combatant = pick_attack_target()
 			
-			stage_names.append("struggle_attack")
-			stage_kwargs.append({"attacker":self, "target":target, "amount":base_damage})
-			if manual_combat_control:
-				choice_pretty_names[stage_names.size()-1] = "Struggle against %s" % target.pretty_name
+			if not target:
+				Err.warn("Unable to find valid target for StruggleAction")
+			else:
+				stage_names.append("struggle_attack")
+				stage_kwargs.append({"attacker":self, "target":target, "amount":base_damage})
+				if manual_combat_control:
+					choice_pretty_names[stage_names.size()-1] = "Struggle against %s" % target.pretty_name
 
 		
 	if manual_combat_control:

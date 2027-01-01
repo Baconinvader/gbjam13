@@ -2,14 +2,14 @@ extends Stage
 
 class_name TakeDamageStage
 
-var targets:Array[Entity] = []
-var target:Entity:
+var targets:Array[Actor] = []
+var target:Actor:
 	get:
 		return targets[0] if targets else null
 	set(val):
 		targets = [val]
 
-var source:Entity = null
+var source:Actor = null
 ## Set this to override source text in get_text()
 var source_name:String = ""
 
@@ -51,7 +51,7 @@ func get_target_text() -> String:
 	var s:String = ""
 	s = ""
 	var i:int = 0
-	for t:Entity in targets:
+	for t:Actor in targets:
 		s += "%s takes %d damage" % [t.pretty_name, amounts[i]]
 		if source_name: s += " from %s" % source_name
 		elif source: s += " from %s" % source.pretty_name
@@ -75,13 +75,13 @@ func deal_damage():
 		Sound.play(damage_sound_name)
 	
 	var i:int = 0
-	for t:Entity in targets:
+	for t:Actor in targets:
 		t.take_damage(amounts[i], effect_name)
 		i += 1
 
 func should_cancel() -> bool:
 	if super(): return true
-	for t:Entity in targets:
+	for t:Actor in targets:
 		if not is_instance_valid(t): return true
 		if is_zero_approx(t.health): return true	
 

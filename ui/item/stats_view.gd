@@ -21,7 +21,8 @@ const defence_TYPE_ICONS:Dictionary[g.DamageType, Texture2D] = {
 	g.DamageType.SHARP:preload("res://res/gfx/ui/icons/defence_icon_sharp.tres"),
 	g.DamageType.ENERGY:preload("res://res/gfx/ui/icons/defence_icon_energy.tres"),
 	g.DamageType.FIRE:preload("res://res/gfx/ui/icons/defence_icon_fire.tres"),
-	g.DamageType.COLD:preload("res://res/gfx/ui/icons/defence_icon_cold.tres")
+	g.DamageType.COLD:preload("res://res/gfx/ui/icons/defence_icon_cold.tres"),
+	
 }
 
 var item:Item:

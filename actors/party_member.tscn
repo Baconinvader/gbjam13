@@ -2,11 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://cc2px2usawia3" path="res://battle/combatant/combatant.tscn" id="1_mg0en"]
 [ext_resource type="Script" uid="uid://ntvpg6rwt8j" path="res://actors/party_member.gd" id="2_ul0cx"]
+[ext_resource type="Texture2D" uid="uid://dvj1eiqxdver6" path="res://res/gfx/ent/test_ent2.tres" id="3_17efj"]
 [ext_resource type="PackedScene" uid="uid://g7flsn3two6i" path="res://item/gear_slot.tscn" id="3_t8dth"]
 
 [node name="PartyMember" unique_id=921522507 instance=ExtResource("1_mg0en")]
 script = ExtResource("2_ul0cx")
 manual_combat_control = true
+side = "Player"
+actor_name = "Party Member"
+tex = ExtResource("3_17efj")
 
 [node name="gear_slots" type="Node" parent="." index="1" unique_id=227938822]
 unique_name_in_owner = true

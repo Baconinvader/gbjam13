@@ -2,11 +2,6 @@ extends Entity
 
 class_name Creature
 
-## Base value used in calculate_damage_to, if not overridden
-@export var base_damage:float = 1.0
-## Base damage type used in calculate_damage_to, if not overriden
-@export var base_damage_type:g.DamageType = g.DamageType.SHARP
-
 ## How many tiles can be moved per second
 @export var move_speed_tiles:float = 3
 
@@ -26,22 +21,7 @@ var moving_tile_pos:Vector2i = Vector2i(-1,-1)
 var last_move_frame:int = 0
 var last_move_frame_progress:float = 0.0
 
-## Item this Creature currently has equipped, if any
-## Don't set via Creature, instead use Item.equip/unequip
-var equipped_item:Item = null:set=_set_equipped_item
-func _set_equipped_item(val:Item):
-	if equipped_item:
-		equipped_item.used.disconnect(_on_equipped_item_used)
-		equipped_item.use_ended.disconnect(_on_equipped_item_use_ended)
-		equipped_item.use_cancelled.disconnect(_on_equipped_item_use_cancelled)
-	var old_val:Item = equipped_item
-	equipped_item = val
-	equipped_item_changed.emit(old_val)
-	if equipped_item:
-		equipped_item.used.connect(_on_equipped_item_used)
-		equipped_item.use_ended.connect(_on_equipped_item_use_ended)
-		equipped_item.use_cancelled.connect(_on_equipped_item_use_cancelled)
-	
+
 func _set_facing_dir(val:Vector2):
 	var old_val:Vector2 = facing_dir
 	if old_val != val:
@@ -50,20 +30,6 @@ func _set_facing_dir(val:Vector2):
 		
 	super(val)
 	
-func _on_equipped_item_used(_item:Item):
-	pass
-
-func _on_equipped_item_use_ended(_item:Item, _user:Creature):
-	pass
-	
-func _on_equipped_item_use_cancelled(_item:Item, _user:Creature):
-	pass
-
-func _on_equipped_item_changed(old_item: Item) -> void:
-	pass
-	
-## Emitted when equipped item set
-signal equipped_item_changed(old_item:Item)
 
 ## Whether this Creature is currently trying to move
 var doing_movement:bool = false:set=_set_doing_movement

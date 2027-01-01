@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://qfcggm33ryqf"]
+
+[ext_resource type="PackedScene" uid="uid://8ehomo4h6g8k" path="res://ui/battle/combatant_actor_view.tscn" id="1_mtux7"]
+[ext_resource type="Script" uid="uid://c6ndj076xn283" path="res://ui/battle/enemy_actor_view.gd" id="2_uenp6"]
+
+[node name="EnemyActorView" unique_id=1268305912 instance=ExtResource("1_mtux7")]
+script = ExtResource("2_uenp6")
+
+[node name="actor_name" type="Label" parent="footer" parent_id_path=PackedInt32Array(1538517045) index="0" unique_id=1249892485]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -152.0
+offset_right = 128.0
+offset_bottom = -129.0
+grow_vertical = 0
+text = "[NOENT]"
+
+[node name="status_effects" parent="header" parent_id_path=PackedInt32Array(1819054117) index="2" unique_id=28959396]
+grow_horizontal = 1
+grow_vertical = 1

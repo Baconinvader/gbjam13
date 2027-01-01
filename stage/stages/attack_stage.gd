@@ -2,9 +2,9 @@ extends Stage
 
 class_name AttackStage
 
-var target:Entity
+var target:Combatant
 
-var attacker:Creature
+var attacker:Combatant
 
 ## If set -1.0, damage calculated automatically
 var amount:float = -1.0

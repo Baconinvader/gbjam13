@@ -1,7 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://du8naoolhcvkk"]
+[gd_scene format=3 uid="uid://du8naoolhcvkk"]
 
 [ext_resource type="Script" uid="uid://7d547ge6aysf" path="res://ui/party/party_member_view.gd" id="1_ll16l"]
-[ext_resource type="Texture2D" uid="uid://d2adc5rq0p7p" path="res://res/gfx/ui/party/party_member_portrait.png" id="2_1ew8a"]
+[ext_resource type="Texture2D" uid="uid://bm7q0y5b47tey" path="res://res/gfx/ui/screen_icon_status.tres" id="2_1ew8a"]
 [ext_resource type="PackedScene" uid="uid://cvvibxf4i837a" path="res://ui/item/gear_slot_view.tscn" id="3_1ew8a"]
 [ext_resource type="PackedScene" uid="uid://ypfljgis6cog" path="res://ui/item/detail_gear_slot_view.tscn" id="3_coh5j"]
 [ext_resource type="PackedScene" uid="uid://dss5eqmgn5fwb" path="res://ui/health_bar.tscn" id="5_p2lmu"]

@@ -56,6 +56,8 @@ func get_default_icon(small:bool=false) -> Texture2D:
 		combatant_icon = combatant_icon_res
 	return combatant_icon
 
+## Base damage type used in calculate_damage_to, if not overriden
+@export var base_damage_type:g.DamageType = g.DamageType.SHARP
 
 ## Added to damage
 @export_range(0,10,1.0) var base_damage:float = 1.0
@@ -82,16 +84,16 @@ func _get_accuracy() -> float:
 	
 @export var side:String = "Enemy"
 	
-## Since we reparent the Combatant for battles, we have to move it back after
-var old_owner:Node = null
-func _ready() -> void:
-	icon_override = icon_override
-	small_icon_override = small_icon_override
-	if old_owner:
-		Err.warn("Combatant %s already had old_owner: %s" % [self, old_owner])
-	old_owner = get_parent()
-	reset()
-
+## Current battle Combatant is in, if any
+var battle_handler:BattleHandler:
+	set(val):
+		if battle_handler:
+			battle_handler.started.disconnect(_on_battle_handler_started)
+			battle_handler.ended.disconnect(_on_battle_handler_ended)
+		battle_handler = val
+		if battle_handler:
+			battle_handler.started.connect(_on_battle_handler_started)
+			battle_handler.ended.connect(_on_battle_handler_ended)
 
 ## StatusEffect objects currently applied to Combatant
 ## Use add_status_effect to add to list
@@ -109,8 +111,11 @@ signal status_effects_changed(added_status_effect:StatusEffect, removed_status_e
 signal status_effect_turns_changed(old_turns:int)
 
 
+func _on_battle_handler_started():
+	pass
 
-
+func _on_battle_handler_ended(_winner:String):
+	pass
 
 ## Do some damage to this Actor
 func take_damage(amount:float, effect_name:String=""):
@@ -132,10 +137,17 @@ signal healed(amount:float, effect_name:String)
 
 ## Get the amount of damage RESISTED from an attack,
 ## override as required, make sure to call in calculate_damage_to
-func calculate_defence_from_damage(amount:float, type:g.DamageType, source:Object=null) -> float:
+func calculate_defence_from_damage(amount:float, _type:g.DamageType, _source:Object=null) -> float:
 	return minf(base_defence, amount)
 
-
+## Get the amount of damage this Combatant should apply to a target,
+## override as required
+func calculate_damage_to(target:Actor) -> float:
+	var dmg:float = base_damage
+	var dmg_mod = target.calculate_defence_from_damage(dmg, base_damage_type, self)
+	
+	return dmg - dmg_mod
+	
 
 
 
@@ -153,16 +165,17 @@ func do_damage(amount:float, cause:Object=null):
 	else:
 		Sound.play("damage")
 	
-
-
 func reset():
 	health = max_health
+
+func _on_battle_started():
+	pass
 
 #TODO make work with BV stage
 signal turn_started(combatant:Combatant)
 signal turn_ended(combatant:Combatant)
 
-## Emitted when any info changes about the Combatant changes, used by CombatantView
+## Emitted when any info changes about the Combatant changes, used by CombatantActorView
 signal info_updated()
 
 static func create_from_name(combatant_name:String) -> Combatant:

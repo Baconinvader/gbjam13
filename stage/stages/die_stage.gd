@@ -2,7 +2,7 @@ extends Stage
 
 class_name DieStage
 
-var target:Entity
+var target:Actor
 
 var cause:Object = null
 

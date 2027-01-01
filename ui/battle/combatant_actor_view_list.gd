@@ -1,24 +1,24 @@
 extends Control
 
-class_name CombatantViewList
+class_name CombatantActorViewList
 
 @export var highlight_colour_index:G.PaletteColour = G.PaletteColour.PURPLE
 
 ## Control to use for the combatant list
-@export_node_path("Control") var list_node_path:NodePath = NodePath("list")
+@export_node_path("Control") var list_node_path:NodePath = NodePath("hor_list")
 var list_node:Control:get=_get_list_node
 func _get_list_node() -> Control:
 	return get_node(list_node_path)
 	
 ## Base PackedScene to use for Combatant
-@export var combatant_view_scene:PackedScene = preload("res://ui/battle/very_small_combatant_view.tscn")
+@export var combatant_view_scene:PackedScene = preload("res://ui/battle/combatant_actor_view.tscn")
 
 	
-var highlighted_view:CombatantView = null:get=_get_highlighted_view,set=_set_highlighted_view
-var _highlighted_view:CombatantView = null
-func _get_highlighted_view() -> CombatantView:
+var highlighted_view:CombatantActorView = null:get=_get_highlighted_view,set=_set_highlighted_view
+var _highlighted_view:CombatantActorView = null
+func _get_highlighted_view() -> CombatantActorView:
 	return _highlighted_view
-func _set_highlighted_view(val:CombatantView):
+func _set_highlighted_view(val:CombatantActorView):
 	_highlighted_view = val
 	_highlighted_index = combatant_view_list.find(_highlighted_view)
 	update_highlight_info()
@@ -62,14 +62,14 @@ func _set_combatant_list(val:Array[Combatant]):
 	combatant_list = val
 	update_info()
 	
-var combatant_view_list:Array[CombatantView]:get=_get_combatant_view_list
-func _get_combatant_view_list() -> Array[CombatantView]:
-	var c_views:Array[CombatantView] = []
+var combatant_view_list:Array[CombatantActorView]:get=_get_combatant_view_list
+func _get_combatant_view_list() -> Array[CombatantActorView]:
+	var c_views:Array[CombatantActorView] = []
 	for node:Node in list_node.get_children():
-		if node is CombatantView: c_views.append(node)
+		if node is CombatantActorView: c_views.append(node)
 	return c_views
 	
-var combatant_views:Dictionary[Combatant,CombatantView] = {}
+var combatant_views:Dictionary[Combatant,CombatantActorView] = {}
 	
 func update_info():
 	var views_dirty:bool = false
@@ -81,7 +81,7 @@ func update_info():
 		
 	for new_combatant:Combatant in combatant_list:
 		# Add new
-		var existing_view:CombatantView = combatant_views.get(new_combatant)
+		var existing_view:CombatantActorView = combatant_views.get(new_combatant)
 		if not existing_view:
 			add_view(new_combatant)
 			views_dirty = true
@@ -93,7 +93,7 @@ func update_info():
 		if combatant_view_list[i].combatant == new_combatant:
 			i += 1
 			continue
-		var view_to_move:CombatantView = combatant_views[new_combatant]
+		var view_to_move:CombatantActorView = combatant_views[new_combatant]
 		move_view(view_to_move, i)
 		views_dirty = true
 		i += 1
@@ -123,38 +123,44 @@ func update_list_node():
 	queue_redraw()
 		
 ## Create instance of combatant_view_scene
-func instantiate_new_view() -> CombatantView:
+func instantiate_new_view() -> CombatantActorView:
 	return combatant_view_scene.instantiate()
 			
-## Add a CombatantView for a specific Combatant
-func add_view(combatant:Combatant) -> CombatantView:
-	var existing_view:CombatantView = combatant_views.get(combatant)
+
+## Place CombatantActorView
+func place_view(combatant_view:CombatantActorView) -> CombatantActorView:
+	list_node.add_child(combatant_view)
+	combatant_views[combatant_view.combatant] = combatant_view
+	return combatant_view
+	
+## Add a new CombatantActorView for a specific Combatant
+func add_view(combatant:Combatant) -> CombatantActorView:
+	var existing_view:CombatantActorView = combatant_views.get(combatant)
 	if existing_view:
-		Err.warn("CombatantViewList %s attempted to add CombatantView for Combatant %s, but it already existed" % [self, combatant])
+		Err.warn("CombatantActorViewList %s attempted to add CombatantActorView for Combatant %s, but it already existed" % [self, combatant])
 		return null
 		
-	var new_view:CombatantView = instantiate_new_view()
-	
-	list_node.add_child(new_view)
+	var new_view:CombatantActorView = instantiate_new_view()
 	new_view.combatant = combatant
-	combatant_views[combatant] = new_view
+	
+	place_view(new_view)
 	return new_view
 	
-## Remove a CombatantView for a specified Combatant
+## Remove a CombatantActorView for a specified Combatant
 func remove_view(combatant:Combatant):
-	var existing_view:CombatantView = combatant_views.get(combatant)
+	var existing_view:CombatantActorView = combatant_views.get(combatant)
 	if not existing_view:
-		Err.warn("CombatantViewList %s attempted to remove CombatantView for Combatant %s, but it didn't exist" % [self, combatant])
+		Err.warn("CombatantActorViewList %s attempted to remove CombatantActorView for Combatant %s, but it didn't exist" % [self, combatant])
 		return
 	
 	combatant_views[combatant].free()
 	combatant_views.erase(combatant)
 	
 ## Move a combatant view to a different position in the list
-func move_view(combatant_view:CombatantView, new_index:int):
+func move_view(combatant_view:CombatantActorView, new_index:int):
 	var existing_index:int = combatant_view_list.find(combatant_view)
 	if existing_index == -1:
-		Err.err("Failed to find CombatantView %s index in list when trying to move" % combatant_view)
+		Err.err("Failed to find CombatantActorView %s index in list when trying to move" % combatant_view)
 		return
 		
 	list_node.move_child(combatant_view, new_index)

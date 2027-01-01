@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://c1jqakdm6aqla"]
+
+[ext_resource type="PackedScene" uid="uid://c1hf4c3wnbv17" path="res://battle/combatant/enemy_combatant.tscn" id="1_4bcx4"]
+
+[node name="TestEnemyCombatant" unique_id=504853595 instance=ExtResource("1_4bcx4")]

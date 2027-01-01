@@ -12,7 +12,7 @@ func _ready() -> void:
 	visible = false
 		
 func _on_player_ready():
-	%combatant.combatant = g.player.party_member
+	%player_view.actor = g.player.actor
 	g.player.money_changed.connect( _on_player_money_changed )
 	g.player_party_member.info_updated.connect( show_for )
 		

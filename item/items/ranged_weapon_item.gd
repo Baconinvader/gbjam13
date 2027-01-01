@@ -50,7 +50,7 @@ func get_use_priority(user:Actor) -> float:
 func restore_ammo(val:int):
 	ammunition = mini(ammunition+val, max_ammunition)
 	
-func add_attack_stages(user:PartyMember, target:Creature, stage:Stage) -> Array[Stage]:
+func add_attack_stages(user:Actor, target:Actor, stage:Stage) -> Array[Stage]:
 	var stages:Array[Stage] = []
 	
 	var shot_count:int = mini(ammunition, max_shots_per_use)

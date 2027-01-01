@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d0nsdpkpkgmwj"]
+
+[ext_resource type="PackedScene" uid="uid://ct4agq511rwwm" path="res://ui/battle/combatant_actor_view_list.tscn" id="1_dws7s"]
+[ext_resource type="PackedScene" uid="uid://qfcggm33ryqf" path="res://ui/battle/enemy_actor_view.tscn" id="2_ku83t"]
+
+[node name="EnemyActorViewList" unique_id=279831809 instance=ExtResource("1_dws7s")]
+combatant_view_scene = ExtResource("2_ku83t")

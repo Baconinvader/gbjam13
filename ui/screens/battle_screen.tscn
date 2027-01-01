@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b7oajnsi0ryo5"]
+
+[ext_resource type="PackedScene" uid="uid://cbsksgw8445tg" path="res://ui/screens/actors_screen.tscn" id="1_xcnns"]
+[ext_resource type="Script" uid="uid://4yifqa5k5650" path="res://ui/screens/battle_screen.gd" id="2_dg66r"]
+[ext_resource type="PackedScene" uid="uid://c2xmgcgq4hhu0" path="res://battle/battle_handler.tscn" id="3_3u2nh"]
+[ext_resource type="PackedScene" uid="uid://d0nsdpkpkgmwj" path="res://ui/battle/enemy_actor_view_list.tscn" id="3_082eu"]
+
+[node name="BattleScreen" unique_id=1647782069 instance=ExtResource("1_xcnns")]
+script = ExtResource("2_dg66r")
+
+[node name="small_actor_views_list_base" parent="." index="6" unique_id=1499282037]
+visible = false
+
+[node name="enemy_views_list" parent="." index="7" unique_id=279831809 instance=ExtResource("3_082eu")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="battle_handler" parent="." index="8" unique_id=2125266389 instance=ExtResource("3_3u2nh")]
+unique_name_in_owner = true
+
+[connection signal="combatant_added" from="battle_handler" to="." method="_on_battle_handler_combatant_added"]
+[connection signal="current_set" from="battle_handler" to="." method="_on_battle_handler_current_set"]

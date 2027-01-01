@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ciqbjdbi37pqx"]
+
+[ext_resource type="PackedScene" uid="uid://d03u6tn5eui2x" path="res://ui/detail/actor_view.tscn" id="1_6a6ch"]
+[ext_resource type="Script" uid="uid://cuy4mxioyx2sw" path="res://ui/detail/player_hud_view.gd" id="2_oc0d3"]
+[ext_resource type="PackedScene" uid="uid://dss5eqmgn5fwb" path="res://ui/health_bar.tscn" id="3_hple3"]
+
+[node name="PlayerHUDView" unique_id=1268305912 instance=ExtResource("1_6a6ch")]
+script = ExtResource("2_oc0d3")
+show_header = true
+has_header = true
+is_small = true
+
+[node name="footer" parent="." index="1" unique_id=1538517045]
+visible = false
+
+[node name="health_bar" parent="header" parent_id_path=PackedInt32Array(1819054117) index="1" unique_id=424971797 instance=ExtResource("3_hple3")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 64.0
+offset_bottom = 64.0

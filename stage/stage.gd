@@ -299,6 +299,9 @@ func add_child_stage(child_stage:Stage):
 		
 	%children.add_child(child_stage)
 	child_stage.parent = self
+	
+	if not child_stage.obj:
+		child_stage.obj = obj
 		
 	children.append(child_stage)
 	

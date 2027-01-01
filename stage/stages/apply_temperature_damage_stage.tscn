@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b2cb1wbm8wdd3"]
+[gd_scene format=3 uid="uid://dr1cb0o8e1h71"]
 
 [ext_resource type="PackedScene" uid="uid://b0si7bt6nilnq" path="res://stage/stage.tscn" id="1_pkhy2"]
 
@@ -77,7 +77,3 @@ func _on_started_late(stage: Stage) -> void:
 [node name="ApplyTemperatureDamageStage" unique_id=274441565 instance=ExtResource("1_pkhy2")]
 script = SubResource("GDScript_t6jy7")
 finish_on_substage = 0
-
-[connection signal="progressed" from="." to="." method="_on_progressed"]
-[connection signal="started" from="." to="." method="_on_started"]
-[connection signal="started_late" from="." to="." method="_on_started_late"]

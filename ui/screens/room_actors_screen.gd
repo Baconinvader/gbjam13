@@ -25,7 +25,7 @@ func _on_stage_started(stage:Stage):
 	#show_all()
 	if stage.actor:#entity and stage.entity in room.entities:
 		#show_obj(stage.entity)
-		show_detail_for_actor(stage.actor)
+		show_highlight_for_actor(stage.actor)
 		#show_detail_for_entity(stage.entity)
 		
 	#if stage.room == room:

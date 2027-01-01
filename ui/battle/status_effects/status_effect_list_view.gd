@@ -23,7 +23,7 @@ func _set_combatant(val:Combatant):
 	
 
 ## The list node status effect to add view to. Don't change after _ready called
-var status_effect_views_node_path:NodePath = "status_effect_views"
+var status_effect_views_node_path:NodePath = "hor_status_effect_views"
 ## Whether or not to show effect views in a hbox or vbox
 @export var horizontal:bool = true
 

@@ -54,35 +54,38 @@ func get_view(actor:Actor) -> ActorView:
 			return view
 	return null
 		
-## Add an ActorView for an Actor
+## Add an ActorView for an Actor, calls place_actor_view
 func add_actor_view(actor:Actor) -> ActorView:
 	var existing_view:ActorView = get_view(actor)
 	if existing_view:
 		Err.warn("ActorView %s already exists for %s" % [existing_view, actor])
 		return existing_view
 		
-	var new_view:ActorView
+	var actor_view:ActorView
 	if actor is EntityActor and actor.entity is Creature:
-		new_view = load("res://ui/detail/creature_view.tscn").instantiate()
+		actor_view = load("res://ui/detail/creature_view.tscn").instantiate()
 		
 		var small_view:SmallCreatureActorView = load("res://ui/detail/small_creature_view.tscn").instantiate()
 		small_view.actor = actor
 		small_view.name = "small_view_%s" % [actor._to_string()]
-		%small_actor_views_list.add_child(small_view)
-		
-		small_view.is_active_changed.connect(_on_small_actor_view_is_active_changed)
-		
+		place_actor_view(small_view)
 	else:
-		new_view = load("res://ui/detail/actor_view.tscn").instantiate()
+		actor_view = load("res://ui/detail/actor_view.tscn").instantiate()
 		
-	
-	new_view.actor = actor
-	
-	new_view.name = "view_%s" % [actor._to_string()]
-	
-	%actor_views.add_child(new_view)
-	return new_view
+	actor_view.actor = actor
+	actor_view.name = "view_%s" % [actor._to_string()]
+	place_actor_view(actor_view)
+	return actor_view
 		
+## Take a (new) ActorView and position it on the Screen
+func place_actor_view(actor_view:ActorView):
+	
+	if actor_view is SmallCreatureActorView:
+		%small_actor_views_list.add_child(actor_view)
+		actor_view.is_active_changed.connect(_on_small_actor_view_is_active_changed)
+	else:
+		%actor_views.add_child(actor_view)
+	
 func _on_small_actor_view_is_active_changed(view:SmallCreatureActorView, old_val:bool):
 	if old_val: return
 	
@@ -139,6 +142,15 @@ func show_detail_for_actor(actor:Actor):
 		
 	var show_view:ActorView = get_view(actor)
 	show_view.show_footer = true
+
+## Update highlighted views to only show highlight for single object
+func show_highlight_for_actor(actor:Actor):
+	for view:ActorView in actor_views:
+		view.show_footer = false
+		
+	var show_view:ActorView = get_view(actor)
+	show_view.highlighted = true
+
 
 ## Update shown Nodes to show something in particular
 func show_obj(obj:Object):
@@ -200,6 +212,11 @@ func update_details(det_string:String = "\n"):
 func get_stages() -> Array[Stage]:
 	var stages:Array[Stage] = []
 	for actor:Actor in actors:
-		stages += actor.get_stages()
+		var actor_stages:Array[Stage] = actor.get_stages()
+		# Auto-set obj
+		for stage:Stage in actor_stages:
+			if not stage.obj: stage.obj = actor
+		stages.append_array(actor_stages)
+		
 	return stages
 	

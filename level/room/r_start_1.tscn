@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c4xcq8a5fqeur" path="res://level/room.tscn" id="1_kjlbh"]
 [ext_resource type="PackedScene" uid="uid://dmbaq75og14ur" path="res://ent/actors_screen_test_entity.tscn" id="3_mbata"]
 [ext_resource type="PackedScene" uid="uid://ceuksiilpibcl" path="res://ent/sign_entity.tscn" id="4_iu8ob"]
+[ext_resource type="PackedScene" uid="uid://c22q4v8lhbdmu" path="res://ent/battle_test_entity.tscn" id="4_rbtbx"]
 [ext_resource type="Resource" uid="uid://bb71mc36cfs5p" path="res://dlg/dlg_test.dialogue" id="4_rxca8"]
 [ext_resource type="PackedScene" uid="uid://cjota17bw3in4" path="res://ent/dialogue_trigger.tscn" id="10_7anlr"]
 [ext_resource type="PackedScene" uid="uid://utfa5pqki074" path="res://ent/creature/cat.tscn" id="11_6l5xy"]
@@ -24,9 +25,12 @@ base_damage = 1.0
 base_damage_type = 2
 
 [node name="entities_screen_test" parent="entities" index="5" unique_id=2096467422 instance=ExtResource("3_mbata")]
-position = Vector2(103, 55)
+position = Vector2(71, 40)
 
-[node name="dlg1" parent="entities" index="6" unique_id=1924220036 node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("10_7anlr")]
+[node name="battle_test" parent="entities" index="6" unique_id=1107152863 instance=ExtResource("4_rbtbx")]
+position = Vector2(104, 56)
+
+[node name="dlg1" parent="entities" index="7" unique_id=1924220036 node_paths=PackedStringArray("trigger_col_shape") instance=ExtResource("10_7anlr")]
 trigger_col_shape = NodePath("col2")
 solid = true
 interact_dlg_resource = ExtResource("4_rxca8")
@@ -35,7 +39,7 @@ interact_dlg_resource = ExtResource("4_rxca8")
 position = Vector2(258, 110)
 shape = SubResource("RectangleShape2D_vm01u")
 
-[node name="sign_bridge" parent="entities" index="7" unique_id=1805195436 instance=ExtResource("4_iu8ob")]
+[node name="sign_bridge" parent="entities" index="8" unique_id=1805195436 instance=ExtResource("4_iu8ob")]
 position = Vector2(56, 56)
 interact_text = "
 Controls

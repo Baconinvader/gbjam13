@@ -1,0 +1,3 @@
+extends CombatantActorView
+
+class_name EnemyActorView
